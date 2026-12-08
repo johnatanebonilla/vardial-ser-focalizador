@@ -64,7 +64,7 @@ The control guideline is the revised guideline without the test. It drops the se
 
 ### Models and date
 
-All runs took place on 21 Nov 2026. Claude (`claude-opus-5-5`) ran as Claude Code agents, in two agent runs that labelled the 200 audit tweets once more and that both reported this model id. `gemma-4-31B-it` and `Mistral-Medium-3.5-128B` ran with vLLM, without reasoning, at temperature 0 and with seed 42. Their four runs (two models, two parts) took about 0.6 GPU hours (1,984 GPU-seconds by the scheduler). No answer was invalid.
+All runs took place on 21 Nov 2026. Claude (`claude-opus-5-5`) ran as Claude Code agents with reasoning, in two agent runs that labelled the 200 audit tweets once more and that both reported this model id. The plan says `sin razonamiento` for the three models, which holds for the open-weight models only. `gemma-4-31B-it` and `Mistral-Medium-3.5-128B` ran with vLLM, without reasoning, at temperature 0 and with seed 42. Their four runs (two models, two parts) took about 0.6 GPU hours (1,984 GPU-seconds by the scheduler). No answer was invalid.
 
 ### Analysis plan
 
@@ -150,7 +150,7 @@ The maps need two Natural Earth shapefiles (public domain, https://www.naturalea
 
 ### Annotators
 
-Three annotators labelled the v3 rounds and the two codings on 19 Nov 2026. Claude (`claude-opus-5-5`) ran as blind Claude Code agents. `gemma-4-31B-it` and `Mistral-Medium-3.5-128B` ran with vLLM, without reasoning, at temperature 0 and with seed 42. All three received the same system prompt and the same blocks of 10 shuffled tweets (seed 7), with id and text only.
+Three annotators labelled the v3 rounds and the two codings on 19 Nov 2026. Claude (`claude-opus-5-5`) ran as blind Claude Code agents with reasoning. The pre-registration (`data/preregistration/prerregistro.md`) says `todos sin razonamiento`, which holds for the open-weight models only: Claude reasoned before answering in every round, as in October. `gemma-4-31B-it` and `Mistral-Medium-3.5-128B` ran with vLLM, without reasoning, at temperature 0 and with seed 42. All three received the same system prompt and the same blocks of 10 shuffled tweets (seed 7), with id and text only.
 
 ### Pre-registration
 
