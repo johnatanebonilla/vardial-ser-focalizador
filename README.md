@@ -183,13 +183,13 @@ The annotators also wrote a note per tweet, and the Claude agents in R1 and the 
 
 One of the authors coded by hand the 150 false positives of the Colombian model and the 61 Spanish SF on 8 Dec 2026. The error table of the paper and its paragraphs on Spain rest on this coding, and the three-model codings of 19 Nov stay in the release for comparison (`resumen_manual.md` gives the agreement between the two). The sheet with the tweet texts and the coder's notes is not released, because the notes can quote the tweets. `etiquetas_manual_tipologia.csv` keeps the id, the code (`manual`) and `repeated_ser`, which marks the typos that repeat a form of *ser*. `etiquetas_manual_espana.csv` keeps the id, the code, `typo` for the tweets rejected as typos, and the city and region of capture.
 
-### A later Claude model (8 Dec 2026)
+### Claude Fable 5.2 with the revised guideline (8 Dec 2026)
 
 As a check outside the pre-registration, Claude Fable 5.2 (`claude-fable-5-2`) labelled the same blocks as the three families, once and through the provider's API. It labelled the 200 audit tweets with the frozen v3 prompt (`data/v3_labels/sellado_POST_fable.csv` and `ajuste_POST_fable.csv`), the 150 false positives and the 61 Spanish SF (`results/coding/etiquetas_fable_*.csv`). The model always reasons and takes no temperature or seed, so the run cannot be repeated bit by bit, and no fallback model was configured. `scripts/v3/04f_fable.py` makes the requests. It needs `PRIV` with the blocks and an API key, in `ANTHROPIC_API_KEY` or in a file given with `--key-file`. `scripts/v3/05f_evaluar.py` writes `results/v3_prereg/resultados_fable.md` and `claves_fable.csv` from the label files alone. Against the human labels, κ is .58 on the held-out half and .56 on the 200 tweets, against .55 and .51 for `claude-opus-5-5`.
 
 ### Supplement
 
-`supplement/supplement.pdf` gives the full account of the steps that the five appendices of the paper summarise, in twelve sections (S1 to S12). They cover corpus processing and the sampling design, annotation and agreement, the intervals of the classifier evaluation, precision against the human labels, the controls for the added negatives and LOCO, the label sources, the revised guideline and its control, the audit correction of the rates, the rates and maps, and a table that names the file behind each claim of the paper. `supplement.tex` is its source. It takes its cross-references to the paper from the `main.aux` of the compiled paper, so it compiles only next to it.
+`supplement/supplement.pdf` gives the full account of the steps that the five appendices of the paper summarise, in eleven sections (S1 to S11). They cover corpus processing and the sampling design, annotation and agreement, the intervals of the classifier evaluation, precision against the human labels, the controls for the added negatives and LOCO, the label sources, the revised guideline and its control, the audit correction of the rates, and the rates and maps. `supplement.tex` is its source. It takes its cross-references to the paper from the `main.aux` of the compiled paper, so it compiles only next to it.
 
 ### Results that the paper mentions without printing them
 
@@ -201,7 +201,7 @@ The paper points to the repository for results that it does not print. Duplicate
 
 ### What cannot be reproduced
 
-The original annotation of October 2026 was done by Claude agents ("Claude Fable 5"). Their per-tweet blind votes were not kept, and neither were the file that selected the 2,748 rows sent to the reviewers nor `mayoria.csv`. So `05_gold.py` cannot be rerun from the votes, and `data/gold_hisp_labels.csv` and the `claude` column of `data/human_audit_labels.csv` are the record of that annotation. The audit correction rebuilds the Claude SF vote from the SF type that only Claude assigned (`scripts/correction/00_datos.py` explains the rule and checks it on the audit). Without the final per-row file, rows labelled SIN_SER or OTRA_LENGUA cannot be told apart from DUDOSO rows and typos, so the correction tests three variants of that discount. The Claude Code agents are not deterministic, so a new run would not give exactly the same labels.
+The original annotation of October 2026 was done by Claude Fable 5.2 agents, which did not log their model identifier. Their per-tweet blind votes were not kept, and neither were the file that selected the 2,748 rows sent to the reviewers nor `mayoria.csv`. So `05_gold.py` cannot be rerun from the votes, and `data/gold_hisp_labels.csv` and the `claude` column of `data/human_audit_labels.csv` are the record of that annotation. The audit correction rebuilds the Claude SF vote from the SF type that only Claude assigned (`scripts/correction/00_datos.py` explains the rule and checks it on the audit). Without the final per-row file, rows labelled SIN_SER or OTRA_LENGUA cannot be told apart from DUDOSO rows and typos, so the correction tests three variants of that discount. The Claude Code agents are not deterministic, so a new run would not give exactly the same labels.
 
 `data/preregistration/prerregistro.sha256` is the hash of the text written before the runs, and the current file no longer matches it because the deviations and the result were appended; the earlier text was not kept as a separate file. The hash of the frozen prompt in the pre-registration (53a671…) is that of the file on disk, with Windows line endings, while `00_armar_prompts.py` prints a728bc… for the same text in memory.
 
@@ -214,7 +214,7 @@ No script holds a real user path. `$VH` is the project folder on the cluster (`/
 ## Data and ethics
 
 No tweet text is redistributed, in line with the X/Twitter terms of service and to protect the authors of the
-tweets. The tweets come from two collections of geolocated tweets compiled by the Instituto Caro y Cuervo. The
+tweets. The tweets come from two collections of geolocated tweets compiled in earlier work. The
 21-country collection (Jiménez et al., 2018) covers cities with more than 100,000 inhabitants. Its compilers report
 333 cities, and the tweets with *ser* used here come from 332. All comparisons between countries use this
 collection. The Colombian collection (Rodríguez-Díaz et al., 2018) is used only for Colombia, and the two are never

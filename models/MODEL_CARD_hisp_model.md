@@ -37,7 +37,7 @@ Es un ajuste fino de [RoBERTuito](https://huggingface.co/pysentimiento/robertuit
 
 ## Datos
 
-- **Corpus.** Tuits geolocalizados de dos colecciones del Instituto Caro y Cuervo, que no se mezclan. La de 21 países (Jiménez et al., 2018), con 216,7 millones de tuits de 2010 a 2016, se usa para comparar países, y de ella sale la muestra de los otros 20 países. La colombiana (Rodríguez-Díaz et al., 2018) se usa solo para Colombia. Los textos no se redistribuyen; el acceso se solicita a sus compiladores.
+- **Corpus.** Tuits geolocalizados de dos colecciones recogidas en trabajos anteriores, que no se mezclan. La de 21 países (Jiménez et al., 2018), con 216,7 millones de tuits de 2010 a 2016, se usa para comparar países, y de ella sale la muestra de los otros 20 países. La colombiana (Rodríguez-Díaz et al., 2018) se usa solo para Colombia. Los textos no se redistribuyen; el acceso se solicita a sus compiladores.
 - **Subcorpus con *ser*.** Son 38,5 millones de tuits. Se extrajeron con una expresión regular y spaCy (`es_dep_news_trf`), este último solo para las formas ambiguas (*fue*, *era*, *son*).
 - **Datos de entrenamiento.** Son 27.519 tuits:
   - **Colombia.** El conjunto de referencia de COL-model-v2, 11.449 tuits, con sus mismas particiones.
