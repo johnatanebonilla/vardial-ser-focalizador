@@ -1,0 +1,295 @@
+Preguntas para categorización  
+
+Enfáticas condicionales (EC) 
+
+Si me caí es porque estaba caminando. 
+
+Si te digo te quiero es porque lo siento. 
+
+Si las cosas no se dieron es por algo. 
+
+ 
+
+¿La oración comienza con una estructura de tipo “Si...”? 
+
+Respuesta: Sí. 
+
+¿La segunda parte presenta una explicación de lo dicho: “es porque”, “es por”, “fue porque”, “será porque”? 
+
+Respuesta: Sí. 
+
+Clasificación: EC. 
+
+Si hay algo que me molesta es la mentira. 
+
+Si hay alguien que merece ganar es Juan. 
+
+Si de algo estoy seguro es de que volverá. 
+
+Si en alguien confío es en mi mamá. 
+
+ 
+
+¿La oración comienza con la estructura “Si hay algo que”, “Si hay alguien que”, “Si de algo”? 
+
+Respuesta: Sí. 
+
+¿La segunda parte de la oración comienza con “es” o “son”? 
+
+Respuesta: Sí 
+
+Clasificación: EC. 
+
+Seudohendidas (SH) 
+
+Lo que quiero es descansar. 
+
+Lo único que necesito es verte. 
+
+El único que llegó fue Juan. 
+
+La única que me ayudó fue mi mamá. 
+
+Lo que pasa es que estoy cansado. 
+
+Lo que ocurre es que no tengo tiempo. 
+
+Lo que sucede es que nadie avisó. 
+
+Lo que pasa es que no entendiste. 
+
+ 
+
+¿La oración comienza con una relativa libre o secuencia del tipo “lo que...”, “el que...”, “la que...”, “lo único que...”, “lo primero que”? 
+
+Respuesta: Sí 
+
+La relativa libre es una oración subordinada sin antecedente.  
+
+ 
+
+Lo que quiero es descansar 
+
+ 
+
+Relativa libre: Lo que quiero 
+
+ 
+
+La relativa con antecedente tiene una información previa. 
+
+ 
+
+El libro que compré ayer 
+
+ 
+
+Antecedente: El libro 
+
+ 
+
+¿El relativo tiene un antecedente contextualmente recuperable? Como en el siguiente ejemplo: 
+
+Hay óperas mucho más dramáticas, pero la que más me gusta es....  
+
+ 
+
+NOTA: El antecedente recuperable es ópera:  
+
+ 
+
+La ópera que más me gusta es 
+
+ 
+
+Respuesta: No. 
+
+¿La información postcópula funciona como atributo del antecedente? Como en el siguiente ejemplo: 
+
+Lo que dijo el jefe fue inesperado 
+
+ 
+
+NOTA: El antecedente es Lo que dijo el jefe y se puede reemplazar por eso o aquello:  
+
+ 
+
+Eso fue inesperado 
+
+ 
+
+Respuesta: No. 
+
+¿Puedo reemplazar el relativo libre con pronombres como “eso” o “aquello” y se mantiene el sentido? 
+
+Lo que quiero es descansar  
+
+ 
+
+Eso es descansar X 
+
+ 
+
+Respuesta: No. 
+
+Clasificación: SH. 
+
+¿Aparecen marcadores discursivos como “Lo que pasa es que”, “Lo que ocurre es que”, “Lo que sucede es que”? 
+
+Clasificación: SH. 
+
+Ser focalizador (SF) 
+
+Me estoy es muriendo. 
+
+Ya me da es risa. 
+
+Estoy es bendecido. 
+
+ 
+
+Si no es EC ni SH, ¿aparece la forma “es” insertada después del verbo principal? 
+
+Respuesta: Sí 
+
+¿La forma “es” sirve para enfatizar el elemento que sigue y no para unir sujeto y atributo? 
+
+Respuesta: Sí 
+
+¿Si elimino la forma “es” la oración mantiene el sentido? 
+
+ 
+
+Me estoy muriendo. 
+
+Ya me da risa. 
+
+Estoy bendecido. 
+
+Respuesta: Sí 
+
+Clasificación: SF. 
+
+Me dio fue sueño 
+
+Necesitamos son lluvias 
+
+Tenía era hambre 
+
+ 
+
+¿Aparecen otras formas del verbo ser (“fue”, “era”, “son”) con función focalizadora después del verbo principal? 
+
+Respuesta: Sí 
+
+¿Si elimino esas formas la oración mantiene el sentido? 
+
+ 
+
+Me dio sueño 
+
+Necesitamos lluvias 
+
+Tenía hambre 
+
+Respuesta: Sí 
+
+Clasificación: SF. 
+
+Copulativas (COP) 
+
+El tormento tuyo soy yo. 
+
+Qué tristes son las despedidas. 
+
+Ya lo demás es ganancia 
+
+Mi mayor preocupación es el futuro. 
+
+La clave del éxito es la disciplina. 
+
+ 
+
+¿El verbo ser funciona de manera ordinaria para relacionar un sujeto con un atributo, una identificación o una descripción? 
+
+Respuesta: Sí 
+
+Clasificación: COP. 
+
+NOTA: La relación sujeto y atributo puede darse en forma tradicional: 
+
+ 
+
+El futuro es mi mayor preocupación 
+
+ 
+
+O en forma invertida: 
+
+ 
+
+Mi mayor preocupación es el futuro 
+
+ 
+
+El problema es que no estudias. 
+
+La verdad es que no lo sé. 
+
+Lo cierto es que estamos cansados. 
+
+ 
+
+¿La oración comienza con expresiones adjetivales como “Lo cierto es que”, “Lo importante es que”, “Lo bueno es que”, “Lo malo es que”, “La verdad es que”? 
+
+Respuesta: Sí 
+
+Clasificación: COP. 
+
+NOTA: Estas expresiones sulen confundirse con SH. Pero la clave está en el verbo: 
+
+Si después de lo que aparece un verbo conjugado (lo que pasa, lo que ocurre, lo que necesito, lo que pienso) es una SH. 
+
+Si después de lo aparece un adjetivo (lo cierto, lo importante, lo bueno, lo malo), es una COP. 
+
+ 
+
+¿La oración comienza con expresiones nominales como “El problema es que”, “El tema es que”, “El asunto es que”, “La cuestión es que”? 
+
+Respuesta: Sí 
+
+Clasificación: COP. 
+
+La persona que llegó primero es mi hermana. 
+
+El estudiante que obtuvo la beca es Juan. 
+
+La película que vimos ayer es excelente. 
+
+El libro que compré es fantástico. 
+
+ 
+
+¿La oración tiene sintagmas nominales que puedes reemplazar por pronombres sin afectar el sentido de la oración? 
+
+ 
+
+Ella es mi hermana. 
+
+Él es Juan. 
+
+Esta es excelente. 
+
+Este es fantástico. 
+
+Respuesta: Sí 
+
+Clasificación: COP. 
+
+ 
+
+ 
+
+ 
+
+ 

@@ -1,0 +1,62 @@
+id,manual,typo,city,region
+H00654,NO_SF,True,Malaga,Andalusia
+H00752,SF_SIN_MARCA,False,Gijon,Rest of Spain
+H00940,SF_MARCA_PENINSULAR,False,La Coruña,Rest of Spain
+H01642,SF_MARCA_PENINSULAR,False,Malaga,Andalusia
+H01674,DUDOSO,False,Bilbao,Rest of Spain
+H01876,SF_MARCA_PENINSULAR,False,Zaragoza,Rest of Spain
+H02402,SF_SIN_MARCA,False,Malaga,Andalusia
+H02482,SF_MARCA_PENINSULAR,False,Cordoba,Andalusia
+H02580,SF_SIN_MARCA,False,Malaga,Andalusia
+H02610,SF_SIN_MARCA,False,Madrid,Rest of Spain
+H02922,SF_SIN_MARCA,False,Madrid,Rest of Spain
+H02944,SF_SIN_MARCA,False,Madrid,Rest of Spain
+H02985,SF_SIN_MARCA,False,Alicante,Rest of Spain
+H03084,SF_SIN_MARCA,False,San Sebastian,Rest of Spain
+H03086,NO_SF,False,Cadiz,Andalusia
+H03153,SF_SIN_MARCA,False,Valencia,Rest of Spain
+H03965,SF_SIN_MARCA,False,Santa Cruz de Tenerife,Canary Islands
+H04704,SF_MARCA_PENINSULAR,False,Cadiz,Andalusia
+H05243,SF_SIN_MARCA,False,Leon,Rest of Spain
+H05771,SF_MARCA_PENINSULAR,False,Gijon,Rest of Spain
+H05821,SF_SIN_MARCA,False,Barcelona,Rest of Spain
+H06178,SF_SIN_MARCA,False,Gijon,Rest of Spain
+H06212,NO_SF,True,Cordoba,Andalusia
+H06264,SF_SIN_MARCA,False,Granada,Andalusia
+H06454,SF_MARCA_AMERICANA,False,Pamplona,Rest of Spain
+H06472,SF_SIN_MARCA,False,Salamanca,Rest of Spain
+H06529,SF_SIN_MARCA,False,Almeria,Andalusia
+H07430,SF_SIN_MARCA,False,Malaga,Andalusia
+H08165,SF_SIN_MARCA,False,Zaragoza,Rest of Spain
+H08232,SF_SIN_MARCA,False,Zaragoza,Rest of Spain
+H08288,DUDOSO,False,Cadiz,Andalusia
+H09018,SF_SIN_MARCA,False,Santa Cruz de Tenerife,Canary Islands
+H09551,NO_SF,True,Almeria,Andalusia
+H09586,SF_SIN_MARCA,False,Murcia,Rest of Spain
+H10009,DUDOSO,False,Alicante,Rest of Spain
+H10171,NO_SF,False,Madrid,Rest of Spain
+H10196,SF_MARCA_AMERICANA,False,Zaragoza,Rest of Spain
+H10309,SF_MARCA_AMERICANA,False,Madrid,Rest of Spain
+H10418,SF_MARCA_PENINSULAR,False,Gijon,Rest of Spain
+H10424,SF_SIN_MARCA,False,Zaragoza,Rest of Spain
+H11594,NO_SF,False,Zaragoza,Rest of Spain
+H12133,DUDOSO,False,Malaga,Andalusia
+H12677,NO_SF,True,Madrid,Rest of Spain
+H12994,NO_SF,True,Sevilla,Andalusia
+H13057,SF_MARCA_AMERICANA,False,Lerida,Rest of Spain
+H13204,NO_SF,True,Leon,Rest of Spain
+H13499,SF_MARCA_AMERICANA,False,Barcelona,Rest of Spain
+H13696,NO_SF,False,Albacete,Rest of Spain
+H14247,NO_SF,True,La Coruña,Rest of Spain
+H14843,SF_MARCA_AMERICANA,False,Gijon,Rest of Spain
+H14925,SF_MARCA_PENINSULAR,False,Leon,Rest of Spain
+H15017,SF_SIN_MARCA,False,Santa Cruz de Tenerife,Canary Islands
+H15211,DUDOSO,False,San Sebastian,Rest of Spain
+H15277,SF_SIN_MARCA,False,Granada,Andalusia
+H15646,SF_SIN_MARCA,False,Barcelona,Rest of Spain
+H16045,SF_SIN_MARCA,False,Badajoz,Rest of Spain
+H16337,SF_SIN_MARCA,False,Valencia,Rest of Spain
+H17034,SF_SIN_MARCA,False,Burgos,Rest of Spain
+H17145,NO_SF,True,Valladolid,Rest of Spain
+H17211,SF_MARCA_PENINSULAR,False,La Coruña,Rest of Spain
+H17232,SF_SIN_MARCA,False,Cordoba,Andalusia
