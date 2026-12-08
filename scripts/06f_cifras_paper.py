@@ -62,6 +62,7 @@ def main():
          f"n = {len(d3):,}")
 
     # 5. efecto de la deduplicación por país (tablas del 22-oct, sin deduplicar, frente a las actuales)
+    # las tablas del 22-oct no se conservaron: el efecto se recalculó con 07i_dedup_efecto.py (results/tables/dedup_efecto.md)
     a = pd.read_csv(os.path.join(TAB, "v_2026-10-22", "tasas_pais.csv"))
     b = pd.read_csv(os.path.join(TAB, "tasas_pais.csv"))
     ab = a[a.fuente == "hisp"].merge(b[b.fuente == "hisp"], on="pais", suffixes=("_antes", "_dedup"))
