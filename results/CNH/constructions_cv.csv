@@ -1,0 +1,71 @@
+replies,countries,n,construction,cv,lo,hi,cv_minus_sampling
+False,all,21,sf,1.5696,1.4722,1.6905,1.5565
+False,all,21,sh,0.2313,0.2209,0.2622,0.2266
+False,all,21,ec,0.2530,0.2112,0.3279,0.2406
+False,all,21,sh thinned to SF,0.2597,0.2158,0.3855,
+False,all,21,ec thinned to SF,0.2484,0.2124,0.3400,
+False,no Cuba,20,sf,1.6014,1.5566,1.6451,1.6003
+False,no Cuba,20,sh,0.2328,0.2237,0.2429,0.2323
+False,no Cuba,20,ec,0.2194,0.2056,0.2407,0.2167
+False,no Cuba,20,sh thinned to SF,0.2385,0.2082,0.2730,
+False,no Cuba,20,ec thinned to SF,0.2238,0.2017,0.2495,
+False,no Colombia,20,sf,1.4425,1.3568,1.5990,1.4156
+False,no Colombia,20,sh,0.2349,0.2243,0.2669,0.2300
+False,no Colombia,20,ec,0.2600,0.2169,0.3373,0.2472
+False,no Colombia,20,sh thinned to SF,0.3358,0.2124,0.5367,
+False,no Colombia,20,ec thinned to SF,0.3298,0.2075,0.3691,
+False,>=100k tweets,18,sf,1.5618,1.5349,1.5907,1.5612
+False,>=100k tweets,18,sh,0.2261,0.2182,0.2343,0.2258
+False,>=100k tweets,18,ec,0.2202,0.2079,0.2359,0.2186
+False,>=100k tweets,18,sh thinned to SF,0.2294,0.2022,0.2575,
+False,>=100k tweets,18,ec thinned to SF,0.2231,0.2031,0.2434,
+False,>=300k tweets,9,sf,1.4039,1.3822,1.4261,1.4037
+False,>=300k tweets,9,sh,0.1829,0.1781,0.1879,0.1827
+False,>=300k tweets,9,ec,0.1644,0.1543,0.1761,0.1636
+False,>=300k tweets,9,sh thinned to SF,0.1847,0.1685,0.2001,
+False,>=300k tweets,9,ec thinned to SF,0.1656,0.1512,0.1800,
+False,"no Colombia, Venezuela, Panama",18,sf,0.6344,0.6097,1.2384,0.3483
+False,"no Colombia, Venezuela, Panama",18,sh,0.2386,0.2272,0.2735,0.2330
+False,"no Colombia, Venezuela, Panama",18,ec,0.2696,0.2215,0.3525,0.2563
+False,"no Colombia, Venezuela, Panama",18,sh thinned to SF,0.3871,0.3240,0.8955,
+False,"no Colombia, Venezuela, Panama",18,ec thinned to SF,0.3725,0.3270,0.5166,
+False,"no Cuba, Colombia, Venezuela, Panama",17,sf,0.6211,0.5822,0.7019,0.6032
+False,"no Cuba, Colombia, Venezuela, Panama",17,sh,0.2420,0.2311,0.2538,0.2414
+False,"no Cuba, Colombia, Venezuela, Panama",17,ec,0.2316,0.2154,0.2550,0.2288
+False,"no Cuba, Colombia, Venezuela, Panama",17,sh thinned to SF,0.2713,0.1984,0.3583,
+False,"no Cuba, Colombia, Venezuela, Panama",17,ec thinned to SF,0.2626,0.2015,0.3365,
+True,all,21,sf,1.5633,1.4689,1.6692,1.5522
+True,all,21,sh,0.2237,0.2142,0.2535,0.2190
+True,all,21,ec,0.2671,0.2256,0.3404,0.2555
+True,all,21,sh thinned to SF,0.2535,0.2094,0.3581,
+True,all,21,ec thinned to SF,0.2630,0.2242,0.3500,
+True,no Cuba,20,sf,1.5892,1.5566,1.6240,1.5885
+True,no Cuba,20,sh,0.2258,0.2174,0.2355,0.2252
+True,no Cuba,20,ec,0.2363,0.2207,0.2577,0.2339
+True,no Cuba,20,sh thinned to SF,0.2310,0.2026,0.2637,
+True,no Cuba,20,ec thinned to SF,0.2396,0.2164,0.2643,
+True,no Colombia,20,sf,1.4453,1.3645,1.5840,1.4229
+True,no Colombia,20,sh,0.2270,0.2173,0.2577,0.2220
+True,no Colombia,20,ec,0.2744,0.2318,0.3502,0.2625
+True,no Colombia,20,sh thinned to SF,0.3204,0.2031,0.4772,
+True,no Colombia,20,ec thinned to SF,0.3370,0.2188,0.3760,
+True,>=100k tweets,18,sf,1.5346,1.5094,1.5610,1.5340
+True,>=100k tweets,18,sh,0.2190,0.2123,0.2266,0.2187
+True,>=100k tweets,18,ec,0.2276,0.2149,0.2429,0.2260
+True,>=100k tweets,18,sh thinned to SF,0.2227,0.1990,0.2477,
+True,>=100k tweets,18,ec thinned to SF,0.2300,0.2115,0.2485,
+True,>=300k tweets,9,sf,1.3810,1.3613,1.4011,1.3808
+True,>=300k tweets,9,sh,0.1981,0.1935,0.2030,0.1980
+True,>=300k tweets,9,ec,0.1721,0.1621,0.1837,0.1713
+True,>=300k tweets,9,sh thinned to SF,0.1993,0.1844,0.2146,
+True,>=300k tweets,9,ec thinned to SF,0.1729,0.1605,0.1864,
+True,"no Colombia, Venezuela, Panama",18,sf,0.6342,0.6037,1.1479,0.4103
+True,"no Colombia, Venezuela, Panama",18,sh,0.2223,0.2120,0.2565,0.2164
+True,"no Colombia, Venezuela, Panama",18,ec,0.2841,0.2366,0.3655,0.2716
+True,"no Colombia, Venezuela, Panama",18,sh thinned to SF,0.3751,0.3179,0.8198,
+True,"no Colombia, Venezuela, Panama",18,ec thinned to SF,0.3816,0.3337,0.4653,
+True,"no Cuba, Colombia, Venezuela, Panama",17,sf,0.6375,0.5908,0.7042,0.6285
+True,"no Cuba, Colombia, Venezuela, Panama",17,sh,0.2262,0.2159,0.2380,0.2256
+True,"no Cuba, Colombia, Venezuela, Panama",17,ec,0.2493,0.2315,0.2731,0.2468
+True,"no Cuba, Colombia, Venezuela, Panama",17,sh thinned to SF,0.2528,0.1872,0.3299,
+True,"no Cuba, Colombia, Venezuela, Panama",17,ec thinned to SF,0.2725,0.2124,0.3429,

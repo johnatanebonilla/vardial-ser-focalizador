@@ -1,0 +1,184 @@
+area,value,n,set,what
+DR+EC+US,era,16,majority,ser
+DR+EC+US,es,293,majority,ser
+DR+EC+US,fue,50,majority,ser
+DR+EC+US,fueron,1,majority,ser
+DR+EC+US,sera,1,majority,ser
+DR+EC+US,son,10,majority,ser
+VE+PA,era,4,majority,ser
+VE+PA,es,316,majority,ser
+VE+PA,fue,34,majority,ser
+VE+PA,son,9,majority,ser
+other,era,74,majority,ser
+other,es,1026,majority,ser
+other,fue,123,majority,ser
+other,fui,1,majority,ser
+other,sera,1,majority,ser
+other,son,80,majority,ser
+other,soy,2,majority,ser
+DR+EC+US,adjective or participle,33,majority,focus
+DR+EC+US,adverb,23,majority,focus
+DR+EC+US,clause,24,majority,focus
+DR+EC+US,gerund,16,majority,focus
+DR+EC+US,infinitive,13,majority,focus
+DR+EC+US,noun phrase,160,majority,focus
+DR+EC+US,other,4,majority,focus
+DR+EC+US,prepositional phrase,64,majority,focus
+DR+EC+US,pronoun,23,majority,focus
+VE+PA,adjective or participle,39,majority,focus
+VE+PA,adverb,15,majority,focus
+VE+PA,clause,11,majority,focus
+VE+PA,gerund,19,majority,focus
+VE+PA,infinitive,26,majority,focus
+VE+PA,noun phrase,165,majority,focus
+VE+PA,other,3,majority,focus
+VE+PA,prepositional phrase,69,majority,focus
+VE+PA,pronoun,14,majority,focus
+other,adjective or participle,107,majority,focus
+other,adverb,93,majority,focus
+other,clause,41,majority,focus
+other,gerund,18,majority,focus
+other,infinitive,77,majority,focus
+other,noun phrase,693,majority,focus
+other,other,12,majority,focus
+other,prepositional phrase,172,majority,focus
+other,pronoun,62,majority,focus
+DR+EC+US,none>other,1,majority,tense
+DR+EC+US,none>past,9,majority,tense
+DR+EC+US,none>pres,43,majority,tense
+DR+EC+US,other>past,1,majority,tense
+DR+EC+US,other>pres,24,majority,tense
+DR+EC+US,past>past,38,majority,tense
+DR+EC+US,past>pres,16,majority,tense
+DR+EC+US,pres>past,19,majority,tense
+DR+EC+US,pres>pres,220,majority,tense
+VE+PA,none>past,3,majority,tense
+VE+PA,none>pres,33,majority,tense
+VE+PA,other>past,1,majority,tense
+VE+PA,other>pres,17,majority,tense
+VE+PA,past>past,30,majority,tense
+VE+PA,past>pres,7,majority,tense
+VE+PA,pres>past,4,majority,tense
+VE+PA,pres>pres,268,majority,tense
+other,none>past,25,majority,tense
+other,none>pres,185,majority,tense
+other,other>past,5,majority,tense
+other,other>pres,93,majority,tense
+other,past>past,105,majority,tense
+other,past>pres,114,majority,tense
+other,pres>other,1,majority,tense
+other,pres>past,63,majority,tense
+other,pres>pres,716,majority,tense
+DR+EC+US,era,7,three,ser
+DR+EC+US,es,152,three,ser
+DR+EC+US,fue,22,three,ser
+DR+EC+US,son,2,three,ser
+VE+PA,era,2,three,ser
+VE+PA,es,224,three,ser
+VE+PA,fue,28,three,ser
+VE+PA,son,4,three,ser
+other,era,34,three,ser
+other,es,443,three,ser
+other,fue,53,three,ser
+other,sera,1,three,ser
+other,son,26,three,ser
+other,soy,1,three,ser
+DR+EC+US,adjective or participle,23,three,focus
+DR+EC+US,adverb,16,three,focus
+DR+EC+US,clause,9,three,focus
+DR+EC+US,gerund,7,three,focus
+DR+EC+US,infinitive,7,three,focus
+DR+EC+US,noun phrase,77,three,focus
+DR+EC+US,other,2,three,focus
+DR+EC+US,prepositional phrase,29,three,focus
+DR+EC+US,pronoun,8,three,focus
+VE+PA,adjective or participle,30,three,focus
+VE+PA,adverb,11,three,focus
+VE+PA,clause,5,three,focus
+VE+PA,gerund,18,three,focus
+VE+PA,infinitive,20,three,focus
+VE+PA,noun phrase,115,three,focus
+VE+PA,other,1,three,focus
+VE+PA,prepositional phrase,49,three,focus
+VE+PA,pronoun,7,three,focus
+other,adjective or participle,52,three,focus
+other,adverb,49,three,focus
+other,clause,11,three,focus
+other,gerund,8,three,focus
+other,infinitive,31,three,focus
+other,noun phrase,287,three,focus
+other,other,6,three,focus
+other,prepositional phrase,76,three,focus
+other,pronoun,25,three,focus
+DR+EC+US,none>past,3,three,tense
+DR+EC+US,none>pres,19,three,tense
+DR+EC+US,other>past,1,three,tense
+DR+EC+US,other>pres,7,three,tense
+DR+EC+US,past>past,20,three,tense
+DR+EC+US,past>pres,6,three,tense
+DR+EC+US,pres>past,5,three,tense
+DR+EC+US,pres>pres,122,three,tense
+VE+PA,none>past,3,three,tense
+VE+PA,none>pres,17,three,tense
+VE+PA,other>past,1,three,tense
+VE+PA,other>pres,7,three,tense
+VE+PA,past>past,22,three,tense
+VE+PA,past>pres,1,three,tense
+VE+PA,pres>past,4,three,tense
+VE+PA,pres>pres,203,three,tense
+other,none>past,6,three,tense
+other,none>pres,61,three,tense
+other,other>past,2,three,tense
+other,other>pres,39,three,tense
+other,past>past,45,three,tense
+other,past>pres,45,three,tense
+other,pres>other,1,three,tense
+other,pres>past,34,three,tense
+other,pres>pres,325,three,tense
+DR+EC+US,es,30,human,ser
+DR+EC+US,fue,1,human,ser
+VE+PA,es,54,human,ser
+VE+PA,fue,2,human,ser
+other,era,2,human,ser
+other,es,48,human,ser
+other,fue,3,human,ser
+other,seria,1,human,ser
+DR+EC+US,adjective or participle,6,human,focus
+DR+EC+US,adverb,3,human,focus
+DR+EC+US,clause,1,human,focus
+DR+EC+US,infinitive,2,human,focus
+DR+EC+US,noun phrase,14,human,focus
+DR+EC+US,prepositional phrase,4,human,focus
+DR+EC+US,pronoun,1,human,focus
+VE+PA,adjective or participle,5,human,focus
+VE+PA,adverb,2,human,focus
+VE+PA,clause,1,human,focus
+VE+PA,gerund,4,human,focus
+VE+PA,infinitive,3,human,focus
+VE+PA,noun phrase,25,human,focus
+VE+PA,prepositional phrase,13,human,focus
+VE+PA,pronoun,3,human,focus
+other,adjective or participle,1,human,focus
+other,adverb,6,human,focus
+other,clause,6,human,focus
+other,gerund,1,human,focus
+other,infinitive,3,human,focus
+other,noun phrase,20,human,focus
+other,prepositional phrase,12,human,focus
+other,pronoun,5,human,focus
+DR+EC+US,none>pres,7,human,tense
+DR+EC+US,other>pres,1,human,tense
+DR+EC+US,past>past,1,human,tense
+DR+EC+US,past>pres,1,human,tense
+DR+EC+US,pres>pres,21,human,tense
+VE+PA,none>pres,6,human,tense
+VE+PA,other>pres,2,human,tense
+VE+PA,past>past,2,human,tense
+VE+PA,past>pres,1,human,tense
+VE+PA,pres>pres,45,human,tense
+other,none>pres,8,human,tense
+other,other>other,1,human,tense
+other,other>pres,4,human,tense
+other,past>past,4,human,tense
+other,pres>past,1,human,tense
+other,pres>pres,36,human,tense

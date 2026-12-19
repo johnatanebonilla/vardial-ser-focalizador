@@ -1,0 +1,6 @@
+stage,tasks,gpu_hours,note
+spaCy on the ambiguous forms of ser,41,17.0,from the run logs
+first classification of the corpus with C,,5.7,upper limit because it was logged together with a run that is not used
+labelling with the three LLMs,11,6.5,includes a check of the guideline on the 600 tweets of the second audit
+training of 144 classifiers,144,7.2,
+classification of the corpus with C+N+P and C+N+H,42,5.7,

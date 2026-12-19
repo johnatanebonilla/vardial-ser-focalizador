@@ -1,8 +1,0 @@
-city_A,country_A,rate_A,n_A,fiable_A,city_B,country_B,rate_B,n_B,fiable_B,km,ratio
-Riohacha,Colombia,13.83,42813,False,Maracaibo,Venezuela,4.36,233188,True,163.16,3.17
-Barranquilla,Colombia,13.22,329356,True,Maracaibo,Venezuela,4.36,233188,True,343.86,3.03
-Cucuta,Colombia,5.88,188128,True,San Cristobal,Venezuela,6.26,206493,True,34.1,0.94
-Pasto,Colombia,3.6,23048,False,Quito,Ecuador,1.22,125909,True,208.79,2.96
-Quibdo,Colombia,19.82,28945,False,Esmeraldas,Ecuador,2.59,11248,False,625.88,7.65
-David,Panama,5.74,44527,False,San Jose,Costa Rica,0.62,216603,True,246.7,9.21
-Arauca,Colombia,8.72,6677,False,Barinas,Venezuela,5.56,116632,True,177.04,1.57

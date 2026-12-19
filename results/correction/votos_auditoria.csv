@@ -1,9 +1,0 @@
-patron,lectura,auditados,en_oro,consenso_sf,humano_sf,n_core,humano_sf_core,n_secondary,humano_sf_secondary,n_floor,humano_sf_floor,grupo_sf_consenso,grupo_disputado,grupo_no_sf_consenso_E0
-SSS,SF unánime,50,50,50,24,13,9,10,7,27,8,50,0,0
-SSN,Claude y Gemma,0,0,0,0,0,0,0,0,0,0,0,0,0
-SNS,Claude y Mistral,0,0,0,0,0,0,0,0,0,0,0,0,0
-SNN,solo Claude,9,9,8,5,4,3,3,1,2,1,0,9,0
-NSS,Gemma y Mistral,91,86,10,9,3,0,11,1,77,8,0,91,0
-NSN,solo Gemma,0,0,0,0,0,0,0,0,0,0,0,0,0
-NNS,solo Mistral,0,0,0,0,0,0,0,0,0,0,0,0,0
-NNN,ningún voto SF,50,50,0,4,2,1,7,1,41,2,0,0,50

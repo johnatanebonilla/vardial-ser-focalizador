@@ -1,0 +1,333 @@
+fuente,country,adm1,city,tweets_A,SF_A,amb_lejos_%,fiable,evidencia,tasa_A
+hisp,Argentina,Buenos Aires,Mar del Plata,89736,204,0.1556178026766262,True,A,2.2733
+hisp,Argentina,Entre Ríos,Parana,27334,47,0.0990947560126412,True,A,1.7195
+hisp,Argentina,Neuquén,Ciudad de Neuquen,50740,86,0.0725375932189575,True,A,1.6949
+hisp,Argentina,La Pampa,Santa Rosa,20443,45,0.018883958077613,True,A,2.2012
+hisp,Argentina,Santiago del Estero,Santiago del Estero,20114,41,0.014329213684399,True,A,2.0384
+hisp,Argentina,Buenos Aires,La Plata,132342,237,0.1394945031361876,True,A,1.7908
+hisp,Argentina,Buenos Aires,Bahia Blanca,47638,91,0.0894555987845398,True,A,1.9102
+hisp,Argentina,La Rioja,Ciudad La Rioja,8421,11,0.0,True,C,1.3063
+hisp,Argentina,Córdoba,Cordoba,152746,223,0.2292756322992047,True,A,1.4599
+hisp,Argentina,Catamarca,Catamarca,18918,24,0.035220716490004,True,B,1.2686
+hisp,Argentina,Santa Fe,Ciudad de Santa Fe,82806,125,0.180173850199747,True,A,1.5096
+hisp,Argentina,Entre Ríos,Concordia,25695,33,0.0531028095091077,True,A,1.2843
+hisp,Argentina,Salta,Ciudad de Salta,33439,41,0.0800433175600913,True,A,1.2261
+hisp,Argentina,Jujuy,Jujuy,11744,13,0.0,True,B,1.1069
+hisp,Argentina,Santa Fe,Rosario,120403,159,0.1649665139874815,True,A,1.3206
+hisp,Argentina,Ciudad de Buenos Aires,Buenos Aires,426602,526,0.1037827061419488,True,A,1.233
+hisp,Argentina,Chubut,Comodoro Rivadavia,19868,20,0.0468640162461923,True,B,1.0066
+hisp,Argentina,San Juan,San Juan,25409,20,0.0865503708235715,True,A,0.7871
+hisp,Argentina,Misiones,Posadas,53246,60,0.0849562619244753,True,A,1.1268
+hisp,Argentina,Mendoza,San Rafael,15543,22,0.0099344327438903,True,B,1.4154
+hisp,Argentina,Corrientes,Ciudad de Corrientes,64027,68,0.1687435098650052,True,A,1.0621
+hisp,Argentina,Formosa,Formosa,18794,18,0.1041345829483287,True,B,0.9578
+hisp,Argentina,Mendoza,Villa Nueva,56058,64,0.0975243269015437,True,A,1.1417
+hisp,Argentina,Tucumán,San Miguel de Tucuman,70323,70,0.2477139973699501,True,A,0.9954
+hisp,Argentina,Córdoba,Rio Cuarto,22841,21,0.0570213290593021,True,A,0.9194
+hisp,Argentina,San Luis,San Luis,442,0,0.0,False,,0.0
+hisp,Bolivia,Chuquisaca,Sucre,671,1,0.0,False,,1.4903
+hisp,Bolivia,La Paz,La Paz,7228,10,0.0,True,C,1.3835
+hisp,Bolivia,Santa Cruz,Santa Cruz,8921,15,0.0,True,C,1.6814
+hisp,Bolivia,Cochabamba,Cochabamba,2956,4,0.0,False,,1.3532
+hisp,Bolivia,Oruro,Oruro,401,1,0.0,False,,2.4938
+hisp,Bolivia,Potosí,Potosi,230,0,0.0,False,,0.0
+hisp,Bolivia,Santa Cruz,Montero,297,0,0.0,False,,0.0
+hisp,Bolivia,Tarija,Tarija,789,0,0.0,False,,0.0
+hisp,Chile,Valparaíso,San Antonio,12383,13,0.0,True,B,1.0498
+hisp,Chile,Antofagasta,Calama,7437,5,0.0,True,C,0.6723
+hisp,Chile,Maule,Curico,12727,15,0.0,True,B,1.1786
+hisp,Chile,Coquimbo,La Serena,7042,8,0.0,True,C,1.136
+hisp,Chile,Valparaíso,Los Andes,12987,15,0.0067553874214686,True,B,1.155
+hisp,Chile,Los Lagos,Puerto Mont,29628,38,83.86461460269055,False,A,1.2826
+hisp,Chile,Los Lagos,Osorno,7486,7,0.0067380904251735,True,C,0.9351
+hisp,Chile,Coquimbo,Ovalle,3784,5,0.0,False,,1.3214
+hisp,Chile,Tarapacá,Iquique,17948,26,0.0051975051975051,True,B,1.4486
+hisp,Chile,Libertador General Bernardo O'Higgins,Rancagua,24072,28,0.0096631428405774,True,A,1.1632
+hisp,Chile,Antofagasta,Antofagasta,25936,28,0.0084254516042059,True,A,1.0796
+hisp,Chile,La Araucanía,Temuco,20775,25,0.006662077235682,True,A,1.2034
+hisp,Chile,Maule,Talca,19435,21,0.0136955033097466,True,B,1.0805
+hisp,Chile,Los Ríos,Valdivia,10542,8,0.0047492401215805,True,B,0.7589
+hisp,Chile,Atacama,Copiapo,8475,8,0.0,True,C,0.944
+hisp,Chile,Arica y Parinacota,Arica,10205,14,0.0045793836149654,True,B,1.3719
+hisp,Chile,Valparaíso,Valparaiso,74037,76,0.009036513971096,True,A,1.0265
+hisp,Chile,Valparaíso,Quillota,37114,38,0.0016372239231159,True,A,1.0239
+hisp,Chile,Maule,Linares,5988,4,0.0,True,C,0.668
+hisp,Chile,Región Metropolitana de Santiago,Santiago,229828,233,0.0117903672699404,True,A,1.0138
+hisp,Chile,Magallanes y Antártica Chilena,Punta Arenas,12544,14,0.0022302013871852,True,B,1.1161
+hisp,Chile,Bío-Bío,Concepcion,54921,52,0.0161054172767203,True,A,0.9468
+hisp,Chile,Bío-Bío,Los Angeles,10130,16,0.0,True,B,1.5795
+hisp,Chile,Ñuble,Chillan,15948,21,0.0073869792179651,True,B,1.3168
+hisp,Colombia,Chocó,Quibdo,8425,191,0.0103644843669027,True,C,22.6706
+hisp,Colombia,Cesar,Valledupar,53347,801,0.1841369979264573,True,A,15.0149
+hisp,Colombia,La Guajira,Riohacha,17789,253,0.0256931305911755,True,B,14.2223
+hisp,Colombia,Atlántico,Barranquilla,137900,1847,0.5018885339875393,True,A,13.3938
+hisp,Colombia,Risaralda,Pereira,61241,759,0.1382974617591437,True,A,12.3937
+hisp,Colombia,Bolívar,Magangue,14663,163,0.0765317606806824,True,B,11.1164
+hisp,Colombia,Magdalena,Santa Marta,50187,537,0.2009429462770823,True,A,10.7
+hisp,Colombia,Sucre,Sincelejo,31703,341,70.29469396173877,False,A,10.7561
+hisp,Colombia,Caldas,Manizales,41869,414,0.0708298902136701,True,A,9.888
+hisp,Colombia,Córdoba,Monteria,37926,397,0.1550913585033684,True,A,10.4678
+hisp,Colombia,Quindío,Armenia,37059,371,0.1901869905705609,True,A,10.0111
+hisp,Colombia,Valle del Cauca,Buenaventura,21049,201,0.0219850501658871,True,A,9.5491
+hisp,Colombia,Santander,Barrancabermeja,22190,207,0.0734735862457446,True,A,9.3285
+hisp,Colombia,Arauca,Arauca,4245,37,0.0,False,,8.7161
+hisp,Colombia,Tolima,Ibague,90085,808,1.0697554317754252,True,A,8.9693
+hisp,Colombia,Antioquia,Medellin,117753,1067,0.1719578288248757,True,A,9.0613
+hisp,Colombia,Valle del Cauca,Tulua,8572,76,0.0286717798007311,True,C,8.8661
+hisp,Colombia,Bolívar,Cartagena,64269,501,0.2108079336620349,True,A,7.7954
+hisp,Colombia,Antioquia,Apartado,4056,32,0.0,False,,7.8895
+hisp,Colombia,San Andrés y Providencia,San Andres,5488,32,0.0,True,C,5.8309
+hisp,Colombia,Santander,Bucaramanga,80842,544,0.2651577559930801,True,A,6.7292
+hisp,Colombia,Norte de Santander,Cucuta,90820,584,0.2519561149855417,True,A,6.4303
+hisp,Colombia,Valle del Cauca,Cali,99382,626,0.273384556316756,True,A,6.2989
+hisp,Colombia,Cauca,Popayan,16092,91,0.0052178450300026,True,B,5.655
+hisp,Colombia,Casanare,Yopal,8428,48,0.0,True,C,5.6953
+hisp,Colombia,Meta,Villavicencio,34132,186,0.0557103064066852,True,A,5.4494
+hisp,Colombia,Bogota,Bogota,302698,1587,0.2315075723013892,True,A,5.2428
+hisp,Colombia,Boyacá,Tunja,18194,89,0.0131818301653001,True,B,4.8917
+hisp,Colombia,Caquetá,Florencia,5464,24,0.0,True,C,4.3924
+hisp,Colombia,Huila,Neiva,23942,128,0.035224851971753,True,A,5.3463
+hisp,Colombia,Nariño,Pasto,11387,44,0.0043387712599791,True,B,3.8641
+hisp,Costa Rica,Limón,Limon,29173,46,0.0019060325931573,True,A,1.5768
+hisp,Costa Rica,San José,Perez Zeledon,4431,4,0.0,False,,0.9027
+hisp,Costa Rica,Puntarenas,Punta Arenas,7891,11,0.005571651437486,True,C,1.394
+hisp,Costa Rica,San José,San Jose,75384,93,75.46756046776822,False,A,1.2337
+hisp,Costa Rica,Guanacaste,Liberia,5445,5,0.0,True,C,0.9183
+hisp,Cuba,Ciudad de la Habana,La Habana,894,2,0.0,False,,2.2371
+hisp,Ecuador,Esmeraldas,Esmeraldas,5787,16,0.0,True,C,2.7648
+hisp,Ecuador,Chimborazo,Riobamba,17208,32,0.0326308633582596,True,B,1.8596
+hisp,Ecuador,Manabi,Manta,26597,61,0.0561329500416744,True,A,2.2935
+hisp,Ecuador,Guayas,Guayaquil,147024,319,0.1378097828421863,True,A,2.1697
+hisp,Ecuador,Santo Domingo de los Tsáchilas,Santo Domingo,7826,13,0.0143245953301819,True,C,1.6611
+hisp,Ecuador,El Oro,Machala,24056,38,0.7622963783014391,True,A,1.5796
+hisp,Ecuador,Pichincha,Quito,65742,111,0.07465709361523,True,A,1.6884
+hisp,Ecuador,Tungurahua,Ambato,13382,27,0.0167841557569654,True,B,2.0176
+hisp,Ecuador,Azuay,Cuenca,20802,32,0.0650723930372539,True,A,1.5383
+hisp,Ecuador,Loja,Loja,10058,12,0.0092626898851426,True,B,1.1931
+hisp,El Salvador,San Miguel,San Miguel,16774,18,0.0,True,B,1.0731
+hisp,El Salvador,San Salvador,San Salvador,106296,106,0.0190864260001509,True,A,0.9972
+hisp,El Salvador,Santa Ana,Santa Ana,20747,22,0.0121838296213265,True,A,1.0604
+hisp,Guatemala,Alta Verapaz,Coban,4158,4,0.0,False,,0.962
+hisp,Guatemala,Suchitepéquez,Mazatenango,20256,22,0.0078145350351654,True,A,1.0861
+hisp,Guatemala,Jutiapa,Jutiapa,11490,15,0.0047833157945087,True,B,1.3055
+hisp,Guatemala,Guatemala,Guatemala,125633,135,5.63406900317087,True,A,1.0746
+hisp,Guatemala,Escuintla,Escuintla,32952,40,25.915159175290302,False,A,1.2139
+hisp,Guatemala,Quezaltenango,Quetzaltenango,39889,40,0.0346204195562094,True,A,1.0028
+hisp,Honduras,Comayagua,Siguatepeque,4821,11,0.0,False,,2.2817
+hisp,Honduras,Atlántida,La Ceiba,5511,9,0.0,True,C,1.6331
+hisp,Honduras,Cortés,San Pedro Sula,28855,25,0.0266546720642377,True,A,0.8664
+hisp,Honduras,Francisco Morazán,Tegucigalpa,52149,62,30.4515717524156,False,A,1.1889
+hisp,Honduras,Choluteca,Choluteca,8962,6,0.0046999107016966,True,C,0.6695
+hisp,Honduras,El Paraíso,Danli,12223,13,0.0,True,B,1.0636
+hisp,Honduras,Olancho,Juticalpa,3064,1,0.0,False,,0.3264
+hisp,Mexico,San Luis Potosí,Ciudad Valles,3950,7,0.0,False,,1.7722
+hisp,Mexico,Chihuahua,Cuautemoc,2381,3,0.0,False,,1.26
+hisp,Mexico,Veracruz,Cordoba,5291,9,0.0546672133388,True,C,1.701
+hisp,Mexico,Baja California,Mexicali,13727,19,0.00792455820588,True,B,1.3841
+hisp,Mexico,Coahuila,Piedras Negras,13225,20,0.0774981765134938,True,B,1.5123
+hisp,Mexico,Tamaulipas,Matamoros,11574,17,0.0267058352249966,True,B,1.4688
+hisp,Mexico,Quintana Roo,Chetumal,13346,17,0.0266897978247814,True,B,1.2738
+hisp,Mexico,Sonora,Nogales,10047,18,0.0169715895590781,True,B,1.7916
+hisp,Mexico,Zacatecas,Fresnillo,3627,3,0.0,False,,0.8271
+hisp,Mexico,Quintana Roo,Cancun,60230,71,0.1948538170926789,True,A,1.1788
+hisp,Mexico,Chihuahua,Juarez,19329,21,0.0317075982935547,True,B,1.0865
+hisp,Mexico,Chiapas,Tapachula,34578,42,0.1415950623260317,True,A,1.2146
+hisp,Mexico,Yucatán,Merida,92788,111,0.2398965737728637,True,A,1.1963
+hisp,Mexico,Guerrero,Iguala,5648,6,0.0,True,C,1.0623
+hisp,Mexico,Tabasco,Villahermosa,81972,91,0.2708160777270062,True,A,1.1101
+hisp,Mexico,Coahuila,Monclova,13056,17,0.0479819362122495,True,B,1.3021
+hisp,Mexico,Tamaulipas,Nuevo Laredo,10212,9,0.0180169359197645,True,B,0.8813
+hisp,Mexico,Veracruz,Coatzacoalcos,27721,28,0.0892987849509588,True,A,1.0101
+hisp,Mexico,Veracruz,Veracruz,60475,62,0.1802939422638465,True,A,1.0252
+hisp,Mexico,Hidalgo,Tulancingo de Bravo,21278,29,0.1299861889674222,True,A,1.3629
+hisp,Mexico,Guerrero,Acapulco,33682,38,0.080130628042696,True,A,1.1282
+hisp,Mexico,Baja California,Tijuana,32238,30,0.0906125407756433,True,A,0.9306
+hisp,Mexico,Michoacán,Uruapan,6246,7,0.0086043710204784,True,C,1.1207
+hisp,Mexico,Chihuahua,Parral,1581,2,0.0,False,,1.265
+hisp,Mexico,Chiapas,Tuxtla Gutierrez,22159,25,0.2751500222740494,True,A,1.1282
+hisp,Mexico,Baja California Sur,La Paz,9503,4,0.0044019896993441,True,C,0.4209
+hisp,Mexico,Sinaloa,Mazatlan,22392,27,0.0563456905261521,True,A,1.2058
+hisp,Mexico,Jalisco,Guadalajara,123128,108,0.204908701789536,True,A,0.8771
+hisp,Mexico,Distrito Federal,Ciudad de Mexico,386301,374,0.1934423551989547,True,A,0.9682
+hisp,Mexico,Tamaulipas,Reynosa,25345,31,0.0674543150320919,True,A,1.2231
+hisp,Mexico,Coahuila,Torreon,41048,32,0.1274225702365538,True,A,0.7796
+hisp,Mexico,Nayarit,Tepic,8679,8,0.0,True,C,0.9218
+hisp,Mexico,Sinaloa,Culiacan,32735,31,0.0767307412454193,True,A,0.947
+hisp,Mexico,Querétaro,San Juan del Rio,18316,19,0.0582631747603926,True,B,1.0373
+hisp,Mexico,Guerrero,Chilpacingo,7355,4,0.0,True,C,0.5438
+hisp,Mexico,Hidalgo,Pachuca de Soto,44769,36,0.1474885719258709,True,A,0.8041
+hisp,Mexico,Tamaulipas,Ciudad Victoria,22629,26,0.1444873647273906,True,A,1.149
+hisp,Mexico,Jalisco,Puerto Vallarta,18898,18,0.0165975103734439,True,B,0.9525
+hisp,Mexico,Guanajuato,Leon,51315,47,0.1437950542069513,True,A,0.9159
+hisp,Mexico,Nuevo León,Monterrey,174514,157,0.3465409385748251,True,A,0.8996
+hisp,Mexico,México,Toluca,178090,172,0.3083668499238679,True,A,0.9658
+hisp,Mexico,Chiapas,San Cristobal de las Casas,49390,43,0.2119779542927535,True,A,0.8706
+hisp,Mexico,Sonora,Hermosillo,66203,65,0.1512654502648616,True,A,0.9818
+hisp,Mexico,Oaxaca,Tuxtepec,6184,5,0.0159616919393455,True,C,0.8085
+hisp,Mexico,Morelos,Cuernavaca,49923,52,0.1354731137974155,True,A,1.0416
+hisp,Mexico,Aguascalientes,Aguascalientes,25276,19,0.058154186132165,True,A,0.7517
+hisp,Mexico,Puebla,Puebla,113582,100,0.4727173415372752,True,A,0.8804
+hisp,Mexico,San Luis Potosí,San Luis Potosi,35058,30,0.0927054759727725,True,A,0.8557
+hisp,Mexico,Coahuila,Ciudad Acuña,2232,3,0.0,False,,1.3441
+hisp,Mexico,Puebla,Tehuacan,6739,6,0.0324490954814634,True,C,0.8903
+hisp,Mexico,Quintana Roo,Playa del Carmen,33961,30,0.0806584362139917,True,A,0.8834
+hisp,Mexico,Guanajuato,Salamanca,34596,34,0.1144953925950449,True,A,0.9828
+hisp,Mexico,Zacatecas,Zacatecas,13883,11,0.0213857998289136,True,B,0.7923
+hisp,Mexico,Sinaloa,Los Mochis,13943,13,0.0383424273705943,True,B,0.9324
+hisp,Mexico,Veracruz,Orizaba,23373,20,0.09328706295011,True,A,0.8557
+hisp,Mexico,Sonora,San Luis Rio Colorado,2402,0,0.0,False,,0.0
+hisp,Mexico,Baja California,Ensenada,7221,9,0.0072679700559633,True,C,1.2464
+hisp,Mexico,Chihuahua,Delicias,2431,3,0.0429092469427161,False,,1.2341
+hisp,Mexico,Tamaulipas,Tampico,42840,45,0.221787102940767,True,A,1.0504
+hisp,Mexico,Campeche,Ciudad del Carmen,18034,25,0.0756124609335618,True,B,1.3863
+hisp,Mexico,Oaxaca,Oaxaca de Juarez,28617,22,0.074074074074074,True,A,0.7688
+hisp,Mexico,Campeche,Campeche,31599,36,0.1368593473856632,True,A,1.1393
+hisp,Mexico,Colima,Colima,10902,9,0.0339356918639178,True,B,0.8255
+hisp,Mexico,Querétaro,Santiago de Queretaro,81913,58,16.73306997107517,True,A,0.7081
+hisp,Mexico,Sonora,Ciudad Obregon,16813,18,0.0399510599515593,True,B,1.0706
+hisp,Mexico,Guanajuato,Irapuato,8848,8,0.0382555470543228,True,C,0.9042
+hisp,Mexico,Chihuahua,Chihuahua,24317,27,0.0765682127064949,True,A,1.1103
+hisp,Mexico,Veracruz,Xalapa,44233,39,0.1299782122852788,True,A,0.8817
+hisp,Mexico,Durango,Victoria de Durango,17371,8,0.0392047045645477,True,B,0.4605
+hisp,Mexico,Michoacán,Zamora,3523,2,0.0747523827321995,False,,0.5677
+hisp,Mexico,Veracruz,Poza Rica de Hidalgo,18399,18,0.0231679911034914,True,B,0.9783
+hisp,Mexico,Michoacán,Morelia,31030,22,0.0581742471793144,True,A,0.709
+hisp,Mexico,Sonora,Guaymas,9397,4,0.0219259778986142,True,C,0.4257
+hisp,Mexico,Sonora,Navojoa,5279,3,0.0162906247454589,True,C,0.5683
+hisp,Nicaragua,Estelí,Esteli,1779,4,0.0,False,,2.2485
+hisp,Nicaragua,Matagalpa,Matagalpa,5424,5,0.0,True,C,0.9218
+hisp,Nicaragua,Managua,Managua,37479,49,0.0080688108186615,True,A,1.3074
+hisp,Nicaragua,Chinandega,Chinandega,5797,5,0.0112625295641401,True,C,0.8625
+hisp,Panama,Chiriquí,David,17064,109,0.013474970242774,True,B,6.3877
+hisp,Panama,Veraguas,Santiago,19989,105,0.0931419199384453,True,B,5.2529
+hisp,Panama,Coclé,Penonome,12149,65,0.0,True,B,5.3502
+hisp,Panama,Panama,Panama,127381,671,0.0267954681305695,True,A,5.2677
+hisp,Panama,Colón,Colon,14601,69,0.0054451402123604,True,B,4.7257
+hisp,Paraguay,Guairá,Villarrica,7855,11,0.0269058295964125,True,C,1.4004
+hisp,Paraguay,Concepción,Concepcion,3261,4,0.0,False,,1.2266
+hisp,Paraguay,Amambay,Pedro Juan Caballero,5898,9,0.0,True,C,1.5259
+hisp,Paraguay,Alto Paraná,Ciudad del Este,28527,26,0.0195497541242462,True,A,0.9114
+hisp,Paraguay,Asunción,Asuncion,167572,157,0.0393405475155132,True,A,0.9369
+hisp,Paraguay,Caaguazú,Caaguazu,11596,8,0.0055314323644107,True,B,0.6899
+hisp,Peru,Ucayali,Pucallpa,1623,2,0.0,False,,1.2323
+hisp,Peru,Tacna,Tacna,2961,1,0.0,False,,0.3377
+hisp,Peru,Arequipa,Arequipa,10775,10,0.0166814946619217,True,B,0.9281
+hisp,Peru,Áncash,Chimbote,4131,3,0.0,False,,0.7262
+hisp,Peru,Ica,Ica,4663,5,0.0130497194310322,False,,1.0723
+hisp,Peru,Piura,Piura,6998,8,0.0090678273485672,True,C,1.1432
+hisp,Peru,Lima Province,Lima,158157,148,0.0238450074515648,True,A,0.9358
+hisp,Peru,Cusco,Cusco,6120,6,0.011102475852115,True,C,0.9804
+hisp,Peru,Lambayeque,Chiclayo,10093,11,0.0314086792650369,True,B,1.0899
+hisp,Peru,Loreto,Iquitos,3517,1,0.0,False,,0.2843
+hisp,Peru,La Libertad,Trujillo,22861,25,0.0213166589689842,True,A,1.0936
+hisp,Peru,Cajamarca,Cajamarca,2152,0,0.0,False,,0.0
+hisp,Peru,Junín,Huancayo,1928,0,0.0,False,,0.0
+hisp,Peru,Puno,Juliaca,506,0,0.0,False,,0.0
+hisp,Puerto Rico,Puerto Rico,Ponce,37436,81,0.0,True,A,2.1637
+hisp,Puerto Rico,Puerto Rico,San Juan,109794,225,0.0,True,A,2.0493
+hisp,Puerto Rico,Puerto Rico,Mayaguez,21544,44,0.0,True,A,2.0423
+hisp,Republica Dominicana,Distrito Nacional,Santo Domingo,198860,447,77.74333918965424,False,A,2.2478
+hisp,Republica Dominicana,Duarte,San Francisco de Macoris,41646,81,0.0230200054809536,True,A,1.945
+hisp,Republica Dominicana,San Pedro de Macorís,San Pedro de Macoris,65609,122,8.915071782505622,True,A,1.8595
+hisp,Republica Dominicana,Santiago,Santiago de los Caballeros,63685,126,0.0234030286943964,True,A,1.9785
+hisp,Republica Dominicana,La Altagracia,Higuey,32011,60,0.0,True,A,1.8744
+hisp,Spain,Santa Cruz de Tenerife,Santa Cruz de Tenerife,40227,33,0.0302633996606175,True,A,0.8203
+hisp,Spain,Baleares,Palma de Mayorca,45163,76,0.0488464390073705,True,A,1.6828
+hisp,Spain,Bizkaia,Bilbao,81571,61,0.1475208559944353,True,A,0.7478
+hisp,Spain,Almería,Almeria,57416,45,0.0934704232874883,True,A,0.7838
+hisp,Spain,Cantabria,Santander,50106,33,0.0547130131482209,True,A,0.6586
+hisp,Spain,Salamanca,Salamanca,42875,39,0.0308710458531502,True,A,0.9096
+hisp,Spain,Álava,Vitoria,22565,18,0.0057014709795127,True,A,0.7977
+hisp,Spain,La Rioja,Logroño,22596,19,0.0018924340486734,True,A,0.8409
+hisp,Spain,Lérida,Lerida,11409,7,0.004217629692113,True,B,0.6136
+hisp,Spain,Málaga,Malaga,142145,100,0.3107316711556994,True,A,0.7035
+hisp,Spain,Córdoba,Cordoba,62719,48,0.1025449799571175,True,A,0.7653
+hisp,Spain,León,Leon,30268,23,0.0133028255201404,True,A,0.7599
+hisp,Spain,Navarra,Pamplona,33015,28,0.0155850227930958,True,A,0.8481
+hisp,Spain,Badajoz,Badajoz,38239,28,0.0450222915248281,True,A,0.7322
+hisp,Spain,Alicante,Alicante,102550,59,0.1798212294114794,True,A,0.5753
+hisp,Spain,Castellón,Castellon de la Plana,46532,33,0.0541828203092157,True,A,0.7092
+hisp,Spain,Asturias,Gijon,40310,32,0.1102021786123002,True,A,0.7938
+hisp,Spain,Barcelona,Barcelona,184508,117,0.0967364044811881,True,A,0.6341
+hisp,Spain,Cádiz,Cadiz,106314,113,0.1853492110356592,True,A,1.0629
+hisp,Spain,Murcia,Murcia,102071,71,0.2742475696997281,True,A,0.6956
+hisp,Spain,Madrid,Madrid,347184,229,0.1967993792887893,True,A,0.6596
+hisp,Spain,Burgos,Burgos,22123,17,0.0075104677143769,True,A,0.7684
+hisp,Spain,Asturias,Oviedo,77107,54,0.1483087383902835,True,A,0.7003
+hisp,Spain,Granada,Granada,94130,52,0.1353186308938521,True,A,0.5524
+hisp,Spain,La Coruña,La Coruña,60942,41,0.1017800065184948,True,A,0.6728
+hisp,Spain,Valladolid,Valladolid,53924,31,0.0465742823977873,True,A,0.5749
+hisp,Spain,Tarragona,Tarragona,36707,18,0.0044910179640718,True,A,0.4904
+hisp,Spain,Sevilla,Sevilla,205821,131,0.3723336843991312,True,A,0.6365
+hisp,Spain,Las Palmas,Las Palmas de la Gran Canaria,11440,9,0.0,True,B,0.7867
+hisp,Spain,Huelva,Huelva,62458,49,0.1071728323326231,True,A,0.7845
+hisp,Spain,Albacete,Albacete,27541,16,0.0120148984741078,True,A,0.581
+hisp,Spain,Valencia,Valencia,154763,102,0.2597756606833762,True,A,0.6591
+hisp,Spain,Gipuzkoa,San Sebastian,37059,32,0.0234962406015037,True,A,0.8635
+hisp,Spain,Zaragoza,Zaragoza,66915,34,0.081391142576611,True,A,0.5081
+hisp,Spain,Lugo,Lugo,12770,6,0.0,True,B,0.4699
+hisp,Spain,Orense,Orense,19991,7,0.0073501038202164,True,B,0.3502
+hisp,Uruguay,Paysandú,Paysandu,26971,46,0.0263441229697844,True,A,1.7055
+hisp,Uruguay,Tacuarembó,Tucuarembo,3186,2,0.0,False,,0.6277
+hisp,Uruguay,Rivera,Rivera,5053,10,0.0126526222559625,True,C,1.979
+hisp,Uruguay,Maldonado,Maldonado,25105,26,0.0086912435721011,True,A,1.0357
+hisp,Uruguay,Montevideo,Montevideo,102676,163,0.0496357611060015,True,A,1.5875
+hisp,Uruguay,Cerro Largo,Melo,3282,5,0.009406452826639,False,,1.5235
+hisp,Uruguay,Salto,Salto,25667,26,0.0243412645286922,True,A,1.013
+hisp,USA,Pennsylvania,Philadelphia,6770,34,0.0171585449553877,True,C,5.0222
+hisp,USA,Louisiana,New Orleans,2758,9,0.0238606537819136,False,,3.2632
+hisp,USA,Georgia,Atlanta,5914,18,0.0,True,C,3.0436
+hisp,USA,Alabama,Birminham,354,1,0.0,False,,2.8249
+hisp,USA,Florida,Cape Coral,1467,5,0.0,False,,3.4083
+hisp,USA,California,Bakersfield,1495,5,0.0,False,,3.3445
+hisp,USA,New Mexico,Albuquerque,1186,2,0.0,False,,1.6863
+hisp,USA,Florida,Miami,65502,165,0.0266742540100295,True,A,2.519
+hisp,USA,Florida,Tallahassee,450,2,0.0,False,,4.4444
+hisp,USA,Florida,Orlando,33996,95,0.0161335860928487,True,A,2.7944
+hisp,USA,California,Sacramento,2573,3,0.0,False,,1.166
+hisp,USA,Florida,Tampa,6949,23,0.0091340884179758,True,C,3.3098
+hisp,USA,Florida,Jacksonville,1607,7,0.0,False,,4.3559
+hisp,USA,New York,New York,52499,120,0.0311907675328102,True,A,2.2858
+hisp,USA,Texas,Austin,7190,12,0.0,True,C,1.669
+hisp,USA,Texas,Plano,4346,5,0.0,False,,1.1505
+hisp,USA,District of Columbia,Washington DC,18068,30,0.016693376068376,True,B,1.6604
+hisp,USA,Texas,Dallas,15956,31,0.0170452124259598,True,B,1.9428
+hisp,USA,Texas,Houston,25549,48,0.0228091784133935,True,A,1.8787
+hisp,USA,Texas,Corpus Christi,907,3,0.0,False,,3.3076
+hisp,USA,California,Los Angeles,41113,74,0.0464482566421007,True,A,1.7999
+hisp,USA,California,San Jose,5502,9,0.0,True,C,1.6358
+hisp,USA,Florida,Port St Lucie,937,1,0.0,False,,1.0672
+hisp,USA,California,Oakland,12511,23,0.0109781534745855,True,B,1.8384
+hisp,USA,Illinois,Chicago,8227,11,0.0082808877111626,True,C,1.3371
+hisp,USA,Arizona,Phoenix,8400,14,0.0076988220802217,True,C,1.6667
+hisp,USA,Texas,El Paso,19118,26,0.0087412587412587,True,B,1.36
+hisp,USA,Texas,San Antonio,10677,10,0.0328774329300368,True,B,0.9366
+hisp,USA,Arizona,Tucson,4841,3,0.0133368898372899,False,,0.6197
+hisp,USA,California,San Francisco,1747,3,0.0,False,,1.7172
+hisp,USA,Texas,Laredo,9972,11,0.0,True,C,1.1031
+hisp,USA,Texas,Arlington,6260,10,0.0344036697247706,True,C,1.5974
+hisp,USA,California,San Diego,23925,28,0.0078226857887874,True,A,1.1703
+hisp,USA,California,Fresno,1700,3,0.0,False,,1.7647
+hisp,USA,New Mexico,Las Cruces,303,0,0.0,False,,0.0
+hisp,Venezuela,Lara,Barquisimeto,29806,265,0.0751685419651875,True,A,8.8908
+hisp,Venezuela,Lara,Carora,71381,623,0.0759632562915863,True,A,8.7278
+hisp,Venezuela,Portuguesa,Acarigua,16864,129,0.003015499668295,True,B,7.6494
+hisp,Venezuela,Falcón,Punto Fijo,31163,217,0.0170837960194755,True,A,6.9634
+hisp,Venezuela,Mérida,Merida,18177,128,0.022554695135704,True,B,7.0419
+hisp,Venezuela,Carabobo,Puerto Cabello,38551,275,0.054053219255301,True,A,7.1334
+hisp,Venezuela,Carabobo,Valencia,79095,575,0.1071237279057311,True,A,7.2697
+hisp,Venezuela,Táchira,San Cristobal,97105,625,0.1288179260313909,True,A,6.4363
+hisp,Venezuela,Aragua,Maracay,175549,1153,11.811753505821637,True,A,6.568
+hisp,Venezuela,Anzoátegui,El Tigre,11929,67,0.0,True,B,5.6166
+hisp,Venezuela,Zulia,Ciudad Ojeda,19430,122,0.0147379590874255,True,B,6.279
+hisp,Venezuela,Barinas,Barinas,56287,333,49.07401056313876,False,A,5.9161
+hisp,Venezuela,Bolívar,Ciudad Bolivar,21194,133,0.0190815417885765,True,A,6.2754
+hisp,Venezuela,Bolívar,Ciudad Guayana,54483,300,0.0604531568638514,True,A,5.5063
+hisp,Venezuela,Distrito Capital,Caracas,226599,1223,9.880612370783666,True,A,5.3972
+hisp,Venezuela,Falcón,Coro,17999,103,0.0055753791257805,True,B,5.7225
+hisp,Venezuela,Zulia,Cabimas,54978,263,0.0806458920432407,True,A,4.7837
+hisp,Venezuela,Anzoátegui,Barcelona,50222,254,0.8201506853123524,True,A,5.0575
+hisp,Venezuela,Monagas,Maturin,28016,134,0.0173861640906166,True,A,4.783
+hisp,Venezuela,Portuguesa,Guanare,10492,53,0.0,True,B,5.0515
+hisp,Venezuela,Sucre,Cumana,13434,60,0.0036813429539095,True,B,4.4663
+hisp,Venezuela,Zulia,Maracaibo,120129,541,0.1114980187659742,True,A,4.5035
