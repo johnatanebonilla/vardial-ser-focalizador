@@ -1,6 +1,4 @@
 #!/bin/bash
-# E3. Muestra estratificada por país para anotar (CPU).
-# Uso:  sbatch slurm/03_muestra.sbatch
 #SBATCH --job-name=vh_muestra
 #SBATCH --partition=longrun
 #SBATCH --cpus-per-task=4

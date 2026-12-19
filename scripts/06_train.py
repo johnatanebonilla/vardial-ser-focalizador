@@ -1,22 +1,3 @@
-"""E6. Entrena hisp-model (un modelo × semilla por tarea del array) y predice test/test_geo.
-
-Adapta src/train.py (run_one, CANDIDATES, MAX_LEN=64, mismos hiperparámetros y early stopping
-sobre macro-F1 de val). Cambios: checkpoints base locales en models/hf/ (sin red en los
-nodos), preprocess_tweet de scripts/preprocess.py en vez de pysentimiento, warmup en pasos
-(API de transformers 5.x) y predicciones guardadas para evaluar en local por país.
-
-Modo --predecir: solo predice test/test_geo con un modelo ya entrenado (p. ej. el v2
-colombiano), para comparar en los mismos splits.
-
-Uso:  $PY scripts/06_train.py --tarea 0          (tareas 0-5: robertuito/beto × 42, 1337, 2024)
-      $PY scripts/06_train.py --predecir models/ser_foc_classifier_v2 --tag v2
-      $PY scripts/06_train.py --tarea 0 --loco Venezuela   (deja fuera un país del train/val)
-      $PY scripts/06_train.py --tarea 0 --variante solo_neg  (ablación, 3-nov-2026: Colombia + solo los no SF
-                                   de los otros 20 países en train/val)
-      $PY scripts/06_train.py --tarea 0 --variante solo_col  (línea base: solo Colombia en train/val)
-Salidas: models/hisp/<modelo>_seed<N>/ (+ seleccion.json), out/train_hisp/<tag>.json,
-         out/train_hisp/pred_<tag>.parquet (id, split, pais, label, pred, p_*)
-"""
 import argparse
 import json
 import os
@@ -44,7 +25,7 @@ ID2LABEL = {i: l for l, i in LABEL2ID.items()}
 MAX_LEN = 64
 SEEDS = [42, 1337, 2024]
 CANDIDATES = {
-    # robertuito exige su propio preprocesado (preprocess_tweet)
+
     "robertuito": (os.path.join(VH, "models", "hf", "robertuito-base-cased"), True),
     "beto":       (os.path.join(VH, "models", "hf", "bert-base-spanish-wwm-cased"), False),
 }
@@ -73,7 +54,7 @@ def compute_metrics(p):
 def textos(df, use_pysent):
     if use_pysent:
         return [preprocess_tweet(str(t), lang="es") for t in df.tweet]
-    return list(df.text)                    # normalize_text de src/data.py (05_gold.py)
+    return list(df.text)
 
 
 def build(df, tok, use_pysent):
@@ -81,7 +62,6 @@ def build(df, tok, use_pysent):
 
 
 def predecir(model, tok, df, use_pysent, tag):
-    """Probabilidades sobre test y test_geo (y val), en el orden de LABELS."""
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = model.to(dev).eval()
     id2 = {int(k): v for k, v in model.config.id2label.items()}

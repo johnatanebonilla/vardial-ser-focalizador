@@ -1,13 +1,3 @@
-"""E7g. ¿Qué umbral de fiabilidad hace falta? Estabilidad entre mitades de hablantes según el umbral.
-
-Para cada umbral (tuits con ser tras el tope de 10 por hablante), se reparten los hablantes al azar en dos mitades,
-se calcula la tasa de SF de cada unidad en cada mitad y se mide la correlación de Spearman entre las dos mitades en
-las unidades que superan el umbral (en el total). Se repite 30 veces. También se da la anchura relativa mediana del
-IC bootstrap de esas unidades (anchura / tasa). Fuentes: col (departamentos de Colombia) y hisp (unidades de 21 países).
-
-Uso:  python scripts/07g_umbral.py
-Salida: results/tables/umbral_fiabilidad.md (+ .csv)
-"""
 import os
 
 import numpy as np
@@ -55,7 +45,7 @@ def main():
                 idx = idx.intersection(ta.index).intersection(tb.index)
                 if len(idx) >= 4:
                     rhos[u].append(spearmanr(ta[idx], tb[idx])[0])
-        # anchura relativa del IC (aprox. bootstrap de hablantes, 300 réplicas) por unidad
+
         anch = {}
         for u_name, gg in g.groupby("unidad"):
             n, x = gg.k.values, gg.sf_k.values

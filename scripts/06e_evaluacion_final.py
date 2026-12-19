@@ -1,22 +1,3 @@
-"""E6e. Protocolo de evaluación único del artículo de VarDial (Plan D, 4-nov-2026).
-
-Conjunto principal: test_geo fuera de Colombia, ponderado por 1/pi (Horvitz-Thompson), media y desviación
-de 3 semillas. test_geo se muestreó estratificando por la predicción del modelo colombiano v2, así que sin
-ponderar las métricas describen una muestra enriquecida en SF predichos y no la población.
-
-  1. Tabla única: v2 / solo_col / solo_neg / completo (RoBERTuito) y BETO; P, R, F1 de SF y macro-F1,
-     ponderadas y sin ponderar; Colombia por clase y matriz de confusión.
-  2. Robustez a la fuente de etiquetas: las mismas métricas con cinco referencias (Claude, Gemma, Mistral,
-     SF estricto = 3 votos, SF laxo = >= 2 votos) y la tasa por diseño por país con cada una (rho con la principal).
-  3. Umbral y prior de v2: AUPRC ponderada; v2 con el umbral que maximiza la F1 ponderada en val fuera de Colombia
-     (si v2 no tiene val, se elige en el propio test_geo y se dice); corrección de prior por país (Saerens et al., 2002).
-  4. LOCO agregado: delta de F1 SF (LOCO - completo) sobre los mismos ítems fuera de Colombia, bootstrap pareado
-     por ítem; ruido entre semillas del completo como referencia.
-  5. Mecanismo: qué predice hisp sobre los errores codificados de v2 que caen en test_geo.
-
-Uso:  python scripts/06e_evaluacion_final.py
-Salida: results/eval/evaluacion_final.md (+ evaluacion_final_*.csv)
-"""
 import glob
 import os
 
@@ -40,7 +21,6 @@ rng = np.random.default_rng(42)
 
 
 def prf(y, p, w=None):
-    """P, R, F1 de SF y macro-F1, con pesos opcionales."""
     w = np.ones(len(y)) if w is None else np.asarray(w, float)
     y, p = np.asarray(y), np.asarray(p)
     out = {}
@@ -69,7 +49,7 @@ def main():
     pob = pd.read_csv(os.path.join(AN, "muestra", "poblacion.csv"))
     md = ["# Evaluación final (E6e): test_geo fuera de Colombia, ponderado por 1/π\n"]
 
-    # ---- 1. tabla única
+
     filas, colombia = [], []
     for conf, archivos in CONFIG.items():
         for f in archivos:
@@ -83,7 +63,7 @@ def main():
             filas.append(r)
             c = p[(p.split == "test_geo") & (p.pais == "Colombia")]
             cm = prf(c.label, c.pred)
-            porclase = {cl: prf(c.label, c.pred)["macro_F1"] for cl in []}  # placeholder
+            porclase = {cl: prf(c.label, c.pred)["macro_F1"] for cl in []}
             f1c = {}
             for cl in LABELS:
                 tp = ((c.label == cl) & (c.pred == cl)).sum()
@@ -111,7 +91,7 @@ def main():
         p = carga(CONFIG[conf][0]); c = p[(p.split == "test_geo") & (p.pais == "Colombia")]
         md += [f"Matriz de confusión, {conf} (filas: referencia):\n", pd.crosstab(c.label, c.pred).to_markdown(), ""]
 
-    # ---- 2. robustez a la fuente de etiquetas
+
     votos_sf = (may.claude == "SF").astype(int) + (may.gemma_nothink == "SF").astype(int) + (may.mistral_nothink == "SF").astype(int)
     fuentes = {"consenso final": fin.etiqueta, "Claude": may.claude, "Gemma": may.gemma_nothink, "Mistral": may.mistral_nothink,
                "SF estricto (3 votos)": fin.etiqueta.where(votos_sf == 3, fin.etiqueta.where(fin.etiqueta != "SF", "COP")),
@@ -129,7 +109,7 @@ def main():
             rob.append({"referencia": nombre, "config": conf, **v.round(3).to_dict(), "n": len(g)})
     rob = pd.DataFrame(rob)
     rob.to_csv(os.path.join(OUT, "evaluacion_final_fuentes.csv"), index=False)
-    # tasa por diseño por fuente
+
     cl = pd.read_csv(os.path.join(AN, "muestra", "clave.csv")).set_index("id").join(fin)
     cl = cl[~cl.errata & ~cl.fusion & ~cl.retweeted]
     dis = {}
@@ -152,7 +132,7 @@ def main():
     md += ["## 2. Robustez a la fuente de etiquetas (ponderado; media de semillas)\n", rob.to_markdown(index=False), "",
            "Tasa de SF por diseño (‰) según la fuente de etiquetas:\n", dis.round(2).to_markdown(), ""]
 
-    # ---- 3. umbral y prior de v2
+
     p2 = carga("pred_v2.parquet")
     tiene_val = (p2.split == "val").any()
     sel = p2[(p2.split == ("val" if tiene_val else "test_geo")) & (p2.pais != "Colombia")].merge(k, on="id", how="left")
@@ -164,11 +144,11 @@ def main():
     auprc_v2 = average_precision_score(g.label == "SF", g.p_SF, sample_weight=w)
     ph = carga("pred_robertuito_seed42.parquet"); gh = ph[(ph.split == "test_geo") & (ph.pais != "Colombia")].merge(k, on="id")
     auprc_h = average_precision_score(gh.label == "SF", gh.p_SF, sample_weight=1 / gh.pi)
-    # corrección de prior (EM de Saerens) por país sobre las 4 probabilidades
+
     filas_em = []
     for pais, gp in g.groupby("pais"):
         P = gp[[f"p_{c}" for c in LABELS]].to_numpy(); P = P / P.sum(1, keepdims=True)
-        prior_tr = np.array([0.36, 0.17, 0.30, 0.16])          # composición del train de v2 (COP, EC, SF, SH)
+        prior_tr = np.array([0.36, 0.17, 0.30, 0.16])
         prior = prior_tr.copy()
         for _ in range(100):
             Q = P * (prior / prior_tr); Q /= Q.sum(1, keepdims=True)
@@ -187,7 +167,7 @@ def main():
            f"- v2 con corrección de prior por país (EM): P {em['P_SF']:.2f}, R {em['R_SF']:.2f}, F1 {em['F1_SF']:.2f}.",
            f"- Mediana de p(SF) de los falsos positivos de v2: {g[(g.pred == 'SF') & (g.label != 'SF')].p_SF.median():.3f}.\n"]
 
-    # ---- 4. LOCO agregado
+
     full = carga("pred_robertuito_seed42.parquet").set_index("id")
     partes = []
     for f in sorted(glob.glob(os.path.join(TR, "pred_loco_*_robertuito_seed42.parquet"))):
@@ -215,7 +195,7 @@ def main():
            f"Δ = {d0:+.3f} [{lo_ci:+.3f}, {hi_ci:+.3f}] (bootstrap pareado, {NBOOT} réplicas, n = {len(L):,}).",
            f"- Ruido entre las 3 semillas del completo en el mismo conjunto: F1 SF {np.mean(ruido):.3f} ± {np.std(ruido, ddof=1):.3f}.\n"]
 
-    # ---- 5. mecanismo
+
     e = pd.read_csv(os.path.join(OUT, "errores_v2_muestra.csv"))
     e = e[e.id.isin(full.index)].assign(pred_hisp=lambda d: full.loc[d.id, "pred"].values)
     NOM = {"A": "yuxtaposición sin puntuación", "B": "errata u otra palabra", "C": "formas de ir / otros valores",

@@ -1,13 +1,3 @@
-"""Effect of the deduplication on the classifier rate per country (21-country collection).
-Runs step 1 and the cap of 07_agregar.py twice for each country, with the deduplication and without it, and writes
-one row per country and condition. It replaces the comparison with the tables of 22 Oct 2026, which were not kept.
-
-Usage: python scripts/07i_dedup_efecto.py   (needs the labelled corpus, as 07_agregar.py does; on the cluster it reads
-$VH/data/labeled/hisp and a copy of ciudad_adm1.csv next to this file)
-Output: dedup_efecto.csv next to this file; 07i_dedup_resumen.py writes results/tables/dedup_efecto.md from it (pais, cond, hablantes, tweets_A, SF_A, tasa_A, tasa_esperada, tweets_ser)
-  tasa_A        = rate after the random cap of 10 tweets per speaker (one draw, seed of 07_agregar.py)
-  tasa_esperada = the same rate in expectation over the draw (each speaker contributes sf * n_A / n)
-"""
 import glob
 import importlib.util
 import os

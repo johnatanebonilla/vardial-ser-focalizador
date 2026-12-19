@@ -1,9 +1,3 @@
-"""Copia literal de pysentimiento/preprocessing.py (pysentimiento 0.7.3, licencia MIT).
-
-RoBERTuito se entrenó con preprocess_tweet; clasificar exige el mismo preprocesado.
-Se copia en vez de instalar pysentimiento: solo depende de re y emoji. Ojo: la salida
-de demojize depende de la versión de emoji (en lustre: emoji 2.16.0).
-"""
 import emoji
 import re
 
@@ -18,15 +12,6 @@ start_of_camel = re.compile(r'([A-Z]+)')
 
 
 def camel_to_human(s, lower=True):
-    """
-    Converts camel case to 'human' case
-
-    Arguments:
-    ----------
-
-    lower: bool (default: False)
-        Convert output to lower
-    """
 
     ret = start_of_camel.sub(r' \1', s).strip()
 
@@ -40,9 +25,6 @@ emoji_regex = re.compile(r"\|([^\|]+)\|")
 
 
 def convert_emoji_to_text(x, emoji_wrapper="emoji"):
-    """
-    Converts emoji to text
-    """
     wrapper = f" {emoji_wrapper} ".replace("  ", " ")
     return wrapper + " ".join(x.groups()[0].split("_")) + wrapper
 
@@ -148,72 +130,23 @@ model_preprocessing_args = {
     "pysentimiento/robertuito-base-uncased": default_args["es"],
     "pysentimiento/robertuito-base-cased": default_args["es"],
     "pysentimiento/robertuito-base-deacc": default_args["es"],
-    "melll-uff/bertweetbr": default_args["en"],  # Same as BERTweet
+    "melll-uff/bertweetbr": default_args["en"],
 }
 
 
 def get_preprocessing_args(model_name, lang):
-    """
-    Gets preprocessing args for model_name and lang
-
-    Returns default_args[lang] if model_name has not special params
-    """
     return model_preprocessing_args.get(model_name, default_args[lang])
 
 
 def preprocess_tweet(
         text, lang="es", user_token=None, url_token=None, preprocess_hashtags=True, hashtag_token=None, char_replace=True,
         demoji=True, shorten=3, normalize_laughter=True, emoji_wrapper="emoji", preprocess_handles=True):
-    """
-    Basic preprocessing
-
-    Arguments:
-    ---------
-
-    text: str
-        Text to preprocess
-
-    lang: str (default 'es')
-        Language used in the preprocessing. This is used for the demoji functionality and laughter preprocessing
-
-    user_token: str (default "[USER]")
-        Token used to replace user handles
-
-    url_token: str (default "[URL]")
-        Token used to replace urls
-
-    preprocess_hashtags: boolean (default True)
-        If true, applies preprocessing to hashtag, trying to split camel cases
-
-    hashtag_token: str (default None)
-        If preprocess_hashtags is True, adds hashtag_token before the preprocessed content of the hashtag
-
-    shorten: int (default: 3)
-        If not none, all occurrences of shorten or more characters are cut to this number
-
-    char_replace: bool (default: True)
-        If true, replaces or removes special characters to equivalent ones.
-
-    demoji: boolean (default True)
-        If true, converts emoji to text representations using `emoji` library, and wraps this with "emoji" tokens
-
-    normalize_laughter: boolean (default True)
-        Normalizes laughters. Uses different regular expressions depending on the lang argument.
-
-    preprocess_handles: boolean (default True)
-        If true, replaces user handles with user_token
-    """
 
     user_token = user_token or default_args[lang]["user_token"]
     url_token = url_token or default_args[lang]["url_token"]
     hashtag_token = hashtag_token or default_args[lang]["hashtag_token"]
 
     def process_hashtags(x):
-        """
-        Hashtag preprocessing function
-
-        Take first group and decamelize
-        """
 
         text = x.groups()[0]
 

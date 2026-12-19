@@ -1,15 +1,3 @@
-"""Control de la guía: la guía revisada frente a la misma guía sin la prueba de eliminación (plan_control_guia.md).
-
-Same models, system-prompt structure, blocks of ten and three-vote majority in both conditions.
-For each part (sellado = principal, ajuste, and the 200 together) it gives the five-class Cohen's κ against the
-human labels for each family and for the consensus, with the paired bootstrap difference (10,000 replicates,
-seed 1), SF precision and recall with Wilson intervals, and the unanimous SF confirmed by the linguists.
-
-Uso:  python scripts/v3/01_evaluar_control_guia.py
-Entradas: data/v3_labels/{ajuste_R1,sellado_FINAL}_* (guía revisada) y {ajuste,sellado}_CTRL_* (control),
-          data/human_audit_labels.csv, data/preregistration/ids_{ajuste,sellado}.txt
-Salidas: results/v3_prereg/resultados_control_guia.md y control_guia.csv (sin textos de tuits)
-"""
 import os
 import sys
 
@@ -100,7 +88,7 @@ def evaluar(d, nombre, rng):
 
 
 def main():
-    sys.stdout.reconfigure(encoding="utf-8")       # the report has κ and −; a cp1252 console cannot print them
+    sys.stdout.reconfigure(encoding="utf-8")
     rng = np.random.default_rng(1)
     s, a = cargar("sellado"), cargar("ajuste")
     filas, L = [], ["# Control de la guía: con y sin la prueba de eliminación", "",

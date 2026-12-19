@@ -1,48 +1,3 @@
-"""Opción a, tarea 9. Precisión del modelo colombiano (v2) frente a la etiqueta humana, ponderada por el diseño.
-
-Pregunta de la revisión: la precisión .20 «against the human audit» es una proporción cruda (18 de 91) sobre los 115
-tuits auditados de test y test_geo, y la auditoría está enriquecida con casos difíciles. Aquí se da la estimación
-poblacional, con numerador, denominador y pesos.
-
-Población. El estrato E0 de la muestra es, por construcción (03_muestra.py), el conjunto de tuits que el modelo
-colombiano etiqueta SF en el corpus. La precisión del modelo colombiano en los 20 países es, entonces, la proporción
-de SF entre los tuits con ser de E0, y E0 es un estrato del diseño con tamaño conocido en cada país (N de
-poblacion.csv; 64.809 tuits en total).
-
-Estimador (el de las tasas corregidas de 01_tasas_corregidas.py, restringido a E0 y agrupando países).
-  Fase 1: las filas de E0 de cada país, con peso N_pais / n_pais (n = filas con tipo; Hájek por estrato).
-  Fase 2: la auditoría. Cada fila de E0 que cae en una celda auditada cuenta con la tasa humana de SF de su celda
-          (U_core, U_secondary, U_floor, D, N; las mismas tasas que usa 01, con todos los tuits auditados de la celda).
-  Filas de E0 fuera de toda celda (regla de comun.y_por_tipo, la misma de 01): conservan su etiqueta de consenso
-          (SF = 1, no SF = 0). Son las revisadas cuyo motivo no se puede reconstruir y las que tienen un único voto SF
-          de Gemma o de Mistral, que la auditoría no muestreó.
-  Filas excluidas del oro: las que cuentan como sin ser (variante elegida en 01) salen del denominador, y las demás
-          (fusión, retuit con cita, plantilla, duplicado, candidatas a DUDOSO) se tratan como ausentes al azar.
-  precisión = Σ_p W_p Σ_tipo c_p,tipo · y_tipo / Σ_p W_p (n_p − sin_ser_p),  W_p = N_p / n_p.
-  IC: el bootstrap en dos fases de 01 (2.000 réplicas, mismas réplicas que out/tasas_corregidas.csv): fase 1 dentro
-  de país × estrato, fase 2 dentro de celda.
-Antes de calcular nada nuevo, el script comprueba que reproduce out/tasas_corregidas.csv (tolerancia 1e-9) y que su
-estimador coincide con comun.estimar país por país.
-
-Junto a la estimación principal:
-  - lo mismo contra el consenso (y = etiqueta de consenso), en toda la muestra y solo en test_geo. La cifra del paper
-    (.49, Tabla 2) es de test_geo, con pesos 1/pi y con la predicción guardada de v2 (pred_v2.parquet), que difiere
-    del estrato en unas pocas filas; se dan las dos definiciones;
-  - la proporción cruda de la auditoría con numerador y denominador (18/91 en los 115 de test y test_geo);
-  - todo por nivel (núcleo VE, PA; secundario RD, EC, EE. UU.; piso los 15 restantes);
-  - sensibilidades. Fijada de antemano en 01: un único PPV para U (24/50). Posteriores a la revisión, no fijadas de
-    antemano: (E0) tasas de celda solo con los tuits auditados de E0, porque U y D abarcan E0–S3 y la precisión
-    condiciona a E0; (sin ser) las filas sin ser de E0 cuentan como falsos positivos; (fuera) las filas no SF fuera
-    de celda reciben la tasa de N en lugar de 0.
-  - para los modelos reentrenados, solo las proporciones crudas (TP / predichos SF) por semilla, y una tabla que
-    muestra que dentro de una celda su predicción no es independiente de la etiqueta humana.
-Los sorteos nuevos (test_geo, sensibilidad E0) se hacen con el generador de DosFases después de los de 01.
-
-Uso: python 09_precision_humana_diseno.py
-Salidas: out/precision_humana_diseno.csv (estimaciones), out/precision_humana_diseno_paises.csv (pesos por país),
-         out/precision_humana_diseno_celdas.csv (composición de E0 por celda), out/precision_cruda_modelos.csv
-         (proporciones crudas de todos los modelos), out/precision_dependencia_celda.csv, out/precision_humana_diseno.md
-"""
 import os
 
 import numpy as np
@@ -58,7 +13,7 @@ AMBITOS = {"20 países": ORDEN_PAIS, "núcleo (VE, PA)": ORDEN_PAIS[:2], "secund
            "piso (15 países)": ORDEN_PAIS[5:]}
 NIVEL = {**{p: "núcleo (VE, PA)" for p in ORDEN_PAIS[:2]}, **{p: "secundario (RD, EC, EE. UU.)" for p in ORDEN_PAIS[2:5]},
          **{p: "piso (15 países)" for p in ORDEN_PAIS[5:]}}
-# modelos reentrenados: nombre del paper -> prefijo del archivo pred_<prefijo>robertuito_seed<s>.parquet
+
 REENTRENADOS = {"COL only": "pred_solo_col_robertuito", "Repeated (col_prior)": "pred_col_prior_robertuito",
                 "Easy (neg_faciles)": "pred_neg_faciles_robertuito", "Hard (neg_dificiles)": "pred_neg_dificiles_robertuito",
                 "+negatives": "pred_solo_neg_robertuito", "full": "pred_robertuito", "full, BETO": "pred_beto"}
@@ -68,8 +23,6 @@ CONTROL = {"COL only": "COL only", "Repeated (col_prior)": "COL + repeated COL n
 
 
 def precision(c, W, y, paises, sin_ser_en_denominador=False):
-    """c: {pais: (B, T) conteos por tipo}; W: {pais: peso por fila}; y: {tipo: valor de SF, escalar o (B,)}.
-    Devuelve (precisión, numerador ponderado, denominador ponderado), cada uno de forma (B,)."""
     num, den = 0.0, 0.0
     for p in paises:
         x = c[p]
@@ -79,7 +32,6 @@ def precision(c, W, y, paises, sin_ser_en_denominador=False):
 
 
 def comprobar(d):
-    """Reproduce out/tasas_corregidas.csv con las réplicas de DosFases (como 07_tabla_paises.py)."""
     t1 = pd.read_csv(os.path.join(OUT, "tasas_corregidas.csv")).set_index("pais")
     pt_u, pt_c, pt_p = d.puntual(d.r0, False), d.puntual(d.r0), d.puntual(d.r_pool)
     bs_u, bs_c, bs_p = d.replicas(d.rb, False), d.replicas(d.rb), d.replicas(d.rb_pool)
@@ -124,7 +76,7 @@ def main():
     e0 = t.estrato == "E0"
     gold = t.en_gold.astype(bool)
 
-    # ---- conteos y pesos: toda la muestra (réplicas de 01) y test_geo (sorteos nuevos)
+
     c_m = {p: d.cnt.loc[(p, "E0")].to_numpy()[None, :].astype(float) for p in ORDEN_PAIS}
     b_m = {p: d.cb[(p, "E0")] for p in ORDEN_PAIS}
     W_m = {p: pob[p] / c_m[p].sum() for p in ORDEN_PAIS}
@@ -132,23 +84,23 @@ def main():
     cnt_tg = pd.crosstab(t.pais[tg], ty[tg]).reindex(index=ORDEN_PAIS, columns=TIPOS, fill_value=0)
     c_g = {p: cnt_tg.loc[p].to_numpy()[None, :].astype(float) for p in ORDEN_PAIS}
     assert t[e0].groupby("pais").pi.nunique().eq(1).all()
-    W_g = (1 / t[e0].groupby("pais").pi.first()).to_dict()                      # pesos 1/pi, como la Tabla 2
+    W_g = (1 / t[e0].groupby("pais").pi.first()).to_dict()
     b_g = {p: (d.rng.multinomial(int(c_g[p].sum()), c_g[p][0] / c_g[p].sum(), size=NBOOT).astype(float)
                if c_g[p].sum() > 0 else np.zeros((NBOOT, len(TIPOS)))) for p in ORDEN_PAIS}
 
-    # ---- valores de SF por tipo
-    y_h, y_hb = y_por_tipo(d.r0, True), y_por_tipo(d.rb, True)                  # humano, tasas de celda de 01
-    y_c = y_por_tipo(d.r0, False)                                                # consenso
-    y_p, y_pb = y_por_tipo(d.r_pool, True), y_por_tipo(d.rb_pool, True)          # un único PPV para U
-    a = t[t.grupo.notna() & gold]                                                # auditados en el oro (195)
+
+    y_h, y_hb = y_por_tipo(d.r0, True), y_por_tipo(d.rb, True)
+    y_c = y_por_tipo(d.r0, False)
+    y_p, y_pb = y_por_tipo(d.r_pool, True), y_por_tipo(d.rb_pool, True)
+    a = t[t.grupo.notna() & gold]
     kn_e0 = {c: (int((a[(a.celda == c) & (a.estrato == "E0")].human == "SF").sum()),
                  int(((a.celda == c) & (a.estrato == "E0")).sum())) for c in CELDAS}
     r_e0 = {c: k / n for c, (k, n) in kn_e0.items()}
     rb_e0 = {c: d.rng.binomial(n, k / n, NBOOT) / n for c, (k, n) in kn_e0.items()}
     y_e, y_eb = y_por_tipo(r_e0, True), y_por_tipo(rb_e0, True)
-    y_f, y_fb = dict(y_h, fuera_no=d.r0["N"]), dict(y_hb, fuera_no=d.rb["N"])    # no SF fuera de celda con la tasa de N
+    y_f, y_fb = dict(y_h, fuera_no=d.r0["N"]), dict(y_hb, fuera_no=d.rb["N"])
 
-    # ---- comprobación del estimador con comun.estimar, país por país (solo E0)
+
     est = estimar(d.cnt, d.pob[d.pob.estrato == "E0"], d.r0, True)
     for p in ORDEN_PAIS:
         assert abs(est[p][0] / 1000 - precision(c_m, W_m, y_h, [p])[0][0]) < 1e-12
@@ -177,14 +129,14 @@ def main():
     res.to_csv(os.path.join(OUT, "precision_humana_diseno.csv"), index=False)
     R = res.set_index(["conjunto", "referencia", "variante", "ambito"])
 
-    # ---- definición del paper para .49: pred_v2 == SF en test_geo, pesos 1/pi (Tabla 2)
+
     v2 = pd.read_parquet(os.path.join(PRED, "pred_v2.parquet")).drop_duplicates("id").set_index("id")
     v2 = v2[(v2.split == "test_geo") & (v2.pais != "Colombia")]
     g = t.loc[v2.index]
     pv = (v2.pred == "SF").to_numpy()
     w = (1 / g.pi).to_numpy()
     yc = (g.label == "SF").to_numpy().astype(float)
-    yh = g.celda.map(d.r0).where(g.celda.isin(CELDAS), yc).to_numpy().astype(float)       # tasa de celda o etiqueta
+    yh = g.celda.map(d.r0).where(g.celda.isin(CELDAS), yc).to_numpy().astype(float)
     paper = {"P_consenso": (w * pv * yc).sum() / (w * pv).sum(), "P_humano_celdas": (w * pv * yh).sum() / (w * pv).sum(),
              "pred_SF": int(pv.sum()), "E0": int((g.estrato == "E0").sum()),
              "pred_SF_fuera_E0": int((pv & (g.estrato != "E0")).sum()),
@@ -192,7 +144,7 @@ def main():
     icp = pd.read_csv(os.path.join(OUT, "ic_ponderadas.csv")).set_index("config").loc["v2"]
     assert abs(paper["P_consenso"] - icp.P) < 1e-12, "no reproduce la P ponderada de v2 de 03_ic_ponderadas.py"
 
-    # ---- pesos por país
+
     bs_h = {p: precision(b_m, W_m, y_hb, [p])[0] for p in ORDEN_PAIS}
     bs_c = {p: precision(b_m, W_m, y_c, [p])[0] for p in ORDEN_PAIS}
     den_tot = precision(c_m, W_m, y_h, ORDEN_PAIS)[2][0]
@@ -211,7 +163,7 @@ def main():
     pa = pd.DataFrame(pa)
     pa.to_csv(os.path.join(OUT, "precision_humana_diseno_paises.csv"), index=False)
 
-    # ---- composición de E0 por celda (toda la muestra), con la tasa que recibe cada tipo
+
     grupos = [("U núcleo", ["U_core"], "U_core"), ("U secundario", ["U_secondary"], "U_secondary"),
               ("U piso", ["U_floor"], "U_floor"), ("D (SF discutido revisado)", ["D_sf", "D_no"], "D"),
               ("N (sin ningún voto SF)", ["N"], "N"), ("fuera de celda, consenso SF", ["fuera_sf"], None),
@@ -231,7 +183,7 @@ def main():
     ce = pd.DataFrame(ce)
     ce.to_csv(os.path.join(OUT, "precision_humana_diseno_celdas.csv"), index=False)
 
-    # ---- proporciones crudas en la auditoría (sin ponderar)
+
     a115 = a[a.split.isin(["test", "test_geo"])]
     hum = (a115.human == "SF").to_numpy()
     cr = []
@@ -256,7 +208,7 @@ def main():
     cr = pd.DataFrame(cr)
     cr.to_csv(os.path.join(OUT, "precision_cruda_modelos.csv"), index=False)
     tot = cr[cr.ambito == "20 países"]
-    # comprobación con las tablas publicadas
+
     mh = pd.read_csv(os.path.join(OUT, "modelos_vs_humano.csv"))
     mh = mh[mh.conjunto == "test + test_geo"].set_index("modelo")
     for r in tot.itertuples():
@@ -268,12 +220,10 @@ def main():
         assert abs(media[conf] - ch[nombre]) < 1e-12, conf
     assert (int(tot.TP.iloc[0]), int(tot.pred_SF.iloc[0])) == (18, 91)
 
-    # ---- dependencia entre predicción y etiqueta humana dentro de una celda
+
     dep = []
 
     def dependencia(modelo, aa, pr, pr_tg=None):
-        """pr: predicción en los auditados aa; pr_tg: predicción en test_geo (filas g, pesos w), para la cuota
-        ponderada de los predichos SF del modelo que cae en cada celda."""
         h = (aa.human == "SF").to_numpy()
         for celda, m, mg in [("U (las tres)", aa.celda.str.startswith("U"), g.celda.str.startswith("U")),
                              ("D", aa.celda == "D", g.celda == "D"), ("N", aa.celda == "N", g.celda == "N"),
@@ -296,7 +246,7 @@ def main():
     dep = pd.DataFrame(dep)
     dep.to_csv(os.path.join(OUT, "precision_dependencia_celda.csv"), index=False)
 
-    # ---- markdown
+
     def celda_ic(key):
         r = R.loc[key]
         return fmt_ic(r.precision, r.lo, r.hi, 3)

@@ -1,29 +1,3 @@
-"""E7. Figuras del paper (PDF + PNG en results/figures/).
-
-  fig_tasas_pais     tasa de SF por 1.000 tuits con ser por país: clasificador hisp (tope de 10
-                     tuits por hablante, IC bootstrap de hablantes) frente a la estimación por
-                     diseño (solo anotación). Eje lineal, banda gris = suelo de ruido.
-  fig_mapa_adm1      coropleta por provincia / estado / departamento (tweet_hisp): las Américas,
-                     España peninsular y Baleares, Canarias y el Caribe en recuadros propios.
-  fig_mapa_colombia  departamentos de Colombia con tweet_col_new (234 ciudades).
-  fig_adm1_pais      variación interna: una marca por unidad de primer nivel, por país.
-  fig_control_pais / fig_control_colombia
-                     control interno de v2: SF, SH y EC relativas a su media, por país (hisp) y por
-                     departamento (col); unidades con >= 10.000 tuits con ser.
-  fig_f1_pais        F1 SF por país en test + test_geo: v2 colombiano, LOCO y hisp completo.
-
-Escala de los mapas (3-nov-2026). Por debajo de SUELO (1 ‰, el máximo de la tasa del modelo en
-los países sin SF documentado) la unidad va sin color: las tasas mínimas son sobre todo ruido del
-clasificador y no deben verse. Rampa secuencial azul desde casi blanco. Rayado = menos de 20.000
-tuits con ser (poco fiable). Gris = sin datos. Tres variantes, para elegir:
-  A  clases de 2 ‰ (1-2, 2-4, ..., >= 12)
-  B  lineal continua del suelo al máximo
-  C  lineal continua del suelo a 12 ‰ (>= 12 con el tono máximo)
-ESCALA fija la variante de fig_mapa_adm1 / fig_mapa_colombia; --variantes genera las tres en
-results/figures/variantes/ con la hoja comparacion_mapas.png.
-
-Uso:  python scripts/08_figuras.py [--variantes]
-"""
 import argparse
 import os
 import textwrap
@@ -44,19 +18,19 @@ TR = os.path.join(BASE, "results", "eval", "train_hisp")
 FIG = os.path.join(BASE, "results", "figures")
 VAR = os.path.join(FIG, "variantes")
 
-ESCALA = "A"                 # variante elegida para las figuras finales (A, B o C)
-SUELO = 1.0                  # ‰: por debajo, sin color
-MIN_USOS = 5_000             # tuits con ser tras el tope: mínimo para entrar; niveles A/B/C en la columna evidencia
+ESCALA = "A"
+SUELO = 1.0
+MIN_USOS = 5_000
 TOPE_C = 12.0
 CLASES = [1, 2, 4, 6, 8, 10, 12]
 
 AZUL, NARANJA, GRIS = "#2a78d6", "#eb6834", "#8a8984"
 TINTA, TINTA2, REJILLA = "#0b0b0b", "#52514e", "#e4e3df"
 SIN_DATOS, BORDE_SUELO, FRONTERA = "#e6e5e1", "#c9c8c4", "#6f6e6a"
-BLUES = ["#deebf7", "#c6dbef", "#9ecae1", "#6baed6", "#3182bd", "#08519c", "#08306b"]   # ColorBrewer Blues
+BLUES = ["#deebf7", "#c6dbef", "#9ecae1", "#6baed6", "#3182bd", "#08519c", "#08306b"]
 ETIQ = "SF per 1,000 tweets with ser"
 
-NOMBRES = {  # archivo → nombre en inglés (paper)
+NOMBRES = {
     "argentina": "Argentina", "bolivia": "Bolivia", "chile": "Chile", "colombia": "Colombia",
     "costa_rica": "Costa Rica", "cuba": "Cuba", "ecuador": "Ecuador", "el_salvador": "El Salvador",
     "guatemala": "Guatemala", "honduras": "Honduras", "mexico": "Mexico", "nicaragua": "Nicaragua",
@@ -75,11 +49,10 @@ mpl.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecol
                      "legend.frameon": False, "savefig.dpi": 300, "hatch.linewidth": 0.4})
 
 
-ANCHO_COL, ANCHO_PAG = 7.7 / 2.54, 16 / 2.54     # pulgadas: una columna y ancho de página de la plantilla ACL
+ANCHO_COL, ANCHO_PAG = 7.7 / 2.54, 16 / 2.54
 
 
 def guardar(fig, nombre, carpeta=FIG, ajustar=True):
-    """ajustar=False guarda la figura con su tamaño exacto (figuras dibujadas al ancho final, sin recorte automático)."""
     os.makedirs(carpeta, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(carpeta, f"{nombre}.{ext}"), bbox_inches="tight" if ajustar else None, facecolor="white")
@@ -94,9 +67,7 @@ def tasas_adm1(fuente):
     return t
 
 
-# ---------------------------------------------------------------- escala de los mapas
 class Escala:
-    """Color de cada tasa según la variante; None = por debajo del suelo (sin color)."""
 
     def __init__(self, variante, vmax):
         self.v = variante
@@ -153,14 +124,12 @@ HATCH_B, HATCH_C, HATCH_AMB, ROJO = "//", "////", "xx", "#b3261e"
 
 
 def pintar(ax, geo, escala, borde="white", lw=0.15):
-    """Color = tasa en las unidades con >= 5.000 tuits tras el tope; rayado claro = nivel B (10.000-19.999), rayado denso =
-    nivel C (5.000-9.999); cruzado rojo = más del 20 % de tuits de ubicación incierta; gris = sin datos o < 5.000."""
     ev = geo.evidencia.fillna("").astype(str)
     con = ev != ""
     colores = [escala.color(v) if c else mpl.colors.to_rgba(SIN_DATOS) for v, c in zip(geo.tasa_A, con)]
     bordes = [mpl.colors.to_rgba(BORDE_SUELO if (c and v == v and v < SUELO) else borde) for v, c in zip(geo.tasa_A, con)]
     geo.plot(ax=ax, color=colores, edgecolor=bordes, lw=lw)
-    vis = con & (geo.tasa_A >= SUELO)          # bajo el suelo la unidad ya va en blanco: el rayado solo distraería
+    vis = con & (geo.tasa_A >= SUELO)
     for niv, h in (("B", HATCH_B), ("C", HATCH_C)):
         sel = geo[vis & (ev == niv)]
         if len(sel):
@@ -225,7 +194,7 @@ def mapa_hisp(escala, carpeta, nombre, con_titulo):
     for txt, (pto, pos) in rotulos.items():
         ax.annotate(txt, pto, xytext=pos, fontsize=6, color=TINTA,
                     arrowprops=dict(arrowstyle="-", color=TINTA2, lw=0.4))
-    # columna derecha: España, Canarias, Caribe
+
     recuadro(fig, [0.62, 0.60, 0.37, 0.36], w, paises, escala, (-9.6, 4.6), (35.7, 44.0),
              "Spain (mainland and Balearic Is.)")
     recuadro(fig, [0.62, 0.45, 0.20, 0.11], w, paises, escala, (-18.3, -13.3), (27.5, 29.5), "Canary Is.")
@@ -242,7 +211,6 @@ def mapa_hisp(escala, carpeta, nombre, con_titulo):
 
 
 def mapa_nucleo(escala, carpeta, nombre):
-    """Mapa del núcleo (istmo y norte andino) para el cuerpo del artículo; el completo va a apéndice."""
     t, w = base_mapa("hisp")
     paises = w.dissolve(by="admin")
     fig = plt.figure(figsize=(3.15, 4.05))
@@ -259,7 +227,7 @@ def mapa_nucleo(escala, carpeta, nombre):
                        ("Nariño", "Colombia"), ("Guayas", "Ecuador"), ("Chiriquí", "Panama")):
         r = t[(t.adm1 == adm1) & (t.country == pais)]
         geo = w[(w.name == adm1) & (w.admin == pais)].geometry
-        if len(r) and len(geo) and bool(r.fiable.iloc[0]):      # solo se rotulan las unidades fiables, como en el artículo de Colombia
+        if len(r) and len(geo) and bool(r.fiable.iloc[0]):
             pt = geo.iloc[0].representative_point()
             ax.text(pt.x, pt.y, f"{r.tasa_A.iloc[0]:.0f}", fontsize=4.5, color="white" if r.tasa_A.iloc[0] >= 8 else TINTA,
                     ha="center", va="center")
@@ -317,7 +285,7 @@ def fig_mapas(variantes=False):
     for v in "ABC":
         mapa_hisp(Escala(v, vmax), VAR, f"fig_mapa_adm1_{v}", True)
         mapa_col(Escala(v, vmax), VAR, f"fig_mapa_colombia_{v}", True)
-    # hoja de comparación: una fila por variante, mapa panhispánico y de Colombia lado a lado
+
     fig, axs = plt.subplots(3, 2, figsize=(11, 13.5), gridspec_kw={"width_ratios": [2.1, 1]})
     for i, v in enumerate("ABC"):
         for j, n in enumerate(("fig_mapa_adm1", "fig_mapa_colombia")):
@@ -328,14 +296,13 @@ def fig_mapas(variantes=False):
     plt.close(fig)
 
 
-# ---------------------------------------------------------------- diagramas
 def banda_suelo(ax):
     ax.axvspan(0, SUELO, color="#f0efeb", zorder=0, lw=0)
 
 
 def fig_tasas():
     t = pd.read_csv(os.path.join(TAB, "tasas_pais.csv"))
-    t = t[(t.fuente == "hisp") & (t.pais != "cuba")].copy()        # Cuba: 1 SF, sin IC útil
+    t = t[(t.fuente == "hisp") & (t.pais != "cuba")].copy()
     t["nombre"] = t.pais.map(NOMBRES)
     t = t.sort_values("tasa_A")
     y = np.arange(len(t))
@@ -359,7 +326,6 @@ def fig_tasas():
 
 
 def fig_adm1():
-    """Variación interna: una marca por unidad de primer nivel; hueca si no es fiable."""
     t = tasas_adm1("hisp")
     t = t[(t.pais != "cuba") & (t.pais != "puerto_rico")]
     tp = pd.read_csv(os.path.join(TAB, "tasas_pais.csv"))
@@ -393,11 +359,6 @@ AQUA = "#1baf7a"
 
 
 def control(d, etiqueta, nombre, alto):
-    """Control interno de v2: SF, SH y EC de cada unidad relativas a la media de cada construcción.
-
-    Si las diferencias de SF vinieran de un sesgo del clasificador o del estilo de los tuits
-    de cada región, SH y EC (mismo modelo, mismos textos) variarían en proporción parecida.
-    """
     d = d.sort_values("tasa_A").reset_index(drop=True)
     y = np.arange(len(d))
     fig, ax = plt.subplots(figsize=(3.15, alto))
@@ -452,7 +413,7 @@ def fig_f1():
         filas.append({"pais": pais, "n_SF": int((a.label == "SF").sum()), "hisp": f1(a.pred.values),
                       "loco": f1(lo.pred.values), "v2": f1(b.pred.values)})
     t = pd.DataFrame(filas)
-    t = t[t.n_SF >= 10].sort_values("hisp")                     # Bolivia (4) y Cuba (1) fuera
+    t = t[t.n_SF >= 10].sort_values("hisp")
     t["nombre"] = [NOMBRES[GOLD2FILE.get(p, p.lower().replace(" ", "_"))] for p in t.pais]
     y = np.arange(len(t))
     fig, ax = plt.subplots(figsize=(3.15, 4.0))

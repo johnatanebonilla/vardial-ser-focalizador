@@ -1,20 +1,3 @@
-"""VarDial: Claude Fable 5.2 through the API as a further annotator (exploratory, 8 Dec. 2026).
-
-Same system prompts and the same blocks of 10 shuffled tweets as the three families (04v3_anotador.py and
-04c_codificador.py), one request per block:
-  tipologia    150 false positives of the Colombian model   sistema_tipologia.txt       bloques_tipologia.jsonl
-  espana       61 Spanish consensus SF                       sistema_espana.txt          bloques_espana.jsonl
-  v3_sellado   100 sealed audit tweets                       sistema_v3_congelado.txt    bloques_v3_sellado.jsonl
-  v3_ajuste    100 tuning audit tweets                       sistema_v3_congelado.txt    bloques_v3_ajuste.jsonl
-The model always reasons (it cannot be switched off) and takes no temperature or seed, so a run is not
-reproducible bit by bit. No fallback model is configured, so that every label comes from the model named here: a
-declined request is recorded as ERROR.
-
-The API key is read from the environment or from a file, and is never printed, logged or written anywhere.
-Uso:  PRIV=/path/to/private python scripts/v3/04f_fable.py --tarea espana [--key-file FILE] [--max-bloques 1]
-Salida (private, the notes and raw responses can quote tweets): $PRIV/f_out/<tarea>_fable.csv (id, etiqueta, nota,
-        bloque), _crudo.jsonl (raw text and token usage per block)
-"""
 import argparse
 import json
 import os
@@ -26,10 +9,10 @@ import pandas as pd
 
 H = os.path.dirname(os.path.abspath(__file__))
 B = os.path.dirname(os.path.dirname(H))
-if os.path.isdir(os.path.join(B, "data", "annotation_guidelines")):       # repository: scripts/v3/
+if os.path.isdir(os.path.join(B, "data", "annotation_guidelines")):
     GUIAS = os.path.join(B, "data", "annotation_guidelines")
     PRIV = os.environ.get("PRIV", "/path/to/private")
-else:                                                                     # working folder
+else:
     GUIAS = os.path.join(B, "vardial_latex", "release", "data", "annotation_guidelines")
     PRIV = os.environ.get("PRIV", os.path.join(B, "private_b"))
 COD = os.path.join(GUIAS, "coding")
@@ -45,12 +28,11 @@ TAREAS = {
     "v3_ajuste": (V3, "bloques_v3_ajuste.jsonl", ET_V3),
 }
 MODELO = "claude-fable-5-2"
-# USD per million tokens (input, cache write, cache read, output), to report what the run cost
+
 PRECIO = {"input_tokens": 8.0, "cache_creation_input_tokens": 10.0, "cache_read_input_tokens": 0.20, "output_tokens": 40.0}
 
 
 def parsear(texto, ids, etiquetas):
-    """Last JSON array of the response; by id, and by position if ids are missing (as in 04c_codificador.py)."""
     arr = None
     for m in reversed(list(re.finditer(r"\[\s*\{.*?\}\s*\]", texto, flags=re.S))):
         try:

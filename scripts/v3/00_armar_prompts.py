@@ -1,11 +1,3 @@
-"""VarDial, opción b: arma el prompt de sistema v3 (idéntico para Claude, Gemma y Mistral) y los bloques de 10.
-
-Sistema = guía + protocolo v3 + salida (data/annotation_guidelines/v3/), concatenados tal cual. Los bloques barajan
-los tuits (semilla 7) y llevan solo id y texto. Los textos no se distribuyen: se leen de $PRIV/auditoria_<parte>.csv
-(id, tweet), que escribe 01_split.py a partir de los textos del corpus.
-Uso:   PRIV=/path/to/private python scripts/v3/00_armar_prompts.py ajuste|sellado
-Salidas: $PRIV/sistema_v3.txt (+ sha256, comparado con sistema_v3_congelado.txt) y $PRIV/bloques_v3_<parte>.jsonl
-"""
 import hashlib
 import json
 import os

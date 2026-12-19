@@ -1,33 +1,3 @@
-"""Opción a, tarea 10. Patrones de voto SF de las tres familias (Claude, Gemma, Mistral).
-
-Tabula los ocho patrones de voto SF / no SF en las 17.268 filas de la muestra y en el conjunto de referencia (oro,
-16.070), qué parte del SF final de consenso viene de cada patrón y, en los 200 tuits auditados, cuántos de cada
-patrón etiquetan SF los lingüistas. Un patrón se escribe en el orden Claude, Gemma, Mistral, con S = voto SF y
-N = cualquier otra etiqueta (SNN = SF solo de Claude).
-
-Qué votos son registros originales y cuáles reconstruidos:
-  Gemma, Mistral   registros originales en toda la muestra (salidas hisp_{gemma,mistral}_nothink_t*.csv del clúster;
-                   columnas g_sf y m_sf de ids.csv). SIN_SER y OTRA_LENGUA cuentan como voto no SF.
-  Claude, auditoría   registro original en los 200 tuits auditados (columna claude de data/human_audit_labels.csv).
-  Claude, resto    RECONSTRUIDO. Los votos ciegos de Claude (annotation/anotaciones/*_anot.csv) no se conservaron.
-                   Se deduce de la etiqueta final, del tipo de decisión y de la regla de envío a revisores
-                   (dos votos SF, o SF solo de Claude, o sin mayoría; nunca SF solo de Gemma o de Mistral):
-     tipo_sf       fila final SF: Claude dijo SF si y solo si tipo_sf no está vacío (05_gold.py toma tipo_sf de
-                   Claude; columna claude_sf de ids.csv, 00_datos.py);
-     sin_revision  fila final no SF decidida sin revisores (unánime o mayoría): Claude no dijo SF, porque con un
-                   voto SF de Claude habría ido a revisores;
-     revisada_GM   fila revisada con voto SF de Gemma y de Mistral: Claude no dijo SF (si no, sería SF unánime y
-                   no se habría revisado);
-     revisada_solo fila revisada sin voto SF de Gemma ni de Mistral y con los dos de acuerdo en la etiqueta: había
-                   mayoría sin Claude, así que solo pudo revisarse por SF de Claude solo;
-     desconocido   no se puede deducir (patrones ?..): filas revisadas con un único voto SF de Gemma o Mistral o sin
-                   acuerdo entre los dos, y las 1.198 filas excluidas del oro.
-  La reconstrucción se comprueba contra el registro de la auditoría y se informa del resultado. En las tablas de la
-  auditoría se usa siempre el registro original de Claude.
-
-Uso: python 10_votos.py
-Salidas: out/votos_patrones.csv (muestra, oro, SF final), out/votos_auditoria.csv (200 auditados), out/votos.md
-"""
 import os
 
 import numpy as np
@@ -43,7 +13,6 @@ LECTURA = {"SSS": "SF unánime", "SSN": "Claude y Gemma", "SNS": "Claude y Mistr
 
 
 def voto_claude(t):
-    """Voto SF de Claude reconstruido: (voto 'S' / 'N' / '?', origen)."""
     c = pd.Series("?", index=t.index)
     o = pd.Series("desconocido", index=t.index)
     oro = t.en_gold.astype(bool)
@@ -55,7 +24,7 @@ def voto_claude(t):
     rev = oro & ~sf & (t.decision == "revisores_5")
     m = rev & t.g_sf & t.m_sf
     c[m] = "N"; o[m] = "revisada_GM"
-    mab = t.mistral.where(t.mistral != "SIN_SER")                    # SIN_SER de Mistral = abstención (04b)
+    mab = t.mistral.where(t.mistral != "SIN_SER")
     m = rev & ~t.g_sf & ~t.m_sf & mab.notna() & (t.gemma == mab)
     c[m] = "S"; o[m] = "revisada_solo"
     return c, o
@@ -70,14 +39,14 @@ def main():
     t["g_sf"], t["m_sf"] = t.g_sf.astype(bool), t.m_sf.astype(bool)
     oro = t.en_gold.astype(bool)
     sf = oro & (t.label == "SF")
-    # coherencia de los registros de Gemma y Mistral con el tipo de decisión (la regla de envío a revisores)
+
     assert not ((t.decision == "unanime") & ~sf & (t.g_sf | t.m_sf)).any()
     assert not ((t.decision == "mayoria") & ((t.g_sf & t.m_sf) | sf)).any()
     c, o = voto_claude(t)
     t["patron"] = patron(c, t.g_sf, t.m_sf)
     sss_ud = int(((t.patron == "SSS") & t.estrato.isin(["E0", "S1", "S2", "S3"])).sum())
 
-    # auditoría: registro original de los tres votos
+
     a = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv")).set_index("id")
     assert (a.gemma_nothink == t.gemma.reindex(a.index)).all() and (a.mistral_nothink == t.mistral.reindex(a.index)).all()
     a["patron"] = patron(pd.Series(np.where(a.claude == "SF", "S", "N"), index=a.index), a.gemma_nothink == "SF",
@@ -88,7 +57,7 @@ def main():
     acierto = int((con.rec == np.where(con.claude == "SF", "S", "N")).sum())
     chk = pd.crosstab(a.origen, [a.rec, np.where(a.claude == "SF", "registro S", "registro N")])
 
-    # tabla principal
+
     filas = []
     for p in PATRONES:
         m = t.patron == p
@@ -104,7 +73,7 @@ def main():
     assert res.auditados.sum() == len(a)
     res.to_csv(os.path.join(OUT, "votos_patrones.csv"), index=False)
 
-    # auditoría por patrón y nivel
+
     au = []
     for p in PATRONES[:8]:
         x = a[a.patron == p]
@@ -119,7 +88,7 @@ def main():
     au = pd.DataFrame(au)
     au.to_csv(os.path.join(OUT, "votos_auditoria.csv"), index=False)
 
-    # SF final por número de votos SF (solo con voto de Claude reconstruido; en SF final siempre lo está)
+
     nv = (c[sf] == "S").astype(int) + t.g_sf[sf].astype(int) + t.m_sf[sf].astype(int)
     por_votos = nv.value_counts().reindex([3, 2, 1, 0], fill_value=0)
     dec = pd.crosstab(t.patron[sf], t.decision[sf]).reindex(PATRONES, fill_value=0)

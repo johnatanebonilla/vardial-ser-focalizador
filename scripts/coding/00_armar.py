@@ -1,13 +1,3 @@
-"""VarDial: arma los prompts y bloques de las dos codificaciones (tipología de 150 errores y 61 SF de España).
-
-Sistema = guía + protocolo v3 congelado (sin su bloque SALIDA) + la tarea. Same input for Claude, Gemma and
-Mistral. The samples come from the gold: tipología = 150 tuits con estrato E0 y etiqueta final distinta de SF
-en los 13 países fuera del núcleo y del nivel secundario (semilla 2026); España = los 61 SF del gold.
-Los textos no se distribuyen: se leen de $PRIV/ciega.csv (id, tweet).
-Uso:   PRIV=/path/to/private python scripts/coding/00_armar.py
-Salidas: data/annotation_guidelines/coding/sistema_{tipologia,espana}.txt, data/coding/ids_{tipologia,espana}.txt
-         y $PRIV/bloques_{tipologia,espana}.jsonl (con texto; no se distribuyen)
-"""
 import hashlib, json, os
 import pandas as pd
 

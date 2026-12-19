@@ -1,11 +1,3 @@
-"""Lista las unidades de trabajo de la extracción: row groups consecutivos de un mismo
-parquet hasta ~1 M filas (tweet_hisp trae row groups de 1 M; tweet_col_new, de 1.000).
-
-Uso:  $PY scripts/00_unidades.py --fuente hisp|col
-Salida: data/unidades_<fuente>.tsv  (unidad, archivo, rg_ini, rg_fin, filas, offset)
-`offset` es la posición global de la primera fila (archivos en orden numérico), para
-poder citar cada tweet por su fila en el dataset original.
-"""
 import argparse
 import glob
 import os

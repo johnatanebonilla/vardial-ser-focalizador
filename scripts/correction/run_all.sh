@@ -1,10 +1,4 @@
 #!/bin/sh
-# Opción a: reproduce todas las cifras de results/correction/. Solo CPU, unos 2 minutos.
-# Uso (desde cualquier carpeta):  PRIV=/path/to/private sh scripts/correction/run_all.sh [--traer]
-#   PRIV     carpeta con las copias que no se distribuyen (clave.csv, ciega.csv, a_lustre/); ver README
-#   --traer  vuelve a copiar del clúster (host ssh "lustre", solo lectura allí) las entradas y repite la lectura
-#            del corpus en un nodo (lustre_pred_corpus.py).
-# Sin PRIV solo corre 05_auditoria_tasas_kappa.py, que lee únicamente data/human_audit_labels.csv.
 set -e
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$AQUI/../.." && pwd)"

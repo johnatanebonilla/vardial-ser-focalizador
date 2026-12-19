@@ -1,26 +1,3 @@
-"""E6g. Controles de la ablación y LOCO con tres semillas (revisión ARR, 20-nov-2026).
-
-Reuses run_one, the hyperparameters and the prediction code of scripts/06_train.py without changing them.
-Three control variants of train/val (RoBERTuito, seeds 42, 1337, 2024; test and test_geo are never touched):
-
-  neg_dificiles  Colombia + the non-SF tweets of the other 20 countries from strata E0, S1 and S2, i.e. those to
-                 which the Colombian model gave an SF probability of .05 or more (hard negatives).
-  neg_faciles    Colombia + the same number of non-SF tweets of the other 20 countries, with the same labels
-                 and split, drawn from strata SH, EC, S3, S4 and C0 (SF probability below .05). Sampling seed 0.
-  col_prior      Colombia only, plus Colombian non-SF tweets repeated (sampled with replacement, seed 0) in the
-                 same number, labels and split as the non-SF tweets that solo_neg adds. It moves the class prior
-                 as solo_neg does, without any tweet from another country.
-
-With solo_col and solo_neg, already trained, they separate three explanations of the gain of solo_neg: the
-shift of the class prior (col_prior), negatives from other varieties as such (neg_faciles) and negatives from
-other varieties that carry the string verb + es + phrase (neg_dificiles).
-
-LOCO mode: the full training set without one country, for seeds 1337 and 2024 (seed 42 exists).
-
-Uso:  $PY 06g_control.py --control 0..8      (variante = i // 3, semilla = i % 3)
-      $PY 06g_control.py --loco 0..41        (país = i // 2, semilla 1337 o 2024)
-Salidas: out/train_hisp/<tag>.json y pred_<tag>.parquet; el modelo se borra tras predecir (--guardar lo conserva).
-"""
 import argparse
 import importlib.util
 import json
@@ -48,7 +25,7 @@ def datos_control(df, variante):
     neg = tv & ~col & (df.label != "SF")
     dif = neg & df.estrato.isin(DIFICILES)
     fac = neg & ~df.estrato.isin(DIFICILES)
-    base = df[col | ~tv]                       # Colombia entera + test y test_geo de todos los países
+    base = df[col | ~tv]
     rng = np.random.default_rng(0)
     if variante == "neg_dificiles":
         extra = df[dif]
@@ -61,7 +38,7 @@ def datos_control(df, variante):
                                       random_state=int(rng.integers(1_000_000_000))))
         extra = pd.concat(partes)
     out = pd.concat([base, extra], ignore_index=True)
-    resumen = extra.groupby(["split", "label"]).size().unstack(fill_value=0)   # crosstab falla con índices repetidos
+    resumen = extra.groupby(["split", "label"]).size().unstack(fill_value=0)
     print(f"{variante}: filas añadidas a train/val\n{resumen.to_string()}", flush=True)
     return out
 

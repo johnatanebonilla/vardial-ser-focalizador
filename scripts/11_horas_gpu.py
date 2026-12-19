@@ -1,18 +1,3 @@
-"""Horas de GPU del proyecto reconstruidas a partir de los logs de Slurm traídos de lustre (slurm/logs_lustre).
-
-Los informes DCGM solo cubren un segundo por trabajo y no sirven. Se usa, por etapa:
-  train_*   'train_runtime' del Trainer de Hugging Face (una GPU por modelo; no incluye carga ni predicción);
-  clasif_*  último tiempo de progreso («| X min |») de cada tarea (una GPU por tarea);
-  spacy_*   suma de «segundos» por unidad (una GPU por tarea);
-  abierto_* (vLLM) diferencia entre la primera y la última marca de hora del log × GPU del modelo
-            (Mistral Medium 3.5: 2 GPU con --tp 2; Gemma: 1 GPU);
-  bench_*   igual que abierto si hay marcas de hora; si no, se ignora.
-Es una cota inferior (no cuenta colas, arranque de los trabajos ni reintentos sin log). La cifra exacta sale de
-`sacct -u $USER -S 2026-10-15 -X --format=JobID,AllocTRES,ElapsedRaw` en lustre (requiere la VPN de la universidad).
-
-Uso:  python scripts/11_horas_gpu.py
-Salida: results/tables/horas_gpu.md
-"""
 import glob
 import os
 import re

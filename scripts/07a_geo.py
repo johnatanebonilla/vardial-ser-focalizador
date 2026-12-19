@@ -1,19 +1,3 @@
-"""E7. Ciudad → unidad de primer nivel (provincia / estado / departamento) para el análisis granular.
-
-tweet_hisp: 332 ciudades de 21 países. Las coordenadas salen de Natural Earth 10m
-populated places (emparejando nombre y país) o de data/geo/coordenadas_manuales.csv, que
-tiene prioridad: las 46 sin pareja y 3 parejas erróneas de NE (Ambato, Mazatlán y Villa
-Nueva, que por las menciones de los tweets es Villa Nueva de Guaymallén, Mendoza). La
-unidad se asigna por punto en polígono con NE 10m admin-1, corregido en scripts/geo.py (el ADM1NAME de los lugares de NE
-no es fiable: pone Bahía Blanca en la Ciudad de Buenos Aires); un punto costero que cae al
-mar toma el polígono más cercano. Puerto Rico y Cuba (una ciudad) son una sola unidad.
-
-tweet_col_new (Colombia, 234 ciudades): el departamento de v2 (data_2026/ciudad_departamento.csv);
-Guadalupe, Providencia y Riosucio son ambiguas y quedan sin departamento, como en v2.
-
-Uso:  python scripts/07a_geo.py
-Salida: data/geo/ciudad_adm1.csv (fuente, country, city, adm1, adm1_code, lat, lon)
-"""
 import glob
 import os
 import re

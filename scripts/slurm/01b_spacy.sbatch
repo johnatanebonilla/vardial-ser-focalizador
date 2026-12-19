@@ -1,8 +1,4 @@
 #!/bin/bash
-# E1b. spaCy es_dep_news_trf en GPU sobre los candidatos ambiguos. Cada tarea procesa
-# las unidades u % N == tarea, con el modelo cargado una sola vez.
-# Uso:  sbatch --array=0-15 slurm/01b_spacy.sbatch hisp   (col: --array=0-3)
-# Relanzar una sola tarea k de N:  sbatch --array=k slurm/01b_spacy.sbatch hisp N
 #SBATCH --job-name=vh_spacy
 #SBATCH --partition=gpu_a100,gpu_l40,gpu_h100
 #SBATCH --gres=gpu:1

@@ -1,24 +1,3 @@
-"""E5. Gold hisp y splits.
-
-Une el gold v2 de Colombia (data_2026/splits_v2.parquet: goldstandard_v2.xlsx con sus splits)
-con el consenso nuevo de los 20 países:
-  - filas sin revisores: mayoría de 3 familias (Claude ciego, Gemma, Mistral; SIN_SER de
-    Mistral = abstención), ya calculada en annotation/consenso/mayoria.csv (04b_acuerdo.py);
-  - filas de annotation/consenso/seleccion_revisores.csv: mayoría de 5 votos (los 3 + R-CL +
-    R-SOC); el empate pasa a DUDOSO.
-Fuera del gold: SIN_SER, OTRA_LENGUA, DUDOSO, erratas (aclaración 11: algún anotador Claude
-invoca la errata con '(11)' o 'eliminar'), filas fusionadas de tweet_hisp y retuits con cita.
-
-Splits: Colombia conserva los splits de v2 (si no, el modelo v2 se evaluaría sobre su propio
-train). En los 20 países, la mitad 'validacion' de la muestra forma test_geo y el resto se
-parte 70/15/15 con StratifiedGroupKFold estratificado por país × etiqueta y agrupado por
-plantilla (group_key), como en src/data.py. Las filas hisp cuya plantilla ya está en el gold
-v2 se quitan, para que ninguna plantilla cruce splits.
-
-Uso:  python scripts/05_gold.py
-Salidas: data/gold/gold_hisp.parquet, data/gold/splits_hisp.parquet, results/eval/informe_gold_hisp.md,
-         annotation/consenso/final.csv
-"""
 import glob
 import os
 import re
@@ -88,7 +67,6 @@ def consenso_hisp():
 
 
 def make_splits(df, seed=SEED):
-    """70/15/15 por país × etiqueta, agrupado por plantilla; 'validacion' → test_geo."""
     geo = df.group_key.isin(set(df.loc[df.uso == "validacion", "group_key"]))
     reservado, df = df[geo], df[~geo].reset_index(drop=True)
     estr = (df.pais + "_" + df.label).values
@@ -110,7 +88,7 @@ def main():
     md = ["# Gold hisp (E5)\n"]
     t = consenso_hisp()
     t[["etiqueta", "decision", "errata", "fusion", "retweeted"]].to_csv(
-        os.path.join(AN, "consenso", "final.csv"))            # etiqueta final de las 17.268 (para 07_agregar.py)
+        os.path.join(AN, "consenso", "final.csv"))
     md.append("## Consenso de los 20 países\n\nDecisión:\n\n```\n" + t.decision.value_counts().to_string() +
               "\n```\n\nEtiqueta final antes de filtrar:\n\n```\n" + t.etiqueta.value_counts().to_string() + "\n```")
     fuera = {"etiqueta fuera de las 4 clases": ~t.etiqueta.isin(LABELS), "errata (aclaración 11)": t.errata,

@@ -1,17 +1,3 @@
-"""VarDial: codificador con vLLM (Gemma y Mistral) para la tipología de errores y los SF de España.
-
-Same code as scripts/v3/04v3_anotador.py, with the task (system prompt, blocks and label set) as an argument.
-
-Each request carries the system prompt of the task ($VH/work_b_v3/sistema_<tarea>.txt, a copy of
-data/annotation_guidelines/coding/sistema_<tarea>.txt: guide + frozen v3 protocol + task) and one block of up to
-10 tweets ($VH/work_b_v3/bloques_<tarea>.jsonl, written by scripts/coding/00_armar.py; not distributed).
-Without reasoning, temperature 0, seed 42, as in 04_anotador_abierto.py. The raw response is kept so it can be audited.
-
-Uso:  sbatch scripts/slurm/04c.sbatch --modelo gemma-4-31B-it --tag gemma --chat-kwargs '{"enable_thinking": false}' --tarea tipologia
-      sbatch --gres=gpu:2 scripts/slurm/04c.sbatch --modelo Mistral-Medium-3.5-128B --tag mistral --chat-kwargs '{"reasoning_effort": "none"}' --tp 2 --tarea espana
-Salida: $VH/work_b_v3/out/<tarea>_<tag>.csv (id, etiqueta, nota, bloque) y _crudo.jsonl. The release keeps only the
-        label of each model and the majority (results/coding/etiquetas_<tarea>.csv): nota and the raw responses can quote tweets.
-"""
 import argparse
 import json
 import os
@@ -34,7 +20,6 @@ def quitar_razonamiento(texto):
 
 
 def parsear(texto, ids):
-    """Último arreglo JSON de la respuesta; por id, y si faltan ids, por posición."""
     texto = quitar_razonamiento(texto)
     arr = None
     for m in reversed(list(re.finditer(r"\[\s*\{.*?\}\s*\]", texto, flags=re.S))):

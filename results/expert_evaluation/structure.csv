@@ -1,0 +1,269 @@
+pais,tipo_sf,n
+Argentina,conc|adv|posv,1
+Argentina,conc|atr|posv,2
+Argentina,conc|inf|posv,2
+Argentina,conc|otro|posv,7
+Argentina,conc|sp|posv,1
+Argentina,es|adv|posv,8
+Argentina,es|atr|posv,11
+Argentina,es|inf|posv,3
+Argentina,es|obj|posv,15
+Argentina,es|otro|posv,3
+Argentina,es|que|posv,1
+Argentina,es|sp|posv,4
+Argentina,es|suj|posv,5
+Argentina,,6
+Bolivia,es|obj|posv,1
+Bolivia,es|otro|posv,1
+Bolivia,es|que|posv,2
+Bolivia,es|sp|posv,1
+Bolivia,,1
+Chile,conc|adv|posv,2
+Chile,conc|obj|posv,3
+Chile,conc|otro|posv,1
+Chile,conc|pron|posv,1
+Chile,es|adv|posv,3
+Chile,es|atr|posv,5
+Chile,es|inf|posv,4
+Chile,es|obj|posv,17
+Chile,es|otro|posv,3
+Chile,es|pron|posv,1
+Chile,es|que|posv,5
+Chile,es|sp|posv,6
+Chile,es|suj|posv,8
+Chile,,10
+Costa Rica,conc|atr|posv,1
+Costa Rica,conc|obj|posv,1
+Costa Rica,conc|otro|posv,2
+Costa Rica,conc|que|posv,2
+Costa Rica,conc|sp|posv,2
+Costa Rica,conc|suj|posv,1
+Costa Rica,es|adv|posv,3
+Costa Rica,es|atr|posv,4
+Costa Rica,es|inf|posv,3
+Costa Rica,es|obj|posv,17
+Costa Rica,es|otro|posv,7
+Costa Rica,es|pron|posv,4
+Costa Rica,es|que|posv,8
+Costa Rica,es|sp|posv,6
+Costa Rica,es|suj|posv,6
+Costa Rica,,11
+Cuba,es|sp|posv,1
+Ecuador,conc|adv|posv,1
+Ecuador,conc|atr|posv,1
+Ecuador,conc|otro|posv,1
+Ecuador,conc|sp|posv,2
+Ecuador,es|adv|posv,14
+Ecuador,es|atr|posv,23
+Ecuador,es|inf|posv,6
+Ecuador,es|obj|posv,45
+Ecuador,es|otro|posv,4
+Ecuador,es|pron|posv,13
+Ecuador,es|que|posv,3
+Ecuador,es|sp|posv,17
+Ecuador,es|suj|posv,9
+Ecuador,,4
+El Salvador,conc|adv|posv,3
+El Salvador,conc|atr|posv,1
+El Salvador,conc|otro|posv,1
+El Salvador,es|adv|posv,2
+El Salvador,es|atr|posv,3
+El Salvador,es|inf|posv,3
+El Salvador,es|obj|posv,9
+El Salvador,es|otro|posv,2
+El Salvador,es|que|posv,2
+El Salvador,es|sp|posv,8
+El Salvador,es|suj|posv,8
+El Salvador,,8
+Guatemala,conc|atr|posv,1
+Guatemala,conc|obj|posv,1
+Guatemala,conc|sp|posv,3
+Guatemala,conc|suj|posv,1
+Guatemala,es|adv|posv,1
+Guatemala,es|atr|posv,4
+Guatemala,es|inf|posv,7
+Guatemala,es|obj|posv,15
+Guatemala,es|otro|posv,5
+Guatemala,es|pron|posv,2
+Guatemala,es|que|posv,6
+Guatemala,es|sp|posv,7
+Guatemala,es|suj|posv,6
+Guatemala,,8
+Honduras,conc|adv|posv,2
+Honduras,conc|sp|posv,2
+Honduras,conc|suj|posv,2
+Honduras,es|adv|posv,3
+Honduras,es|atr|posv,3
+Honduras,es|inf|posv,8
+Honduras,es|obj|posv,17
+Honduras,es|otro|posv,3
+Honduras,es|pron|posv,1
+Honduras,es|que|posv,2
+Honduras,es|sp|posv,4
+Honduras,es|suj|posv,6
+Honduras,,6
+Mexico,conc|inf|posv,3
+Mexico,conc|obj|posv,3
+Mexico,conc|que|posv,1
+Mexico,conc|sp|posv,3
+Mexico,conc|suj|posv,1
+Mexico,es|adv|posv,2
+Mexico,es|atr|posv,2
+Mexico,es|inf|posv,2
+Mexico,es|obj|posv,13
+Mexico,es|otro|posv,4
+Mexico,es|pron|posv,1
+Mexico,es|que|posv,8
+Mexico,es|sp|posv,7
+Mexico,es|suj|posv,6
+Mexico,,5
+Nicaragua,conc|adv|posv,1
+Nicaragua,conc|atr|posv,1
+Nicaragua,conc|inf|posv,1
+Nicaragua,conc|obj|posv,1
+Nicaragua,conc|pron|posv,1
+Nicaragua,conc|sp|posv,3
+Nicaragua,es|adv|posv,2
+Nicaragua,es|atr|posv,5
+Nicaragua,es|inf|posv,4
+Nicaragua,es|obj|posv,13
+Nicaragua,es|otro|posv,3
+Nicaragua,es|pron|posv,1
+Nicaragua,es|que|posv,5
+Nicaragua,es|sp|posv,9
+Nicaragua,es|suj|posv,6
+Nicaragua,,6
+Panama,conc|inf|posv,1
+Panama,conc|obj|posv,6
+Panama,conc|que|posv,1
+Panama,conc|sp|posv,1
+Panama,conc|suj|posv,1
+Panama,es|adv|posv,17
+Panama,es|atr|posv,25
+Panama,es|inf|posv,18
+Panama,es|obj|posv,75
+Panama,es|otro|posv,19
+Panama,es|pron|posv,3
+Panama,es|que|posv,5
+Panama,es|sp|posv,27
+Panama,es|suj|posv,2
+Panama,,4
+Paraguay,conc|adv|posv,16
+Paraguay,conc|atr|posv,5
+Paraguay,conc|inf|posv,1
+Paraguay,conc|obj|posv,2
+Paraguay,conc|otro|posv,2
+Paraguay,conc|sp|posv,2
+Paraguay,es|adv|posv,6
+Paraguay,es|atr|posv,6
+Paraguay,es|inf|posv,6
+Paraguay,es|obj|posv,13
+Paraguay,es|otro|posv,3
+Paraguay,es|pron|posv,1
+Paraguay,es|que|posv,1
+Paraguay,es|sp|posv,4
+Paraguay,es|suj|posv,5
+Paraguay,,10
+Peru,conc|adv|posv,1
+Peru,conc|obj|posv,2
+Peru,conc|sp|posv,1
+Peru,conc|suj|posv,4
+Peru,es|adv|posv,2
+Peru,es|atr|posv,11
+Peru,es|inf|posv,6
+Peru,es|obj|posv,11
+Peru,es|otro|posv,4
+Peru,es|pron|posv,1
+Peru,es|que|posv,5
+Peru,es|sp|posv,4
+Peru,es|suj|posv,8
+Peru,,4
+Puerto Rico,conc|adv|posv,2
+Puerto Rico,conc|otro|posv,5
+Puerto Rico,conc|que|posv,1
+Puerto Rico,conc|sp|posv,2
+Puerto Rico,conc|suj|posv,2
+Puerto Rico,es|adv|posv,9
+Puerto Rico,es|atr|posv,7
+Puerto Rico,es|obj|posv,15
+Puerto Rico,es|otro|posv,10
+Puerto Rico,es|que|posv,4
+Puerto Rico,es|sp|posv,6
+Puerto Rico,es|sp|prev,1
+Puerto Rico,es|suj|posv,4
+Puerto Rico,,5
+Republica Dominicana,conc|adv|posv,1
+Republica Dominicana,conc|atr|posv,1
+Republica Dominicana,conc|inf|posv,1
+Republica Dominicana,conc|obj|posv,1
+Republica Dominicana,conc|otro|posv,12
+Republica Dominicana,conc|sp|posv,7
+Republica Dominicana,es|adv|posv,2
+Republica Dominicana,es|atr|posv,5
+Republica Dominicana,es|inf|posv,5
+Republica Dominicana,es|obj|posv,10
+Republica Dominicana,es|otro|posv,18
+Republica Dominicana,es|pron|posv,1
+Republica Dominicana,es|que|posv,8
+Republica Dominicana,es|sp|posv,9
+Republica Dominicana,es|suj|posv,8
+Republica Dominicana,,11
+Spain,conc|atr|posv,1
+Spain,conc|pron|posv,1
+Spain,conc|suj|posv,1
+Spain,es|adv|posv,2
+Spain,es|atr|posv,8
+Spain,es|inf|posv,5
+Spain,es|obj|posv,19
+Spain,es|otro|posv,2
+Spain,es|pron|posv,3
+Spain,es|que|posv,2
+Spain,es|sp|posv,5
+Spain,es|suj|posv,8
+Spain,,4
+USA,conc|adv|posv,1
+USA,conc|atr|posv,1
+USA,conc|obj|posv,5
+USA,conc|otro|posv,2
+USA,conc|sp|posv,5
+USA,conc|suj|posv,4
+USA,es|adv|posv,11
+USA,es|atr|posv,9
+USA,es|inf|posv,7
+USA,es|obj|posv,21
+USA,es|otro|posv,12
+USA,es|pron|posv,4
+USA,es|que|posv,6
+USA,es|sp|posv,21
+USA,es|suj|posv,7
+USA,,3
+Uruguay,conc|obj|posv,3
+Uruguay,conc|obj|prev,1
+Uruguay,conc|otro|posv,6
+Uruguay,es|adv|posv,8
+Uruguay,es|atr|posv,5
+Uruguay,es|inf|posv,2
+Uruguay,es|obj|posv,10
+Uruguay,es|otro|posv,1
+Uruguay,es|pron|posv,4
+Uruguay,es|que|posv,2
+Uruguay,es|sp|posv,4
+Uruguay,es|suj|posv,7
+Uruguay,,8
+Venezuela,conc|adv|posv,3
+Venezuela,conc|atr|posv,5
+Venezuela,conc|inf|posv,1
+Venezuela,conc|obj|posv,6
+Venezuela,conc|otro|posv,1
+Venezuela,conc|sp|posv,7
+Venezuela,conc|suj|posv,8
+Venezuela,es|adv|posv,13
+Venezuela,es|atr|posv,22
+Venezuela,es|inf|posv,16
+Venezuela,es|obj|posv,41
+Venezuela,es|otro|posv,11
+Venezuela,es|pron|posv,14
+Venezuela,es|que|posv,6
+Venezuela,es|sp|posv,42
+Venezuela,es|suj|posv,16
+Venezuela,,5

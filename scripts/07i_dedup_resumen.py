@@ -1,6 +1,3 @@
-"""Summary of results/tables/dedup_efecto.csv (from 07i_dedup_efecto.py): effect of the deduplication on the classifier rate
-per country, in expectation over the cap of 10 tweets per speaker and for one draw of the cap.
-Writes results/tables/dedup_efecto.md."""
 import os
 
 import pandas as pd

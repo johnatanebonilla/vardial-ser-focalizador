@@ -1,11 +1,3 @@
-"""E1c. Une las unidades de la extracción en un parquet por país y resume los conteos.
-
-Uso:  $PY scripts/01c_unir.py --fuente hisp
-Salidas: data/ser/<fuente>/<pais>.parquet
-         out/extraccion_<fuente>_por_pais.csv   (total, candidatos, directo, ambiguo, ser...)
-         out/extraccion_<fuente>_tiempos.csv    (segundos por unidad, CPU y GPU)
-Falla si falta alguna unidad: primero hay que relanzar las que no terminaron.
-"""
 import argparse
 import csv
 import glob
@@ -49,7 +41,7 @@ def main():
                         "ambiguos": r2["ambiguos"], "seg_cpu": r1["segundos"], "seg_gpu": r2["segundos"],
                         "spacy_tweets_s": r2["tweets_s"]})
 
-    # parquet por país: una unidad puede mezclar dos países, así que se reparte fila a fila
+
     out_dir = os.path.join(SER, a.fuente)
     os.makedirs(out_dir, exist_ok=True)
     writers = {}

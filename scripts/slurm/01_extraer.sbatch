@@ -1,6 +1,4 @@
 #!/bin/bash
-# E1a. Regex + enrutado (CPU), una unidad (~1 M tweets) por tarea del array.
-# Uso:  sbatch --array=0-250%100 slurm/01_extraer.sbatch hisp   (col: --array=0-35)
 #SBATCH --job-name=vh_extraer
 #SBATCH --partition=longrun
 #SBATCH --cpus-per-task=2

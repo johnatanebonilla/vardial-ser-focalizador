@@ -1,16 +1,3 @@
-"""E4c. Acuerdo entre anotadores (Claude ciego, Gemma, Mistral) y propuesta de consenso.
-
-Corre en local sobre results/abierto/ (salidas de 04_anotador_abierto.py, partes _t*):
-  1. Calibración (600 tweets de Colombia): cada modelo frente a la anotadora humana.
-  2. hisp (17.268): κ de Cohen por pares y de Fleiss por país; tabla de mayoría.
-  3. Consenso por mayoría de 3 familias; marca las filas que van a R-CL / R-SOC.
-
-El SIN_SER de Mistral se trata también como abstención (variante _abst) porque en las pruebas
-lo da en tweets con es/fue.
-
-Uso:  python scripts/04b_acuerdo.py
-Salida: results/abierto/acuerdo.md, annotation/consenso/mayoria.csv
-"""
 import glob
 import os
 
@@ -34,7 +21,6 @@ def cargar(entrada, tag):
 
 
 def fleiss(tabla):
-    """tabla: filas = ítems, columnas = etiquetas de cada anotador (sin NaN)."""
     cats = sorted(set(tabla.values.ravel()))
     n = tabla.shape[1]
     cuenta = np.stack([(tabla.values == c).sum(1) for c in cats], 1)
@@ -102,7 +88,6 @@ def bloque_hisp(md):
 
 
 def consenso(t, md):
-    """Mayoría de Claude, Gemma sin razonamiento y Mistral (SIN_SER de Mistral = abstención)."""
     votos = t[["claude", "gemma_nothink", "mistral_abst"]]
     def decide(r):
         v = r.dropna().tolist()
@@ -115,7 +100,7 @@ def consenso(t, md):
     res = votos.apply(decide, axis=1, result_type="expand")
     t["mayoria"], t["tipo"] = res[0], res[1]
     sf_votos = (votos == "SF").sum(1)
-    # SF discutido: al menos un voto SF y no unánime
+
     t["sf_discutido"] = (sf_votos >= 1) & (t.tipo != "unanime")
     t["a_revisores"] = (t.tipo == "sin_mayoria") | t.sf_discutido
     md.append("\n## 3. Consenso por mayoría (Claude, Gemma sin razonamiento, Mistral; SIN_SER de Mistral = abstención)\n")

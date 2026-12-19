@@ -1,25 +1,9 @@
-"""Control de la guía (VarDial): la guía revisada sin la prueba de eliminación (G5).
-
-Builds the control system prompt from the released files of the revised guideline (guide + revised protocol + output
-block, data/annotation_guidelines/v3/) by removing only what belongs to the deletion test:
-  1. the sentence "Además debe pasar la prueba G5." in the SF definition, replaced by the wording of the earlier
-     protocol ("Si se quita, la oración conserva el sentido.");
-  2. the whole section "G5. Prueba de dependencia" with its five points and six examples;
-  3. the clause ", siempre que pase G5" in clarification 13 and the mention of G5 in the introduction;
-  4. in the output block, the mention of the test and the field `prueba`.
-Labels (ERRATA included), clarifications, order of decision, blocks and output format stay the same.
-
-Uso:  python scripts/v3/00_armar_control.py
-Salida: sistema_control.txt, protocolo_control.md, salida_control.md y diferencias.txt, en data/annotation_guidelines/v3/.
-        The script prints the SHA-256 hash of sistema_control.txt, which is the one in
-        data/preregistration/hashes_plan_control_guia.txt (f3af67...).
-"""
 import difflib
 import hashlib
 import os
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")           # the differences have → and accents; a cp1252 console cannot print them
+sys.stdout.reconfigure(encoding="utf-8")
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 G = os.path.join(REPO, "data", "annotation_guidelines", "v3")
 H = G

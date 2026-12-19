@@ -1,14 +1,3 @@
-"""E2/E7. Clasifica el subcorpus ser de un país con un modelo (v2 colombiano o hisp).
-
-Adapta src/classify_corpus.py: mismo orden por longitud, mismo id2label desde la config
-del modelo, mismo preprocesado (preprocess_tweet si seleccion.json lo pide). Lee y
-escribe parquet, por lotes, sin xlsx ni TSV.
-
-Uso:  $PY scripts/02_classify.py --modelo models/ser_foc_classifier_v2 --tag v2 --tarea 3
-      (--tarea = índice en la lista ordenada de data/ser/hisp/*.parquet, para el array)
-Salidas: data/labeled/<tag>/<fuente>/<pais>.parquet  (metadatos + label, prob_max, p_*)
-         out/clasif_<tag>_<fuente>/<pais>.json        (conteos por etiqueta y sanity check)
-"""
 import argparse
 import glob
 import json
@@ -25,12 +14,12 @@ from config import LABELED, OUT, SER, VH
 from preprocess import preprocess_tweet
 from textos import normalize_text
 
-MAX_LEN = 64          # el de src/train.py
+MAX_LEN = 64
 BATCH = 1024
-LOTE = 200_000        # filas leídas del parquet por vuelta
+LOTE = 200_000
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
-SANITY = [  # las de src/evaluate.py
+SANITY = [
     ("Me estoy es muriendo", "SF"),
     ("Ya me da es risa", "SF"),
     ("Si me cai es porque estaba caminando", "EC"),
@@ -45,7 +34,7 @@ SANITY = [  # las de src/evaluate.py
 def load_model(model_dir):
     tok = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(DEV).eval()
-    # El orden de clases SIEMPRE sale de la config del modelo. Hardcodearlo fue el bug de 2025.
+
     id2label = {int(k): v for k, v in model.config.id2label.items()}
     labels = [id2label[i] for i in range(len(id2label))]
     sel = os.path.join(model_dir, "seleccion.json")
@@ -54,8 +43,6 @@ def load_model(model_dir):
 
 
 def classify(texts, tok, model, use_pysent=True):
-    """Devuelve probs (n, clases), ordenando por longitud para reducir padding.
-    RoBERTuito usa preprocess_tweet; BETO, normalize_text de src/data.py (como en el entrenamiento)."""
     prep = (lambda t: preprocess_tweet(t, lang="es")) if use_pysent else normalize_text
     texts = [prep(str(t)) for t in texts]
     order = np.argsort([len(t) for t in texts])

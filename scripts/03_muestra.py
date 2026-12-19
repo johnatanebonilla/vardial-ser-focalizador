@@ -1,25 +1,3 @@
-"""E3. Muestra estratificada por país para ampliar el gold (adapta src/muestras_v2.py).
-
-Parte de la clasificación previa con el modelo colombiano v2 (data/labeled/v2/hisp/).
-Objetivo: hasta ~200 tweets por categoría verdadera y país. Como la etiqueta verdadera no
-se conoce, se muestrea por clase predicha y se piden algo más de 200; los SF predichos que
-resulten falsos sirven de negativos difíciles.
-
-  E0  predicho SF                    SH  predicho SH            EC  predicho EC
-  S1  predicho COP, 0,20 <= p_SF < 0,50
-  S2  predicho COP, 0,05 <= p_SF < 0,20
-  S3  predicho COP, 0,01 <= p_SF < 0,05
-  S4  predicho COP, p_SF < 0,01 CON marca léxica de SF (verbo + es/fue/era/son + X)
-  C0  predicho COP, p_SF < 0,01 sin marca (COP al azar)
-
-Restricciones (como en v2): sin RT/Replying, sin textos del gold, 1 tweet por hablante
-(país, ciudad, user_id) y 1 por plantilla (group_key). Cada fila lleva pi = n/N dentro de
-(estrato, país) y se asigna al azar a 'validacion' o 'entrenamiento' (50/50 por estrato).
-Colombia no se muestrea: ya tiene el gold v2 (>1.800 por categoría).
-
-Uso:  $PY scripts/03_muestra.py
-Salidas en out/muestra/: ciega.csv (id, tweet), clave.csv, poblacion.csv, bloques/, README.md
-"""
 import glob
 import os
 import re
@@ -38,7 +16,7 @@ CUOTAS = {"E0": 250, "SH": 220, "EC": 220, "S1": 60, "S2": 50, "S3": 40, "S4": 4
 ORDEN = list(CUOTAS)
 
 RT = re.compile(r"^(RT\s|Replying to @)")
-# marca léxica de src/muestras_v2.py
+
 SER = r"(?:es|era|fue|son|eran|fueron|sea|sería|seria)"
 NO_VERBO = (r"que|lo|la|el|los|las|esto|eso|esta|este|ese|esa|aquello|él|el|ella|yo|tu|tú|usted|"
             r"quien|quién|cual|cuál|donde|dónde|como|cómo|cuando|cuándo|si|sí|no|y|o|pero|porque|"
@@ -59,11 +37,10 @@ def estrato(label, p_sf):
         return "S2"
     if p_sf >= 0.01:
         return "S3"
-    return "S4"          # S4 con marca, C0 sin marca: se separa después
+    return "S4"
 
 
 def elegir(pool, n, usados_h, usados_g):
-    """Toma los n primeros de pool (ya barajado) sin repetir hablante ni plantilla."""
     out = []
     for idx, h, g in zip(pool.index, pool.hablante, pool.gk):
         if len(out) >= n:
@@ -97,7 +74,7 @@ def main():
         pobl += [{"pais": pais, "estrato": e, "N": int(N.get(e, 0))} for e in ORDEN]
 
         d["u"] = rng.random(len(d))
-        # recorte temprano: basta con los u más bajos de cada estrato
+
         d = d.sort_values("u").groupby("estrato").head(max(CUOTAS.values()) * 6)
         d["k"] = d.tweet.map(lambda s: normalize_text(s).lower())
         d = d[~d.k.isin(gold_k)]
@@ -105,7 +82,7 @@ def main():
         d["hablante"] = d.city.astype(str) + "|" + d.user_id.astype(str)
         usados_h, usados_g = set(), set()
         n_sel = {}
-        for e in ORDEN:            # E0 primero: los SF son los más escasos
+        for e in ORDEN:
             ids = elegir(d[d.estrato == e], CUOTAS[e], usados_h, usados_g)
             n_sel[e] = len(ids)
             sel.append(d.loc[ids].assign(pais=pais, N_estrato=int(N.get(e, 0))))
@@ -118,7 +95,7 @@ def main():
     m["rk"] = m.groupby(["pais", "estrato"]).u2.rank(method="first")
     m["uso"] = np.where(m.rk % 2 == 1, "validacion", "entrenamiento")
 
-    # orden aleatorio global: los bloques mezclan países y estratos (anotación ciega)
+
     m = m.sample(frac=1, random_state=SEED).reset_index(drop=True)
     m["id"] = [f"H{i:05d}" for i in range(len(m))]
     m = m.rename(columns={"label": "predicho", "YYYY-MM-DD": "fecha"})

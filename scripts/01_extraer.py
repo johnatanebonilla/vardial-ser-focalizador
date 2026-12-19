@@ -1,18 +1,3 @@
-"""E1a. Extracción del subcorpus con *ser*, paso CPU: regex + enrutado.
-
-Procesa UNA unidad (row groups de un parquet, ~1 M tweets); el job array de Slurm
-lanza todas en paralelo (slurm/01_extraer.sbatch).
-
-  A. Regex vectorizada (pyarrow/RE2) con las formas finitas de ser (+ sido/siendo).
-  B. Enrutado: si el tweet tiene alguna forma inequívoca (es, soy, sea, sido...) queda
-     via="directo"; si solo tiene formas ambiguas (fue/fui = ir, era/son = sustantivo,
-     seria = serio) queda via="ambiguo" y lo resuelve spaCy en GPU (01d_spacy.py).
-
-Uso:  $PY scripts/01_extraer.py --fuente hisp --unidad 17 [--limit 50000] [--force]
-Salidas: data/extraccion/<fuente>/u<NNNN>.parquet (candidatos, con via y formas_ser)
-         data/extraccion/<fuente>/u<NNNN>.json    (conteos por país y tiempos)
-Idempotente: si la salida existe, no hace nada (salvo --force).
-"""
 import argparse
 import csv
 import json
@@ -29,7 +14,7 @@ from config import AMBIGUAS, DATA, EXTRACCION, INEQUIVOCAS, META, SIGLAS_EXCLUID
 
 FORMAS = sorted(set(INEQUIVOCAS) | set(AMBIGUAS), key=len, reverse=True)
 _ALT = "|".join(re.escape(f) for f in FORMAS)
-# \b de RE2 solo conoce ASCII (fallaría en "será"), así que los límites van explícitos
+
 RE2_PAT = r"(?:^|[^\pL\pN_])(?:" + _ALT + r")(?:[^\pL\pN_]|$)"
 PY_PAT = re.compile(r"(?<!\w)(" + _ALT + r")(?!\w)", re.IGNORECASE)
 INEQ = set(INEQUIVOCAS)
@@ -46,7 +31,6 @@ def leer_unidad(fuente, unidad):
 
 
 def enrutar(texto):
-    """Devuelve (formas en minúscula, ruta) con ruta en {'directo', 'ambiguo', None}."""
     formas = [m.group(1) for m in PY_PAT.finditer(texto)]
     formas = [f.lower() for f in formas if f not in SIGLAS_EXCLUIDAS]
     if any(f in INEQ for f in formas):
@@ -79,11 +63,11 @@ def main():
     n = tabla.num_rows
     tabla = tabla.append_column("fila", pa.array(range(offset, offset + n), pa.int64()))
 
-    # A. regex vectorizada
+
     tweets = pc.fill_null(tabla["tweet"], "")
     cand = tabla.filter(pc.match_substring_regex(tweets, RE2_PAT, ignore_case=True))
 
-    # B. enrutado
+
     rutas = [enrutar(t or "") for t in cand["tweet"].to_pylist()]
     keep = [r is not None for _, r in rutas]
     cand = cand.filter(pa.array(keep))

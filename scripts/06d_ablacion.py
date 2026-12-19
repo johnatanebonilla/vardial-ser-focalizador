@@ -1,17 +1,3 @@
-"""E6c. Ablación (3-nov-2026): ¿la mejora fuera de Colombia viene de los SF de otros países o de sus negativos?
-
-Configuraciones (RoBERTuito, misma receta de 06_train.py, semillas 42, 1337 y 2024; v2 es un solo modelo):
-  v2        modelo colombiano anterior (src/train.py)
-  solo_col  train/val solo de Colombia (línea base con la receta de hisp)
-  solo_neg  Colombia + los COP, EC y SH de los otros 20 países (sin sus SF)
-  completo  Colombia + todo lo de los otros 20 países (hisp-model y sus semillas)
-Evaluación en test + test_geo, por separado fuera de Colombia y en Colombia: macro-F1, y precisión,
-exhaustividad y F1 de SF. Media y desviación típica entre semillas.
-
-Uso:  python scripts/06d_ablacion.py
-Entrada: results/eval/train_hisp/pred_*.parquet (traídos de lustre out/train_hisp/)
-Salida: results/eval/ablacion_hisp.{md,csv}
-"""
 import os
 
 import pandas as pd

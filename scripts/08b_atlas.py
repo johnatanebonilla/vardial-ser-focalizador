@@ -1,18 +1,3 @@
-"""E8. Mapa del apéndice (atlas): SF por unidad de primer nivel en los 21 países, con ampliaciones.
-
-Una figura de página completa (results/figures/fig_atlas.pdf/.png):
-  (a) vista general, proyección Robinson (lon_0 = -55), de EE. UU. a la Patagonia y la Península;
-      recuadros b-e sobre la vista general, unidos a sus ampliaciones con líneas;
-  (b) España peninsular y Baleares; (c) Canarias; (d) Antillas Mayores;
-  (e) núcleo (Panamá, Colombia, Venezuela, Ecuador) con las ciudades de los transectos fronterizos
-      del cuerpo del artículo.
-Misma escala que 08_figuras.py (clases de 2 ‰, blanco por debajo de 1 ‰, rayado por nivel de evidencia,
-cruzado rojo si > 20 % de tuits de ubicación incierta). Se distinguen dos grises: unidad de los 21 países
-sin datos suficientes (< 5.000 tuits con ser tras el tope o sin ciudad en el corpus) y territorio fuera
-del área de estudio.
-
-Uso:  python scripts/08b_atlas.py
-"""
 import os
 import sys
 
@@ -34,13 +19,13 @@ BASE = F.BASE
 GEO = os.path.join(BASE, "data", "geo")
 ROBIN = "+proj=robin +lon_0=-55 +datum=WGS84 +units=m +no_defs"
 
-FUERA = "#f1f0ec"          # fuera del área de estudio
-INSUF = "#cbc9c3"          # área de estudio, sin datos suficientes
+FUERA = "#f1f0ec"
+INSUF = "#cbc9c3"
 MAR = "white"
-LINEA = "#3d3c39"          # recuadros y conectores
+LINEA = "#3d3c39"
 CONECTOR = "#8a8984"
 
-EXT = {  # lon_min, lon_max, lat_min, lat_max
+EXT = {
     "b": (-9.6, 4.6, 35.7, 44.0),
     "c": (-18.4, -13.2, 27.55, 29.5),
     "d": (-85.2, -64.4, 17.4, 23.5),
@@ -52,7 +37,7 @@ TITULOS = {
     "d": "(d) Greater Antilles",
     "e": "(e) Core area: Panama, Colombia, Venezuela, Ecuador",
 }
-# transectos fronterizos del cuerpo del artículo (tabla de transectos): pares de ciudades
+
 PAIS_CIUDAD = {"Riohacha": "Colombia", "Maracaibo": "Venezuela", "Cucuta": "Colombia", "San Cristobal": "Venezuela",
                "Pasto": "Colombia", "Quito": "Ecuador", "David": "Panama", "San Jose": "Costa Rica"}
 PARES = [("Riohacha", "Maracaibo"), ("Cucuta", "San Cristobal"), ("Pasto", "Quito"), ("David", "San Jose")]
@@ -73,7 +58,6 @@ def datos():
 
 
 def pintar(ax, w, escala, lw=0.15):
-    """Como F.pintar, pero con gris de «sin datos suficientes» solo dentro del área de estudio."""
     ev = w.evidencia.fillna("").astype(str)
     con = ev != ""
     colores = [escala.color(v) if c else mpl.colors.to_rgba(INSUF) for v, c in zip(w.tasa_A, con)]
@@ -131,7 +115,6 @@ def conectar(fig, ax_a, xy_a, ax_b, xy_b):
 
 
 def rotular_nucleo(ax, fs_pais=5.2, fs_ciudad=5.0):
-    """Países y ciudades de los transectos fronterizos sobre el panel del núcleo."""
     for txt, (x, y) in {"COLOMBIA": (-72.3, 2.2), "VENEZUELA": (-64.6, 6.4), "PANAMA": (-80.9, 9.75),
                         "ECUADOR": (-78.6, -2.6), "PERU": (-74.8, -4.6), "BRAZIL": (-63.5, -2.5),
                         "COSTA RICA": (-83.2, 11.9)}.items():
@@ -158,13 +141,12 @@ def rotular_nucleo(ax, fs_pais=5.2, fs_ciudad=5.0):
                       va="center", color=F.TINTA, zorder=14, path_effects=halo)
 
 
-
 def main():
     t, w, paises, estudio = datos()
     vmax = F.vmax_comun()
     escala = F.Escala("A", vmax)
 
-    # ---------------------------------------------------------------- figura y ejes
+
     W, H = 6.3, 8.3
     fig = plt.figure(figsize=(W, H))
     ax_a = fig.add_axes([0.0, 0.455, 0.60, 0.482])
@@ -173,7 +155,7 @@ def main():
     ax_d = fig.add_axes([0.635, 0.475, 0.36, 0.085])
     ax_e = fig.add_axes([0.0, 0.02, 0.70, 0.396])
 
-    # ---------------------------------------------------------------- (a) vista general en Robinson
+
     lon_min, lon_max, lat_min, lat_max = -126, 6, -56.5, 50.5
     clip = box(lon_min - 5, lat_min - 5, lon_max + 5, lat_max + 5)
     pr = paises[paises.intersects(clip)].copy()
@@ -183,7 +165,7 @@ def main():
     pr.plot(ax=ax_a, color=FUERA, edgecolor="white", lw=0.2)
     pintar(ax_a, wr, escala, lw=0.08)
     pr[pr.ADMIN.isin(estudio)].boundary.plot(ax=ax_a, color=F.FRONTERA, lw=0.3)
-    # retícula
+
     for lat in (-45, -30, -15, 0, 15, 30, 45):
         g = gpd.GeoSeries([LineString([(lo, lat) for lo in np.linspace(lon_min, lon_max, 80)])], crs=4326).to_crs(ROBIN)
         g.plot(ax=ax_a, color="#e3e2de", lw=0.35, zorder=0)
@@ -198,7 +180,7 @@ def main():
     ax_a.set_axis_off()
     ax_a.set_title("(a) Overview (Robinson projection)", fontsize=6.6, color=F.TINTA, pad=2.5, loc="left")
 
-    # recuadros sobre la vista general
+
     cajas = {}
     for k in "bcde":
         lon0, lon1, lat0, lat1 = EXT[k]
@@ -212,13 +194,13 @@ def main():
         ax_a.text(p.x + pos[1][0], p.y + pos[1][1], k, fontsize=6.5, fontweight="bold", color=LINEA,
                   ha=pos[2], va="center", zorder=11)
 
-    # ---------------------------------------------------------------- (b)-(e) ampliaciones
+
     panel_lonlat(ax_b, w, paises, escala, "b", lw=0.2)
     panel_lonlat(ax_c, w, paises, escala, "c", lw=0.2)
     panel_lonlat(ax_d, w, paises, escala, "d", lw=0.2)
     panel_lonlat(ax_e, w, paises, escala, "e", lw=0.25)
 
-    # conectores: esquinas del recuadro en (a) → esquinas del panel
+
     pt = lambda k, n: (cajas[k][n].x, cajas[k][n].y)
     conectar(fig, ax_a, pt("b", "no"), ax_b, (0, 1))
     conectar(fig, ax_a, pt("b", "so"), ax_b, (0, 0))
@@ -229,10 +211,10 @@ def main():
     conectar(fig, ax_a, pt("e", "so"), ax_e, (0, 1))
     conectar(fig, ax_a, pt("e", "se"), ax_e, (1, 1))
 
-    # ---------------------------------------------------------------- rótulos del núcleo
+
     rotular_nucleo(ax_e)
 
-    # ---------------------------------------------------------------- leyenda
+
     lg = fig.add_axes([0.735, 0.03, 0.25, 0.39])
     lg.set_axis_off()
     lg.set_xlim(0, 1)
@@ -271,7 +253,6 @@ def main():
 
 
 def figura_nucleo():
-    """Mapa del núcleo a una columna para el cuerpo del artículo (mismas convenciones que fig_atlas)."""
     t, w, paises, estudio = datos()
     escala = F.Escala("A", F.vmax_comun())
     fig = plt.figure(figsize=(3.15, 3.2))
@@ -279,7 +260,7 @@ def figura_nucleo():
     panel_lonlat(ax, w, paises, escala, "e", lw=0.2)
     ax.set_title("", loc="left")
     rotular_nucleo(ax, fs_pais=4.6, fs_ciudad=4.4)
-    # mapa de situación
+
     loc = fig.add_axes([0.765, 0.262, 0.215, 0.235])
     lon_min, lon_max, lat_min, lat_max = -120, -30, -56, 50
     caja = box(lon_min, lat_min, lon_max, lat_max)
@@ -292,7 +273,7 @@ def figura_nucleo():
     loc.set_aspect("equal")
     loc.set_facecolor("white")
     marco(loc)
-    # leyenda horizontal: clases de color con su número de unidades, y convenciones
+
     cax = fig.add_axes([0.13, 0.115, 0.80, 0.032])
     con = t[t.evidencia.fillna("") != ""]
     escala.leyenda(cax, escala.conteos(con.tasa_A))
@@ -307,6 +288,6 @@ def figura_nucleo():
 
 
 if __name__ == "__main__":
-    import matplotlib.patheffects  # noqa: F401  (halo de los rótulos)
+    import matplotlib.patheffects
     main()
     figura_nucleo()

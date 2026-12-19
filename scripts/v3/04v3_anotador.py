@@ -1,16 +1,3 @@
-"""VarDial, opción b: anotador v3 con vLLM (Gemma y Mistral), con la misma entrada que los agentes de Claude.
-
-Each request carries the v3 system prompt (sistema_v3.txt: guide + v3 protocol + output) and one block of
-10 tweets (bloques_v3_<parte>.jsonl). Without reasoning, temperature 0, seed 42, as in 04_anotador_abierto.py.
-The raw response is kept so it can be audited.
-Inputs in $VH/work_b_v3/: sistema_v3.txt (= data/annotation_guidelines/v3/sistema_v3_congelado.txt) and the blocks
-written by 00_armar_prompts.py (they hold tweet text and are not distributed).
-
-Uso:  sbatch scripts/slurm/04v3.sbatch ...  or  $VH/venv_vllm/bin/python 04v3_anotador.py --modelo gemma-4-31B-it --tag gemma_v3 \
-          --chat-kwargs '{"enable_thinking": false}' --parte ajuste --ronda R0
-Salida: $VH/work_b_v3/out/<parte>_<ronda>_<tag>.csv (id, etiqueta, nota, bloque) y _crudo.jsonl.
-        The release keeps only id, etiqueta and bloque (data/v3_labels/): nota and the raw responses can quote tweets.
-"""
 import argparse
 import json
 import os
@@ -29,7 +16,6 @@ def quitar_razonamiento(texto):
 
 
 def parsear(texto, ids):
-    """Último arreglo JSON de la respuesta; por id, y si faltan ids, por posición."""
     texto = quitar_razonamiento(texto)
     arr = None
     for m in reversed(list(re.finditer(r"\[\s*\{.*?\}\s*\]", texto, flags=re.S))):

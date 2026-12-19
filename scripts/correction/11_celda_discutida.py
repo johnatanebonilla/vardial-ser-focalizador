@@ -1,31 +1,3 @@
-"""Opción a, tarea 11 (21 nov. 2026). Sensibilidad de las tasas corregidas a la celda discutida.
-
-Motivo. La tercera revisión independiente señala que los 100 tuits discutidos de la auditoría no son un sorteo de
-toda la celda D. La auditoría sorteó tuits en que Claude se opone a Gemma y Mistral (91 con SF de Gemma y de
-Mistral sin Claude, 9 con SF solo de Claude). La celda D del conjunto de referencia tiene además 154 tuits con SF
-de Claude y de uno solo de los otros dos (todos SF de consenso), que la auditoría no cubre. La corrección
-publicada da a toda la celda D una sola tasa (13/95).
-
-Qué hace. Divide D en tres partes según el patrón de voto y recalcula las tasas corregidas por país con el mismo
-estimador en dos fases (Hájek por estrato, bootstrap de 2.000 réplicas, semilla de comun.py):
-  D_gm   SF de Gemma y de Mistral, sin Claude       auditada (tasa propia)
-  D_c    SF solo de Claude                          auditada (tasa propia)
-  D_c2   SF de Claude y de uno de los otros dos     sin auditar
-Alternativas (fijadas en esta cabecera antes de correr):
-  publicada      toda la celda D con 13/95 (reproduce out/tasas_corregidas.csv)
-  dividida_U     D_gm y D_c con su tasa; D_c2 con la tasa de los SF unánimes del nivel de su país
-  dividida_C     D_gm y D_c con su tasa; D_c2 con la tasa de los SF solo de Claude
-  dividida_1     D_gm y D_c con su tasa; D_c2 conserva su etiqueta de consenso (cota superior)
-  dividida_baja  D_gm y D_c con su tasa; D_c2 con la tasa de D_gm (cota inferior)
-Las brechas entre niveles se calculan como en 06_brecha_niveles.py (medias de países fijos por nivel).
-
-Segunda parte (misma cabecera, fijada antes de correr). La precisión del modelo colombiano frente a la etiqueta
-humana (09_precision_humana_diseno.py) usa las mismas celdas dentro del estrato E0, así que se recalcula con las
-mismas alternativas. Se añade una cota inferior: las filas de E0 excluidas del conjunto de referencia (erratas,
-empates, duplicados y plantillas, además de las descontadas como sin ser) cuentan como falsos positivos.
-
-Uso: python 11_celda_discutida.py     Salidas: out/celda_discutida.csv, out/celda_discutida.md
-"""
 import os
 
 import numpy as np
@@ -38,14 +10,13 @@ TIPOS = ["fuera_sf", "fuera_no", "noser", "U_core", "U_secondary", "U_floor", "N
 
 
 def partes(t):
-    """Parte de la celda D de cada fila (NaN fuera de D)."""
     cs = t.claude_sf == 1
     gm = t.g_sf.astype(bool) & t.m_sf.astype(bool)
     uno = t.g_sf.astype(bool) ^ t.m_sf.astype(bool)
     p = pd.Series(np.nan, index=t.index, dtype=object)
     d = t.celda == "D"
     p[d & gm & ~cs] = "Dgm"
-    p[d & ~gm & ~uno] = "Dc"            # ni Gemma ni Mistral: revisada por SF solo de Claude
+    p[d & ~gm & ~uno] = "Dc"
     p[d & cs & uno] = "Dc2"
     assert p[d].notna().all(), "filas de D sin parte"
     return p
@@ -91,14 +62,14 @@ def main():
     rng = np.random.default_rng(SEED)
     t = cargar_ids()
     pob = poblacion()
-    # variante C del descuento sin ser, la que eligió 01_tasas_corregidas.py (comun.DosFases().variante)
+
     noser = t.excl_resto.astype(bool) & ~t.dudoso_cand.astype(bool)
     ty = tipos(t, noser)
     d = pd.DataFrame({"pais": t.pais, "estrato": t.estrato, "ty": ty}).dropna()
     cnt = d.pivot_table(index=["pais", "estrato"], columns="ty", aggfunc="size", fill_value=0).reindex(
         columns=TIPOS, fill_value=0)
 
-    # tasas humanas por celda (tuits auditados que están en el conjunto de referencia)
+
     a = t[t.grupo.notna() & (t.celda != "excluida")].copy()
     a["parte"] = partes(t).reindex(a.index)
     kn = {c: (int((a[a.celda == c].human == "SF").sum()), int((a.celda == c).sum()))
@@ -177,13 +148,13 @@ def main():
         mx = max(ORDEN_PAIS[2:], key=lambda p: pt[p])
         L.append(f"| {alt} | {brecha('core', 'secondary')} | {brecha('secondary', 'floor')} | {brecha('core', 'resto')} | "
                  f"{pt[mx]:.2f} ({mx}) | {int(x.loc[piso, 'supera_espana'].sum())} de {len(piso)} |")
-    # ---- precisión del modelo colombiano en E0 (población: tuits que ese modelo etiqueta SF)
+
     AMB = {"20 países": ORDEN_PAIS, "núcleo": PAISES_NIVEL["core"], "secundario": PAISES_NIVEL["secondary"],
            "piso (15 países)": PAISES_NIVEL["floor_todos"]}
     NE0 = pob[pob.estrato == "E0"].set_index("pais").N
     iq = TIPOS.index("noser")
     e0 = t.estrato == "E0"
-    n_excl = {q: int((e0 & (t.pais == q) & ty.isna()).sum()) for q in ORDEN_PAIS}   # excluidas sin tipo
+    n_excl = {q: int((e0 & (t.pais == q) & ty.isna()).sum()) for q in ORDEN_PAIS}
     pr_filas = []
     L += ["", "### Precisión del modelo colombiano frente a la etiqueta humana (estrato E0, ponderada por el diseño)", "",
           f"Filas de E0 excluidas del conjunto de referencia y sin tipo: {sum(n_excl.values())} "

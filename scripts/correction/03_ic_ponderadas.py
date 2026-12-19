@@ -1,18 +1,3 @@
-"""Opción a, tarea 3. Intervalos por bootstrap estratificado para P, R y F1 de SF ponderadas (1/pi) en test_geo fuera
-de Colombia (Tabla 2, main.tex:145-149; results/eval/evaluacion_final_configs.csv) y para las diferencias pareadas.
-
-Remuestreo: bootstrap bayesiano (Rubin 1981) dentro de país × estrato: pesos Dirichlet(1, …, 1) sobre las filas de
-cada celda, multiplicados por 1/pi. Las cinco configuraciones (y sus semillas) se puntúan con los mismos pesos en
-cada réplica, así que las diferencias son pareadas. Métrica de una configuración = media de sus semillas.
-
-Celdas sin SF. Con el remuestreo simple, una celda sin ningún SF en la muestra no aporta varianza al recall aunque su
-población (S4 y C0 son dos tercios de los tuits) pueda tener SF. Columna "suavizada": en cada celda sin SF se
-añade un pseudo-tuit SF con peso Dirichlet 0.5 · n_h / n_s (medio tuit de Jeffreys por tipo de estrato, repartido
-entre los países según su n). Sus predicciones son las de un SF real sorteado del mismo tipo de estrato en otros
-países (para S4 y C0, que no tienen ninguno, de S3, el estrato más bajo con SF). La estimación puntual no cambia.
-
-Uso: python 03_ic_ponderadas.py      Salidas: out/ic_ponderadas.csv, out/ic_ponderadas_pares.csv, out/ic_ponderadas.md
-"""
 import os
 
 import numpy as np
@@ -31,7 +16,6 @@ DONANTE = {"S4": "S3", "C0": "S3"}
 
 
 def metricas(W, y, P):
-    """W: (B, n) pesos; y: (n,) bool; P: (m, n) bool. Devuelve P, R, F1 de forma (m, B)."""
     tp = np.einsum("bn,mn->mb", W, (P & y).astype(float))
     pp = np.einsum("bn,mn->mb", W, P.astype(float))
     pos = W @ y.astype(float)
@@ -54,13 +38,13 @@ def main():
     cel = (g.pais + "|" + g.estrato).to_numpy()
     celdas = pd.unique(cel)
 
-    # punto
+
     Pt, Rt, Ft = metricas(w0[None], y, P)
 
-    # bootstrap bayesiano por celda: Gamma(1) normalizado dentro de la celda (= Dirichlet), × n_h / pi
+
     gam = rng.gamma(1.0, size=(NBOOT, n))
     W = np.zeros((NBOOT, n))
-    # pseudo-tuits para celdas sin SF
+
     sf_tipo = {e: np.where(y & (g.estrato.to_numpy() == e))[0] for e in pd.unique(g.estrato)}
     n_tipo = g.estrato.value_counts()
     ps_w, ps_pred = [], []
@@ -79,19 +63,18 @@ def main():
                 don = sf_tipo["S3"]
             elegido = rng.choice(don, NBOOT)
             tot = s[:, 0] + gps
-            ps_w.append((nh * gps / tot * w0[idx[0]], nh * s[:, 0] / tot))   # peso del pseudo y factor de las reales
+            ps_w.append((nh * gps / tot * w0[idx[0]], nh * s[:, 0] / tot))
             ps_pred.append((c, idx, elegido))
     Pb, Rb, Fb = metricas(W, y, P)
 
     def suavizado(usar):
-        """Reales reescaladas + pseudo-tuits SF en las celdas sin SF cuyo estrato está en `usar`."""
         Ws = W.copy()
         tp = np.einsum("bn,mn->mb", W, (P & y).astype(float)) * 0
         pp, pos = tp.copy(), np.zeros(NBOOT)
         for (wps, fac), (c, idx, el) in zip(ps_w, ps_pred):
             if g.estrato.iloc[idx[0]] not in usar:
                 continue
-            Ws[:, idx] = W[:, idx] * (fac / len(idx))[:, None]          # = W · s / (s + g_pseudo)
+            Ws[:, idx] = W[:, idx] * (fac / len(idx))[:, None]
             tp += P[:, el] * wps[None]; pp += P[:, el] * wps[None]; pos += wps
         tp += np.einsum("bn,mn->mb", Ws, (P & y).astype(float))
         pp += np.einsum("bn,mn->mb", Ws, P.astype(float))

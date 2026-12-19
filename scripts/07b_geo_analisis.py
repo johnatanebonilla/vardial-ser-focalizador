@@ -1,15 +1,3 @@
-"""E7b. Análisis geográficos del Plan D (4-nov-2026), todos sobre tablas existentes.
-
-  1. Niveles por país: tasa del clasificador, tasa por diseño con IC, preferencia SF/(SF+SH) y razón SH/SF.
-  2. Transectos fronterizos: pares de ciudades fiables a ambos lados de una frontera, con la distancia.
-  3. Sobredispersión dentro de cada país: varianza observada de la tasa entre unidades fiables frente a la
-     esperada por los IC bootstrap por hablante, para SF, SH y EC. Sustituye al control interno por CV, que
-     favorece al SF por tener muchos menos casos.
-  4. Círculos solapados: proporción de tuits de una ciudad que se repiten (texto + fecha) en la ciudad vecina.
-
-Uso:  python scripts/07b_geo_analisis.py
-Salida: results/tables/geo_analisis.md (+ niveles_pais.csv, transectos.csv, sobredispersion.csv)
-"""
 import os
 
 import numpy as np
@@ -27,7 +15,7 @@ NOMBRES = {"colombia": "Colombia", "venezuela": "Venezuela", "panama": "Panama",
            "honduras": "Honduras", "argentina": "Argentina", "uruguay": "Uruguay", "guatemala": "Guatemala",
            "el_salvador": "El Salvador", "costa_rica": "Costa Rica", "nicaragua": "Nicaragua", "bolivia": "Bolivia",
            "chile": "Chile", "mexico": "Mexico", "peru": "Peru", "paraguay": "Paraguay", "spain": "Spain"}
-TRANSECTOS = [  # (ciudad, país) a cada lado; solo pares con ambas ciudades fiables se usan en el cuerpo
+TRANSECTOS = [
     (("Riohacha", "Colombia"), ("Maracaibo", "Venezuela")), (("Barranquilla", "Colombia"), ("Maracaibo", "Venezuela")),
     (("Cucuta", "Colombia"), ("San Cristobal", "Venezuela")), (("Pasto", "Colombia"), ("Quito", "Ecuador")),
     (("Quibdo", "Colombia"), ("Esmeraldas", "Ecuador")), (("David", "Panama"), ("San Jose", "Costa Rica")),
@@ -43,7 +31,7 @@ def haversine(a, b):
 
 def main():
     md = ["# Análisis geográficos (E7b)\n"]
-    # ---- 1. niveles
+
     tp = pd.read_csv(os.path.join(TAB, "tasas_pais.csv"))
     tp = tp[tp.fuente == "hisp"].copy()
     tp["country"] = tp.pais.map(NOMBRES)
@@ -68,7 +56,7 @@ def main():
            f"{tp.dropna(subset=['tasa_diseno'])[['tasa_A', 'tasa_diseno']].corr(method='spearman').iloc[0, 1]:.2f}; "
            f"entre SF y SH: {tp[['tasa_A', 'tasa_SH_A']].corr(method='spearman').iloc[0, 1]:.2f}.\n"]
 
-    # ---- 2. transectos
+
     tc = pd.read_csv(os.path.join(TAB, "tasas_ciudad.csv")); tc = tc[tc.fuente == "hisp"]
     geo = pd.read_csv(GEO); geo = geo[geo.fuente == "hisp"]
     tc = tc.merge(geo[["country", "city", "lat", "lon"]], on=["country", "city"], how="left")
@@ -89,8 +77,8 @@ def main():
     tr.round(2).to_csv(os.path.join(TAB, "transectos.csv"), index=False)
     md += ["## 2. Transectos fronterizos (ciudades; `fiable` = ≥ 10.000 tuits con *ser* tras el tope)\n", tr.round(2).to_markdown(index=False), ""]
 
-    # ---- 3. sobredispersión
-    ta = pd.read_csv(os.path.join(TAB, "tasas_adm1.csv")); ta = ta[(ta.fuente == "hisp") & ta.fiable]   # fiable: ≥ 10.000 tuits tras el tope y ≤ 20 % inciertos
+
+    ta = pd.read_csv(os.path.join(TAB, "tasas_adm1.csv")); ta = ta[(ta.fuente == "hisp") & ta.fiable]
     filas = []
     for pais, g in ta.groupby("pais"):
         if len(g) < 3:
@@ -100,7 +88,7 @@ def main():
             x = g[c].to_numpy()
             if c == "tasa_A":
                 se = ((g.boot_hi - g.boot_lo) / 3.92).to_numpy()
-            else:   # sin IC bootstrap para SH/EC: error binomial por tuit, escalado por el efecto de diseño del SF
+            else:
                 p = x / 1000; n = g.tweets_A.to_numpy()
                 deff = np.mean(((g.boot_hi - g.boot_lo) / 3.92) ** 2 / np.maximum(1000 ** 2 * (g.tasa_A / 1000) * (1 - g.tasa_A / 1000) / n, 1e-12))
                 se = 1000 * np.sqrt(p * (1 - p) / n * max(deff, 1))
@@ -117,7 +105,7 @@ def main():
            "para SF; binomial por tuit con el mismo efecto de diseño para SH y EC). `chi2_df` ≈ 1 si no hay variación real; "
            "> 2 indica variación por encima del ruido.\n", so.round(2).to_markdown(index=False), ""]
 
-    # ---- 4. círculos solapados
+
     filas = []
     for pais, a, b in PARES_SOLAPADOS:
         f = os.path.join(LAB, f"{pais}.parquet")

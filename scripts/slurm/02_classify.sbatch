@@ -1,7 +1,4 @@
 #!/bin/bash
-# E2/E7. Clasifica el subcorpus ser, un país por tarea del array (21 países: 0-20).
-# Uso:  sbatch --array=0-20 slurm/02_classify.sbatch <carpeta_modelo> <tag> [fuente]   (col: --array=0)
-#   E2:  sbatch --array=0-20 slurm/02_classify.sbatch models/ser_foc_classifier_v2 v2
 #SBATCH --job-name=vh_clasif
 #SBATCH --partition=gpu_a100,gpu_l40,gpu_h100
 #SBATCH --gres=gpu:1

@@ -1,12 +1,3 @@
-"""E7c. Tuits duplicados entre ciudades por círculos de geolocalización solapados (4-nov-2026).
-
-En tweet_hisp cada ciudad es un círculo; cuando dos círculos se solapan, el mismo tuit (mismo texto y fecha)
-aparece en las dos ciudades con user_id distinto, porque user_id es un índice por ciudad. Cuenta, por país,
-cuántos tuits con ser aparecen en más de una ciudad y en qué pares, para decidir la deduplicación.
-
-Uso:  python scripts/07c_duplicados.py
-Salida: results/tables/duplicados_ciudades.md (+ .csv con los pares)
-"""
 import glob
 import os
 from collections import Counter
@@ -24,12 +15,12 @@ def main():
         pais = os.path.basename(f)[:-8]
         t = pq.read_table(f, columns=["city", "YYYY-MM-DD", "tweet"]).to_pandas()
         n = len(t)
-        t = t.drop_duplicates(["city", "YYYY-MM-DD", "tweet"])               # el mismo tuit dos veces en la misma ciudad no cuenta
+        t = t.drop_duplicates(["city", "YYYY-MM-DD", "tweet"])
         g = t.groupby(["YYYY-MM-DD", "tweet"], sort=False).city.agg(["size", "nunique"])
         multi = g[g["nunique"] > 1]
         filas_dup = int((multi["size"]).sum())
         tuits_dup = len(multi)
-        # pares de ciudades implicados
+
         d = t.merge(multi.reset_index()[["YYYY-MM-DD", "tweet"]], on=["YYYY-MM-DD", "tweet"])
         pares = Counter()
         for _, grp in d.groupby(["YYYY-MM-DD", "tweet"], sort=False).city:

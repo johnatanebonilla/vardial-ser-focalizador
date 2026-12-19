@@ -1,20 +1,3 @@
-"""E1b. Extracción, paso GPU: spaCy es_dep_news_trf resuelve las formas ambiguas.
-
-Para los candidatos con via="ambiguo" (solo fue/fui/fuera/era/son/seria...) se guarda,
-por cada token ambiguo, forma/lema/POS/siguiente (u<NNNN>_amb.parquet), y el tweet entra
-si algún token cumple es_ser(). Solo se miran los tokens ambiguos, así que un infinitivo
-"ser" en el mismo tweet no lo hace entrar.
-
-El lematizador de es_dep_news_trf 3.8 da lemas basura a formas de ser (eras -> erar,
-fuiste -> fuistir) aunque las etiqueta AUX; de ahí la regla con POS (28/32 en casos
-difíciles frente a 9/20 solo con el lema). Con --solo-reglas se recalcula la decisión
-desde _amb.parquet, en CPU, sin volver a pasar spaCy.
-
-Uso:  $PY scripts/01b_spacy.py --fuente hisp --tareas 16 --tarea 3 [--solo-reglas]
-Salidas: data/extraccion/<fuente>/u<NNNN>_amb.parquet (fila, analisis de los ambiguos)
-         data/extraccion/<fuente>/u<NNNN>_ser.parquet (subcorpus final de la unidad)
-         data/extraccion/<fuente>/u<NNNN>_ser.json    (ambiguos que entran, por país)
-"""
 import argparse
 import glob
 import json
@@ -33,17 +16,14 @@ BATCH = 512
 
 
 def es_ser(forma, lema, pos, sig):
-    """Decide si un token ambiguo es ser. Errar por exceso solo infla el denominador;
-    errar por defecto puede quitar SF (se fue fue a dormir), así que lema ser siempre entra."""
     if lema == "ser":
         return True
-    if pos == "AUX":                       # cópula/pasiva con lema roto, o "fui criado"
+    if pos == "AUX":
         return lema != "ir" or sig not in ("a", "al")
-    return False                           # VERB ir, ADV/NOUN fuera, son, era...
+    return False
 
 
 def analizar(nlp, textos):
-    """Por tweet: 'forma/lema/pos/siguiente' de cada token ambiguo, separados por ';'."""
     out = []
     for doc in nlp.pipe(textos, batch_size=BATCH):
         toks = []
@@ -57,7 +37,6 @@ def analizar(nlp, textos):
 
 
 def decidir(analisis):
-    """Formas ambiguas que es_ser() acepta, a partir de la cadena de analizar()."""
     hits = []
     for tok in filter(None, analisis.split(";")):
         forma, lema, pos, sig = (tok.split("/") + ["", "", "", ""])[:4]
@@ -89,7 +68,7 @@ def main():
     if not a.solo_reglas:
         import spacy
         print("gpu:", spacy.require_gpu(), flush=True)
-        nlp = spacy.load(SPACY_MODEL, disable=["parser", "ner"])   # el parser no cambia lema ni POS
+        nlp = spacy.load(SPACY_MODEL, disable=["parser", "ner"])
 
     for p in pendientes:
         t0 = time.time()
@@ -121,7 +100,7 @@ def main():
                "ser": final.num_rows, "segundos": round(seg, 1),
                "tweets_s": round(amb.num_rows / seg, 1) if seg else None,
                "por_pais": {c: dict(v) for c, v in stats.items()}}
-        if a.solo_reglas:   # conserva el tiempo de GPU de la pasada original
+        if a.solo_reglas:
             viejo = p.replace(".parquet", "_ser.json")
             if os.path.exists(viejo):
                 v = json.load(open(viejo))

@@ -1,26 +1,3 @@
-"""E4. Anotador independiente de otra familia de modelos (modelo abierto con vLLM, en GPU).
-
-Modelos elegidos por el investigador el 21-oct (Qwen descartado por malos resultados en
-otros experimentos), los dos sin razonamiento:
-  gemma-4-31B-it            1 GPU
-  Mistral-Medium-3.5-128B   FP8, --tp 2
-El razonamiento se fija siempre de forma explícita con --chat-kwargs, aunque coincida con
-el valor por defecto de la plantilla (Gemma enable_thinking=false; Mistral
-reasoning_effort="none"), para que quede en el registro.
-
-Aplica la misma guía y los mismos protocolos que el anotador ciego de Claude, un tweet por
-petición, y devuelve la etiqueta en el mismo formato. Sirve para medir el acuerdo entre
-familias de modelos (Claude frente a Gemma y Mistral) y, en Colombia, frente a la anotadora humana.
-No decide la etiqueta final.
-
-El prompt de sistema es la concatenación literal de los cuatro archivos de instrucciones
-(annotation/instrucciones/, copiados a data/abierto/instrucciones/) más el bloque SALIDA de
-abajo. Se guarda la respuesta cruda para auditar.
-
-Uso:  $PYV scripts/04_anotador_abierto.py --modelo gemma-4-31B-it --tag gemma_nothink \
-          --chat-kwargs '{"enable_thinking": false}' --entrada data/abierto/hisp.csv --tareas 4 --tarea 0
-Salida: out/abierto/<entrada>_<tag>_t<tarea>.csv (id, etiqueta, tipo_sf, regla_guia, nota, crudo)
-"""
 import argparse
 import json
 import os
@@ -52,13 +29,11 @@ def sistema():
 
 
 def quitar_razonamiento(texto):
-    """Quita bloques de razonamiento (<think>, [THINK], canal de pensamiento de Gemma)."""
     texto = re.sub(r"<think>.*?</think>|\[THINK\].*?\[/THINK\]", "", texto, flags=re.S)
     return re.sub(r"<\|channel>thought.*?<channel\|>", "", texto, flags=re.S)
 
 
 def parsear(texto):
-    """Último objeto JSON de la respuesta (tras el bloque <think>, si lo hay)."""
     texto = quitar_razonamiento(texto)
     for m in reversed(list(re.finditer(r"\{[^{}]*\}", texto))):
         try:
@@ -104,7 +79,7 @@ def main():
     from vllm import LLM, SamplingParams
     llm = LLM(model=os.path.join(VH, "models", "hf", a.modelo), max_model_len=a.max_model_len, gpu_memory_utilization=0.92,
               tensor_parallel_size=a.tp,
-              enable_prefix_caching=True)          # el prompt de sistema es común a todas las peticiones
+              enable_prefix_caching=True)
     sp = SamplingParams(temperature=a.temperature, top_p=0.95 if a.temperature else 1.0,
                         max_tokens=a.max_tokens, seed=42)
     sys_msg = sistema()

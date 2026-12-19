@@ -1,13 +1,3 @@
-"""E6b. Leave-one-country-out: cuánto pierde el modelo en un país cuando no ve datos de ese país.
-
-Para cada país compara, sobre sus filas de test + test_geo:
-  completo = hisp-model (robertuito_seed42, entrenado con todos los países)
-  loco     = la misma configuración sin las filas de train/val de ese país
-  v2       = el modelo colombiano (referencia: sin datos de ningún país salvo Colombia)
-
-Uso:  python scripts/06c_loco.py
-Salida: results/eval/loco_hisp.md, results/eval/loco_hisp.csv
-"""
 import glob
 import os
 

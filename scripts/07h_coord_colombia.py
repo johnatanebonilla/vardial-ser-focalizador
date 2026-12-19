@@ -1,15 +1,3 @@
-"""Coordenadas de los 231 municipios del corpus de 234 ciudades (fuente col), para los mapas por círculos.
-
-Fuentes, por orden: (1) map/puntoslocalidades_corregido.csv del artículo de Colombia, con los alias de src/geo.py;
-(2) Natural Earth 10m populated places; (3) Nominatim (OpenStreetMap), una consulta por segundo con «municipio,
-departamento, Colombia». Se guarda la fuente de cada coordenada. También el radio de captura de Rodríguez-Díaz et al.
-(2018): 15 millas si la ciudad superaba 100.000 habitantes en el censo de 2005 y 7 millas en el resto. Como no tenemos el
-censo, se toma 15 millas para las 31 ciudades colombianas de la colección de 21 países (Jiménez et al., 2018: todas
-> 100.000 habitantes) y para las que Natural Earth da más de 100.000 habitantes; 7 millas en el resto.
-
-Uso:  python scripts/07h_coord_colombia.py
-Salida: data/geo/col_coordenadas.csv (city, adm1, lat, lon, fuente_coord, radio_millas)
-"""
 import json
 import os
 import re

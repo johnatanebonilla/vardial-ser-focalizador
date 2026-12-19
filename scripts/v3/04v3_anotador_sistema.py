@@ -1,18 +1,3 @@
-"""VarDial, control de la guía: anotador v3 con vLLM (Gemma y Mistral) con el texto de sistema que se le indique.
-
-Same script as 04v3_anotador.py, plus the option --sistema, which names the system prompt file. The guideline
-control (21 Nov 2026) ran it with sistema_control.txt, the revised guideline without the deletion test, on the same
-blocks of 10 tweets (bloques_v3_<parte>.jsonl). Without reasoning, temperature 0, seed 42.
-The raw response is kept so it can be audited.
-Inputs in $VH/work_b_v3/: sistema_control.txt (= data/annotation_guidelines/v3/sistema_control.txt) and the blocks
-written by 00_armar_prompts.py (they hold tweet text and are not distributed).
-
-Uso:  sbatch scripts/v3/04v3_control.sbatch ...  or  $VH/venv_vllm/bin/python 04v3_anotador_sistema.py \
-          --modelo gemma-4-31B-it --tag gemma_v3 --chat-kwargs '{"enable_thinking": false}' \
-          --sistema sistema_control.txt --parte sellado --ronda CTRL
-Salida: $VH/work_b_v3/out/<parte>_<ronda>_<tag>.csv (id, etiqueta, nota, bloque) y _crudo.jsonl.
-        The release keeps only id, etiqueta and bloque (data/v3_labels/): nota and the raw responses can quote tweets.
-"""
 import argparse
 import json
 import os
@@ -31,7 +16,6 @@ def quitar_razonamiento(texto):
 
 
 def parsear(texto, ids):
-    """Último arreglo JSON de la respuesta; por id, y si faltan ids, por posición."""
     texto = quitar_razonamiento(texto)
     arr = None
     for m in reversed(list(re.finditer(r"\[\s*\{.*?\}\s*\]", texto, flags=re.S))):

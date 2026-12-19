@@ -1,15 +1,3 @@
-"""VarDial: evaluation of Claude Fable 5.2 as a further annotator (exploratory, 8 Dec. 2026).
-
-1. Revised guideline (frozen v3 prompt): five-class Cohen's kappa against the human labels on the sealed and on the
-   tuning part of the audit, next to the three families and their consensus, and SF precision and recall.
-2. Coding of the 150 false positives and of the 61 Spanish SF: agreement with the hand coding by one of the authors,
-   next to the three families.
-If the private outputs of 04f_fable.py are at hand ($PRIV/f_out/<tarea>_fable.csv), it first writes the label files
-without notes (id, etiqueta, bloque), because the notes can quote tweets. It then reads those label files and writes
-resultados_fable.md and claves_fable.csv, without tweet text. It runs from scripts/v3/ of the repository and from the
-working folder.
-Uso: python scripts/v3/05f_evaluar.py
-"""
 import os
 
 import pandas as pd
@@ -17,11 +5,11 @@ from sklearn.metrics import cohen_kappa_score
 
 H = os.path.dirname(os.path.abspath(__file__))
 B = os.path.dirname(os.path.dirname(H))
-if os.path.isdir(os.path.join(B, "data", "v3_labels")):                    # repository: scripts/v3/
+if os.path.isdir(os.path.join(B, "data", "v3_labels")):
     REPO, PRIV = B, os.environ.get("PRIV", "")
     MAN = COD = os.path.join(REPO, "results", "coding")
     ET_V3, ET_COD, SALIDA = os.path.join(REPO, "data", "v3_labels"), COD, os.path.join(REPO, "results", "v3_prereg")
-else:                                                                     # working folder
+else:
     REPO, PRIV = os.path.join(B, "vardial_latex", "release"), os.environ.get("PRIV", os.path.join(B, "private_b"))
     MAN = os.path.join(B, "work_b", "f_codificacion_manual")
     COD = os.path.join(B, "work_b", "c_codificacion")
@@ -58,7 +46,7 @@ md = ["# Claude Fable 5.2 como anotador adicional (exploratorio, 8 dic. 2026)", 
       "Mismos prompts de sistema y mismos bloques de 10 tuits que las tres familias. Una sola pasada, esfuerzo `high`, "
       "sin modelo de respaldo. No estaba en el prerregistro: es una comprobación posterior.", ""]
 
-# ---------------------------------------------------------------- 1. revised guideline against the human labels
+
 hum = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv"))
 todo = []
 for parte, ronda in (("sellado", "FINAL"), ("ajuste", "R1")):
@@ -109,7 +97,7 @@ md += ["", f"SF unánimes de la primera anotación: {len(un)}; humanas los recha
 esp = a[a.pais == "spain"]
 md += ["España en la auditoría (id_aud, humano, Fable): " + "; ".join(f"{r.id_aud} {r.human} {r.fable_cruda}" for r in esp.itertuples()), ""]
 
-# ---------------------------------------------------------------- 2. codings against the hand coding
+
 for tarea, de in (("tipologia", 150), ("espana", 61)):
     m = pd.read_csv(os.path.join(MAN, f"etiquetas_manual_{tarea}.csv")).set_index("id")
     l = pd.read_csv(os.path.join(COD, f"etiquetas_{tarea}.csv")).set_index("id")

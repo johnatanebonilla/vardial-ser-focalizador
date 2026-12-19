@@ -1,6 +1,4 @@
 #!/bin/bash
-# E1c/E1d. Une la extracción por país (hisp y col) y valida el filtro frente a spaCy 2024.
-# Uso:  sbatch slurm/01c_unir_validar.sbatch
 #SBATCH --job-name=vh_unir
 #SBATCH --partition=longrun
 #SBATCH --cpus-per-task=8

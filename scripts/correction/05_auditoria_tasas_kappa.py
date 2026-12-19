@@ -1,12 +1,3 @@
-"""Opción a, tarea 5. Auditoría como tasas de confirmación y de falsos negativos por grupo y nivel (Wilson 95 %),
-y un único κ.
-
-Definición fija del κ: cinco clases (COP, EC, SF, SH, NONE), donde NONE une SIN_SER, OTRA_LENGUA, los empates
-(DUDOSO) y las erratas; sobre los 200 tuits, sin quitar ninguno. κ de Cohen de la anotadora frente a Claude ciego,
-Gemma, Mistral (su SIN_SER cuenta como NONE) y el consenso final. IC por bootstrap (2.000) estratificado por grupo.
-
-Uso: python 05_auditoria_tasas_kappa.py     Salidas: out/auditoria_tasas.csv, out/auditoria_kappa.csv, out/auditoria.md
-"""
 import os
 
 import numpy as np

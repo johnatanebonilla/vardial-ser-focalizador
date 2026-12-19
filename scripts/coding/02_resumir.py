@@ -1,12 +1,3 @@
-"""VarDial: resume las dos codificaciones (tipología de 150 errores y 61 SF de España) con los tres modelos.
-
-Majority label of 3 (no majority = SIN_MAYORIA), Fleiss κ and pairwise Cohen κ, counts per category.
-Entradas: las etiquetas de cada modelo. Si existe $PRIV/c_out/<tarea>_<modelo>.csv (salida completa de
-04c_codificador.py y de los agentes de Claude, con notas; no se distribuye), se leen de ahí; si no, de las columnas
-claude, gemma y mistral de results/coding/etiquetas_<tarea>.csv, que es lo que se distribuye.
-Uso:   [PRIV=/path/to/private] python scripts/coding/02_resumir.py
-Salida: results/coding/resumen.md y etiquetas_{tarea}.csv (id + etiqueta de cada modelo + mayoría, sin texto)
-"""
 import os
 
 import pandas as pd

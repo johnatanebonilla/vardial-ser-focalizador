@@ -1,10 +1,3 @@
-"""VarDial, opción b: evaluación prerregistrada de una ronda (ajuste o sellado) contra la anotadora.
-
-Uso:  python scripts/v3/02_evaluar.py ajuste R0      (o: ajuste R1, sellado FINAL)
-Entradas: data/v3_labels/<parte>_<ronda>_{claude,gemma_v3,mistral_v3}.csv, data/human_audit_labels.csv,
-          data/preregistration/ids_<parte>.txt
-Salida:   results/v3_prereg/eval_<parte>_<ronda>.md (sin textos de tuits)
-"""
 import os
 import sys
 
@@ -35,7 +28,7 @@ a = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv"))
 ids = open(os.path.join(PREREG, f"ids_{parte}.txt"), encoding="utf-8").read().split()
 a = a[a.id.isin(ids)].set_index("id")
 for c in ("claude", "gemma_nothink", "mistral_nothink"):
-    a[c + "_viejo"] = a[c].map(cinco)          # antes de sobrescribir la columna claude con v3
+    a[c + "_viejo"] = a[c].map(cinco)
 for f, n in ANOT.items():
     d = pd.read_csv(os.path.join(REPO, "data", "v3_labels", f"{parte}_{ronda}_{f}.csv")).set_index("id")
     assert set(d.index) == set(a.index), f"{f}: ids distintos"

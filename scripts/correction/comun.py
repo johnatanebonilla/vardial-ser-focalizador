@@ -1,8 +1,3 @@
-"""Funciones comunes de la opción a (rutas, Wilson, estimador por diseño y su bootstrap en dos fases).
-
-Rutas: REPO = raíz de este repositorio; PRIV = carpeta con las copias que no se distribuyen (variable de entorno
-PRIV: clave.csv, ciega.csv, a_lustre/ y a_correccion/ids.csv); OUT = results/correction/.
-"""
 import os
 import sys
 
@@ -49,7 +44,6 @@ def poblacion():
 
 
 def tasas_auditoria(t, pooled_U=False):
-    """Tasa humana de SF por celda, con los tuits auditados que están en el oro. Devuelve {celda: (k, n)}."""
     a = t[t.grupo.notna() & (t.celda != "excluida")]
     r = {}
     for c in CELDAS:
@@ -59,9 +53,6 @@ def tasas_auditoria(t, pooled_U=False):
 
 
 def tipos(t, noser_mask, extra_sf=None, extra_no=None):
-    """Asigna a cada fila de la muestra de diseño un tipo. Las filas fuera de la muestra de diseño quedan en NaN.
-    noser_mask: filas excluidas que cuentan como sin ser (descuento del denominador).
-    extra_sf / extra_no: filas excluidas que se añaden como SF / no SF (sensibilidad DUDOSO)."""
     ty = pd.Series(np.nan, index=t.index, dtype=object)
     g = t.en_gold
     sf = t.label == "SF"
@@ -89,7 +80,6 @@ def tabla_conteos(t, ty):
 
 
 def y_por_tipo(r, corregido):
-    """Valor de SF de cada tipo. r: dict celda -> tasa humana (escalar o vector de réplicas)."""
     if corregido:
         return {"fuera_sf": 1.0, "fuera_no": 0.0, "noser": 0.0, "U_core": r["U_core"], "U_secondary": r["U_secondary"],
                 "U_floor": r["U_floor"], "D_sf": r["D"], "D_no": r["D"], "N": r["N"]}
@@ -98,9 +88,6 @@ def y_por_tipo(r, corregido):
 
 
 def estimar(cnt, pob, r, corregido, cnt_boot=None, zero_draw=None):
-    """Tasa por diseño (‰) por país. cnt: conteos por (pais, estrato) × tipo.
-    cnt_boot: dict (pais, estrato) -> array (B, T) de conteos remuestreados; r con vectores (B,).
-    zero_draw: dict estrato -> array (B,) que sustituye la media de SF en ese estrato (Jeffreys agrupado)."""
     y = y_por_tipo(r, corregido)
     out = {}
     for pais, gp in pob.groupby("pais"):
@@ -125,7 +112,6 @@ def estimar(cnt, pob, r, corregido, cnt_boot=None, zero_draw=None):
 
 
 def remuestrear(cnt, rng, B):
-    """Fase 1: remuestreo de filas dentro de país × estrato (multinomial sobre tipos = remuestreo de filas)."""
     res = {}
     for key, row in cnt.iterrows():
         c = row.to_numpy().astype(float)
@@ -135,21 +121,14 @@ def remuestrear(cnt, rng, B):
 
 
 def remuestrear_auditoria(kn, rng, B):
-    """Fase 2: remuestreo de los tuits auditados dentro de cada celda (binomial = remuestreo de filas binarias)."""
     return {c: rng.binomial(n, k / n, size=B) / n for c, (k, n) in kn.items()}
 
 
-# ---------------------------------------------------------------------------------------------------------------
-# Añadido el 20 nov. 2026 para 06_brecha_niveles.py, 07_tabla_paises.py y 08_pooling_parcial.py.
-# No cambia nada de 00-05: solo repite el arranque de 01_tasas_corregidas.py para que 06-08 usen sus mismas réplicas.
-
-# Países de cada nivel, fijados antes del remuestreo (niveles del paper; el piso de los contrastes va sin Cuba ni
-# Bolivia, como en 01_tasas_corregidas.py; floor_todos los incluye).
 PAISES_NIVEL = {"core": ["venezuela", "panama"],
                 "secondary": ["republica_dominicana", "ecuador", "usa"],
                 "floor": [p for p in ORDEN_PAIS[5:] if p not in ("cuba", "bolivia")],
                 "floor_todos": ORDEN_PAIS[5:],
-                "resto": ORDEN_PAIS[2:]}                      # los 18 países fuera del núcleo
+                "resto": ORDEN_PAIS[2:]}
 CONTRASTES = [("core − secondary", "core", "secondary"), ("secondary − floor", "secondary", "floor")]
 CONTRASTE_RESTO = [("core − resto", "core", "resto")]
 
@@ -159,9 +138,6 @@ def ic(v):
 
 
 class DosFases:
-    """Datos y réplicas del estimador en dos fases, con la semilla y el orden de sorteos de 01_tasas_corregidas.py
-    (fase 1, fase 2, PPV único, Jeffreys de S4 y C0), así que las réplicas son las de out/tasas_corregidas.csv.
-    self.rng queda justo después de esos sorteos, por si un script necesita sorteos nuevos."""
 
     def __init__(self):
         rng = np.random.default_rng(SEED)
@@ -171,7 +147,7 @@ class DosFases:
         self.pub = pub = pub[pub.fuente == "hisp"].set_index("pais")
         self.kn = kn = tasas_auditoria(t)
         self.r0 = r0 = {c: k / n for c, (k, n) in kn.items()}
-        # misma elección del descuento sin ser que 01 (la variante que mejor reproduce tasa_diseno publicada)
+
         var = {"A_sin_descuento": pd.Series(False, index=t.index),
                "B_excl_resto": t.excl_resto.astype(bool),
                "C_excl_resto_sin_dudoso": t.excl_resto.astype(bool) & ~t.dudoso_cand.astype(bool)}
@@ -202,12 +178,6 @@ class DosFases:
 
 
 def brechas(pt, bs, piso="floor", contrastes=CONTRASTES):
-    """Brechas entre niveles con países fijos por nivel. pt: {pais: tasa}; bs: {pais: array (B,)}.
-    min_max   mínimo del nivel de arriba − máximo del de abajo (el estadístico de 01_tasas_corregidas.py);
-    medias    media de los países de arriba − media de los de abajo (medias no ponderadas);
-    medianas  mediana de los países de arriba − mediana de los de abajo;
-    razon_medias  media de arriba / media de abajo (p_pos = réplicas con razón > 1).
-    Cada estadístico se calcula en la estimación puntual y en cada réplica; IC percentil 2.5-97.5."""
     filas = []
     for nombre, arriba, abajo in contrastes:
         abajo = piso if abajo == "floor" else abajo

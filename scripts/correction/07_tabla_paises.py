@@ -1,27 +1,3 @@
-"""Opción a, tarea 7. Tabla por país con intervalos, lista para sustituir la tabla tab:countries del paper.
-
-Columnas (‰ de tuits con ser, IC 95 %):
-  clasif        tasa del clasificador (tasa_A de results/tables/tasas_pais.csv, IC bootstrap sobre hablantes);
-  diseno        tasa por diseño publicada (tasa_diseno, diseno_lo, diseno_hi del mismo archivo);
-  corr          tasa corregida con la auditoría (las réplicas de 01_tasas_corregidas.py; se comprueba que coincide
-                con out/tasas_corregidas.csv);
-  corr_hi_jeffreys   límite superior de la corregida si S4 y C0 no se fijan en cero: en cada réplica la tasa de SF de
-                esos estratos se sortea de una Beta(0.5, n + 0.5) agrupada sobre todos los países (n = 757 y 1.154),
-                el mismo sorteo para todos los países (es la columna corr_hi_cero_jeffreys de 01);
-  dif_espana    corregida − España, con la diferencia calculada en cada réplica.
-Dos columnas más, solo en el CSV, para la pregunta del revisor sobre qué diferencias con España sobreviven sin el
-supuesto de cero. Las dos usan sorteos nuevos (después de los de 01, con el mismo generador):
-  dif_espana_jeff_*       Jeffreys agrupado con el mismo sorteo en todos los países (el de corr_hi_jeffreys): supone
-                          que S4 y C0 tienen la misma tasa en todos los países, y el desplazamiento casi se cancela;
-  dif_espana_jeffind_*    la misma Beta agrupada, pero con un sorteo independiente por país (la tasa de S4 y C0 puede
-                          diferir entre países dentro de lo que permite el cero agrupado);
-  corr_hi_jeffreys_pais   límite superior con una Beta(0.5, n_pais + 0.5) propia de cada país (35-40 tuits de S4 y
-                          50-60 de C0 por país), sin agrupar: lo que acota la muestra de cada país por sí sola.
-
-Uso: python 07_tabla_paises.py
-Salidas: out/tabla_paises.csv, out/tabla_paises.md, out/tabla_paises.tex (una columna, con \\resizebox) y
-         out/tabla_paises_ancha.tex (table*, con hablantes).
-"""
 import os
 
 import numpy as np
@@ -32,11 +8,10 @@ from comun import NBOOT, ORDEN_PAIS, OUT, DosFases, estimar, fmt_ic, ic
 EN = {"republica_dominicana": "Dominican Rep.", "usa": "United States"}
 NIVEL = {"colombia": "core", "venezuela": "core", "panama": "core", "republica_dominicana": "secondary",
          "ecuador": "secondary", "usa": "secondary"}
-ORDEN_TABLA = ["colombia"] + [p for p in ORDEN_PAIS if p != "cuba"] + ["cuba"]     # el orden de la tabla del paper
+ORDEN_TABLA = ["colombia"] + [p for p in ORDEN_PAIS if p != "cuba"] + ["cuba"]
 
 
 def por_pais(d, sorteos):
-    """Réplicas de la tasa corregida con un sorteo de S4 y C0 propio de cada país. sorteos: {pais: {estrato: (B,)}}."""
     return {p: estimar(d.cnt, d.pob[d.pob.pais == p], d.rb, True, cnt_boot=d.cb, zero_draw=sorteos[p])[p]
             for p in ORDEN_PAIS}
 
@@ -84,7 +59,7 @@ def main():
     pt = d.puntual(d.r0)
     bs = d.replicas(d.rb)
     bs_z = d.replicas(d.rb, zero_draw=d.zero)
-    # sorteos nuevos, después de los de 01: Beta agrupada independiente por país y Beta propia de cada país
+
     ind = {e: d.rng.beta(0.5, d.n_cero[e] + 0.5, (len(ORDEN_PAIS), NBOOT)) for e in ["S4", "C0"]}
     pro = {e: np.array([d.rng.beta(0.5, d.n_cero_pais[e][p] + 0.5, NBOOT) for p in ORDEN_PAIS]) for e in ["S4", "C0"]}
     bs_i = por_pais(d, {p: {e: ind[e][i] for e in ind} for i, p in enumerate(ORDEN_PAIS)})
@@ -114,7 +89,7 @@ def main():
     res = pd.DataFrame(filas)
     res.to_csv(os.path.join(OUT, "tabla_paises.csv"), index=False)
 
-    # comprobación con las salidas de 01
+
     t1 = pd.read_csv(os.path.join(OUT, "tasas_corregidas.csv")).set_index("pais")
     x = res.set_index("pais").loc[t1.index]
     pares = [("corr", "corr_tasa"), ("corr_lo", "corr_lo"), ("corr_hi", "corr_hi"),

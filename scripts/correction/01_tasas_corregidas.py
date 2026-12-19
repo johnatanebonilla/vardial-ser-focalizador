@@ -1,24 +1,3 @@
-"""Opción a, tarea 1. Tasas por país corregidas con la auditoría (muestreo doble, dos fases).
-
-Fase 1: la muestra estratificada (país × estrato, pi conocida). Fase 2: los 200 tuits auditados, que se tratan
-como una submuestra al azar dentro de cada celda (U_core, U_secondary, U_floor, D, N; ver 00_datos.py).
-En el estimador de Horvitz–Thompson (Hájek por estrato, como 07_agregar.py:diseno) cada tuit de una celda
-cuenta con la tasa humana de SF de su celda en lugar de su 0/1 de consenso; el resto conserva su etiqueta.
-
-Fijado antes de mirar el resultado (cabecera, una sola pasada):
-  - celdas: las de 00_datos.py; U separado por nivel, D y N agrupados para todos los países;
-  - una sola sensibilidad: un único PPV para U en los tres niveles (24/50);
-  - IC: bootstrap de 2.000 réplicas que remuestrea la fase 1 dentro de país × estrato y la fase 2 dentro de celda;
-  - columna aparte con cero agrupado: en S4 y C0 (ningún SF en ningún país, incluidos Venezuela y Panamá) la media
-    de SF de cada réplica se sortea de una Beta(0.5, n+0.5) agrupada (Jeffreys), en lugar de quedar fija en 0;
-  - niveles con la regla de main.tex:216 (límite inferior >= 4 ‰ núcleo, >= 1 ‰ secundario) y España como
-    control negativo (diferencia país − España con el mismo remuestreo).
-Reconstrucción: sin final.csv no se pueden separar SIN_SER/OTRA_LENGUA de DUDOSO y erratas, ni recuperar las
-274 filas quitadas por plantilla. Se prueban tres variantes del descuento "sin ser" y se queda la que mejor
-reproduce tasa_diseno publicada; corregida y sin corregir usan la misma.
-
-Uso: python 01_tasas_corregidas.py      Salidas: out/tasas_corregidas.csv, out/tasas_corregidas.md
-"""
 import numpy as np
 import pandas as pd
 
@@ -48,7 +27,7 @@ def main(verbose=True):
     kn = tasas_auditoria(t)
     r0 = {c: k / n for c, (k, n) in kn.items()}
 
-    # 1. elegir la reconstrucción del descuento sin ser
+
     ajuste = []
     for nombre, m in variantes(t).items():
         cnt = tabla_conteos(t, tipos(t, m))
@@ -60,7 +39,7 @@ def main(verbose=True):
     noser = variantes(t)[elegida]
     cnt = tabla_conteos(t, tipos(t, noser))
 
-    # 2. bootstrap común a todas las columnas
+
     cb = remuestrear(cnt, rng, NBOOT)
     rb = remuestrear_auditoria(kn, rng, NBOOT)
     kn_pool = tasas_auditoria(t, pooled_U=True)
@@ -97,7 +76,7 @@ def main(verbose=True):
     res["supera_espana"] = (res.dif_espana_lo > 0) & (res.pais != "spain")
     res.to_csv(os.path.join(OUT, "tasas_corregidas.csv"), index=False)
 
-    # 3. agregados por nivel (media no ponderada de los países del nivel del paper, sin Cuba ni Bolivia en el piso)
+
     niv = []
     for nv, ps in [("core", ["venezuela", "panama"]), ("secondary", ["republica_dominicana", "ecuador", "usa"]),
                    ("floor (sin Cuba ni Bolivia)", [p for p in ORDEN_PAIS[5:] if p not in ("cuba", "bolivia")])]:
@@ -107,7 +86,7 @@ def main(verbose=True):
                     "corr_pool_min": x.corr_pool_tasa.min(), "corr_pool_max": x.corr_pool_tasa.max(),
                     "razon_media": x.razon_corr_rec.mean()})
     niv = pd.DataFrame(niv)
-    # separación entre niveles: mínimo del nivel superior − máximo del inferior, en cada réplica
+
     piso = [p for p in ORDEN_PAIS[5:] if p not in ("cuba", "bolivia")]
     sep = []
     for nombre, arriba, abajo in [("min(núcleo) − max(secundario)", ["venezuela", "panama"], ["republica_dominicana", "ecuador", "usa"]),
@@ -119,7 +98,7 @@ def main(verbose=True):
     sep = pd.DataFrame(sep)
     sep.to_csv(os.path.join(OUT, "separacion_niveles.csv"), index=False)
 
-    # 4. markdown
+
     L = ["## Tarea 1. Tasas por país corregidas con la auditoría\n",
          f"Reconstrucción del estimador sin corregir: se elige la variante `{elegida}` del descuento sin *ser* "
          f"(diferencia máxima con `tasa_diseno` publicada {ajuste.max_abs_dif.iloc[0]:.3f} ‰, media "

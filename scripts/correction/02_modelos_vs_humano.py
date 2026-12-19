@@ -1,17 +1,3 @@
-"""Opción a, tarea 2. Todas las configuraciones frente a la etiqueta humana en los tuits auditados de test y test_geo.
-
-Predicciones guardadas: $PRIV/a_lustre/preds/pred_*.parquet (copias de out/train_hisp). Configuraciones: v2, COL only
-(solo_col), +negatives (solo_neg), full (robertuito) y BETO, con sus tres semillas, y LOCO (cada tuit con el modelo
-que no vio su país, semilla 42). Referencia: humana == SF (SIN_SER humano cuenta como no SF). Se compara con el
-consenso (label == SF) en los mismos tuits y con la F1 ponderada del paper (Tabla 2).
-
-Conjunto principal: test + test_geo (115 tuits). main.tex:199 usa 132, que incluyen 17 de val; se da también,
-solo para v2 y full (COL only y +negatives no tienen predicción en el val de fuera de Colombia).
-IC: Wilson para P y R de cada modelo; bootstrap (2.000) estratificado por grupo de auditoría para F1, para la media
-de semillas y para las diferencias pareadas.
-
-Uso: python 02_modelos_vs_humano.py     Salidas: out/modelos_vs_humano.csv, out/modelos_vs_humano.md
-"""
 import os
 
 import numpy as np
@@ -25,7 +11,7 @@ CONFIG = {"v2": ["pred_v2"], "COL only": [f"pred_solo_col_robertuito_seed{s}" fo
           "+negatives": [f"pred_solo_neg_robertuito_seed{s}" for s in SEEDS],
           "full": [f"pred_robertuito_seed{s}" for s in SEEDS], "full, BETO": [f"pred_beto_seed{s}" for s in SEEDS],
           "LOCO (seed 42)": ["LOCO"]}
-F1_PAPER = {"v2": .63, "COL only": .64, "+negatives": .78, "full": .80, "full, BETO": .74}   # main.tex:145-149
+F1_PAPER = {"v2": .63, "COL only": .64, "+negatives": .78, "full": .80, "full, BETO": .74}
 PARES = [("full", "+negatives"), ("full", "v2"), ("+negatives", "v2"), ("COL only", "v2"), ("full", "full, BETO"),
          ("full", "COL only"), ("LOCO (seed 42)", "full")]
 
@@ -50,7 +36,7 @@ def evaluar(a, nombre, rng, confs=None):
     yh = (a.human == "SF").to_numpy(); yc = (a.label == "SF").to_numpy()
     grupos = a.grupo.to_numpy()
     idx = np.stack([np.concatenate([rng.choice(np.where(grupos == g)[0], (grupos == g).sum()) for g in np.unique(grupos)])
-                    for _ in range(NBOOT)])                                     # mismo remuestreo para todo
+                    for _ in range(NBOOT)])
     filas, boot = [], {}
     for conf in confs:
         archivos = CONFIG[conf]
@@ -58,7 +44,7 @@ def evaluar(a, nombre, rng, confs=None):
         assert not pd.isna(np.stack([preds(a, f) for f in archivos])).any(), conf
         P, R, F = prf(yh[None, :], ps)
         Pc, Rc, Fc = prf(yc[None, :], ps)
-        Pb, Rb, Fb = prf(yh[idx][None], ps[:, idx])                              # (semillas, B)
+        Pb, Rb, Fb = prf(yh[idx][None], ps[:, idx])
         boot[conf] = {"P": Pb.mean(0), "R": Rb.mean(0), "F1": Fb.mean(0)}
         tp = (yh & ps).sum(1); npred = ps.sum(1)
         for i, f in enumerate(archivos):

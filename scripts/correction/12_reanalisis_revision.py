@@ -1,18 +1,3 @@
-"""Checks added in the revision of 8 Dec. 2026, all on files that already exist.
-No tweet is relabelled and no model is trained.
-
-  A  gaps between levels when strata S4 and C0 receive a pooled Jeffreys rate (one draw for all countries, and an
-     independent draw per country), with the replicates of 07_tabla_paises.py;
-  B  country rates when the rows of E0-S3 outside the audited cells receive the share of the cell without SF votes;
-  C  Spain with the confirmation rate of the hand coding (44 of 61) instead of the rates of the linguists;
-  D  the Colombian model with a tuned threshold and with the base-rate correction, against the human labels;
-  E  SF precision and recall of each family in the guideline control;
-  F  composition of the audit by country and stratum against the cells it was drawn from;
-  G  audit tweets that contain a form covered by the four clarifications.
-
-Uso: PRIV=/path/to/private python scripts/correction/12_reanalisis_revision.py
-Salidas: results/correction/revision.md and revision_claves.csv (key, value). No tweet text is written.
-"""
 import os
 import re
 import sys
@@ -21,8 +6,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import comun  # noqa: E402
-from comun import NBOOT, ORDEN_PAIS, PAISES_NIVEL, SEED, DosFases, estimar, ic  # noqa: E402
+import comun
+from comun import NBOOT, ORDEN_PAIS, PAISES_NIVEL, SEED, DosFases, estimar, ic
 
 REPO, PRIVADO, OUT = comun.REPO, comun.PRIV, comun.OUT
 LABELS = ["COP", "EC", "SF", "SH"]
@@ -52,7 +37,6 @@ def prf(y, q, w=None):
 
 
 def gaps(bs, nombre):
-    """min of the upper level minus max of the lower one, and difference of level means, per replicate."""
     out = {}
     for arriba, abajo in [("core", "secondary"), ("secondary", "floor")]:
         A = np.array([bs[x] for x in PAISES_NIVEL[arriba]])
@@ -72,18 +56,17 @@ def sobre_espana(pt, bs, esp_bs=None):
     return [x for x in ORDEN_PAIS if x != "spain" and ic(bs[x] - e)[0] > 0]
 
 
-# =============================================================================================================== A
 p("# Final revision: checks on existing files (8 Dec. 2026)\n")
 p("## A. Gaps between levels without the zero assumption in S4 and C0\n")
 d = DosFases()
 pt = d.puntual(d.r0)
 bs = d.replicas(d.rb)
 bs_z = d.replicas(d.rb, zero_draw=d.zero)
-ind = {e: d.rng.beta(0.5, d.n_cero[e] + 0.5, (len(ORDEN_PAIS), NBOOT)) for e in ["S4", "C0"]}   # as in 07
+ind = {e: d.rng.beta(0.5, d.n_cero[e] + 0.5, (len(ORDEN_PAIS), NBOOT)) for e in ["S4", "C0"]}
 bs_i = {x: estimar(d.cnt, d.pob[d.pob.pais == x], d.rb, True, cnt_boot=d.cb,
                    zero_draw={e: ind[e][i] for e in ind})[x] for i, x in enumerate(ORDEN_PAIS)}
 tp = pd.read_csv(os.path.join(REPO, "results", "correction", "tabla_paises.csv")).set_index("pais")
-for x in ["venezuela", "panama"]:                                   # same replicates as the published table
+for x in ["venezuela", "panama"]:
     lo, hi = ic(bs_i[x] - bs_i["spain"])
     assert abs(lo - tp.loc[x, "dif_espana_jeffind_lo"]) < 1e-9 and abs(hi - tp.loc[x, "dif_espana_jeffind_hi"]) < 1e-9
 p("The replicates reproduce the differences from Spain of `tabla_paises.csv` (Venezuela and Panama, independent draw).\n")
@@ -97,7 +80,7 @@ for nombre, b in [("cero", bs), ("jeffreys_comun", bs_z), ("jeffreys_pais", bs_i
     s = sobre_espana(pt, b)
     p(f"- Above Spain, {nombre}: {len(s)} ({', '.join(s)}).")
     clave(f"A_{nombre}_sobre_espana", len(s))
-# pairwise: each core country against each secondary country, independent draw
+
 for c in PAISES_NIVEL["core"]:
     for s in PAISES_NIVEL["secondary"]:
         lo, hi = ic(bs_i[c] - bs_i[s])
@@ -105,7 +88,7 @@ for c in PAISES_NIVEL["core"]:
         clave(f"A_ind_{c}_{s}_lo", lo)
 p("")
 
-# =============================================================================================================== B
+
 p("## B. Rows of E0-S3 outside the audited cells\n")
 t0 = comun.cargar_ids()
 g = t0.en_gold.astype(bool)
@@ -123,11 +106,11 @@ orig = comun.cargar_ids
 res_b = {}
 for nombre, mask in [("un_voto", un_voto), ("todas", fuera)]:
     tm = t0.copy()
-    tm.loc[mask & (tm.label != "SF"), "celda"] = "N"               # they receive the share of the cell without votes
+    tm.loc[mask & (tm.label != "SF"), "celda"] = "N"
     comun.cargar_ids = lambda tm=tm: tm
     dm = DosFases()
     comun.cargar_ids = orig
-    assert dm.kn == d.kn                                           # the audited shares do not change
+    assert dm.kn == d.kn
     ptm, bsm = dm.puntual(dm.r0), dm.replicas(dm.rb)
     res_b[nombre] = (ptm, bsm)
     p(f"\n### Variant {nombre}: {int((mask & (t0.label != 'SF')).sum())} rows receive the share of cell N "
@@ -161,7 +144,7 @@ for nombre, mask in [("un_voto", un_voto), ("todas", fuera)]:
     clave(f"B_{nombre}_aum_max", max(aum))
 p("")
 
-# =============================================================================================================== C
+
 p("## C. Spain with the confirmation rate of the hand coding\n")
 ty = comun.tipos(t0, pd.Series(False, index=t0.index))
 esp = (t0.pais == "spain") & g & (t0.label == "SF")
@@ -194,14 +177,14 @@ for nombre, k in [("mano_44", 44), ("mano_49", 49)]:
     clave(f"C_{nombre}_espana_hi", hi)
     clave(f"C_{nombre}_sobre", len(s))
     clave(f"C_{nombre}_sobre_piso", len(piso))
-# vote patterns of the 61 Spanish SF
+
 cs = t0.claude_sf.astype(str).isin(["True", "1", "1.0"])
 un = esp & cs & gs & ms
 p(f"- Of the 61, unanimous SF: {int(un.sum())}; by cell: {t0.celda[esp].value_counts().to_dict()}.")
 clave("C_unanimes_61", int(un.sum()))
 p("")
 
-# =============================================================================================================== D
+
 p("## D. Threshold and base-rate correction of the Colombian model against the human labels\n")
 p2 = pd.read_parquet(os.path.join(PRIVADO, "a_lustre", "preds", "pred_v2.parquet"))
 k = t0[["pi"]].reset_index()
@@ -268,7 +251,7 @@ for nombre, q in [("base", (a.pred == "SF").to_numpy()), ("umbral", con_umbral(a
         clave(f"D_hum_{nombre}_{m}", x)
 p("")
 
-# =============================================================================================================== E
+
 p("## E. SF precision and recall of each family in the guideline control\n")
 hum = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv")).set_index("id").human
 V3 = os.path.join(REPO, "data", "v3_labels")
@@ -304,7 +287,7 @@ for parte, con, nombre in [("sellado", "FINAL", "held-out"), ("ajuste", "R1", "t
             clave(f"E_{parte}_{f}_{cond}_hum", c[j][2])
 p("")
 
-# =============================================================================================================== F
+
 p("## F. Composition of the audit against the cells it was drawn from\n")
 rngf = np.random.default_rng(SEED + 2)
 aud = t0.grupo.notna()
@@ -339,7 +322,7 @@ p(f"\nContested cell without the 154 tweets backed by Claude and one open model:
   f"alone; audited 91 and 9.")
 p("")
 
-# =============================================================================================================== G
+
 p("## G. Audit tweets that contain a form covered by the four clarifications\n")
 tx = pd.concat([pd.read_csv(os.path.join(PRIVADO, f"auditoria_{x}.csv")) for x in ("ajuste", "sellado")]).set_index("id").tweet
 au = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv")).set_index("id")

@@ -1,12 +1,3 @@
-"""E1d. Valida el filtro nuevo (regex + spaCy en ambiguas) contra el de 2024 (spaCy trf en todo).
-
-Ambos se pasaron sobre tweet_col_new (Colombia, 27,9 M). Se emparejan los tweets por
-(user_id, fecha, ciudad, texto), con multiplicidad, y se mide cuánto de lo que encontró
-spaCy recupera el filtro nuevo y cuánto añade. Los desacuerdos se desglosan por forma.
-
-Uso:  $PY scripts/01d_validar.py
-Salidas: out/validacion_filtro.md, out/validacion_filtro_ejemplos.tsv
-"""
 import glob
 import os
 import re
@@ -47,7 +38,7 @@ def main():
     solo_nuevo = nuevo.merge(spacy[["h", "occ"]], on=["h", "occ"], how="left", indicator=True)
     solo_nuevo = solo_nuevo[solo_nuevo["_merge"] == "left_only"].copy()
 
-    # por qué el filtro nuevo no recoge lo que sí recogió spaCy
+
     rutas = [enrutar(t or "") for t in solo_spacy["tweet"]]
     solo_spacy["motivo"] = [{None: "regex_no_detecta", "ambiguo": "spacy_gpu_descarta",
                              "directo": "clave_no_coincide"}[r] for _, r in rutas]

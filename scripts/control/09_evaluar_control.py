@@ -1,24 +1,3 @@
-"""Evaluación de los controles de la ablación y del LOCO con tres semillas, según plan_analisis.md.
-
-A. P, R y F1 de SF ponderadas (1/pi) en test_geo fuera de Colombia frente al consenso, media de tres semillas, con
-   el bootstrap bayesiano estratificado por país × estrato de correction/03_ic_ponderadas.py y las diferencias
-   pareadas fijadas en el plan.
-B. Lo mismo frente a las etiquetas humanas de la auditoría en test y test_geo (115 tuits), sin ponderar, con
-   bootstrap estratificado por grupo de auditoría (como correction/02_modelos_vs_humano.py). Incluye LOCO (cada
-   tuit auditado con el modelo que no vio su país) con las tres semillas y su diferencia pareada con el modelo
-   completo. Esta fila se añadió el 20 nov. 2026, después de los primeros resultados, y no figura en el plan:
-   sustituye a la fila LOCO de una semilla de 02_modelos_vs_humano.py. No cambia ninguna otra cifra, porque usa
-   el mismo remuestreo y no consume sorteos nuevos.
-C. LOCO: F1 de SF del modelo sin el país frente al modelo completo de la misma semilla, por país (test + test_geo
-   del país) y en conjunto (cada tuit con el modelo que no vio su país), con las tres semillas.
-
-Uso:  PRIV=/path/to/private python scripts/control/09_evaluar_control.py
-Entradas: $PRIV/a_lustre/preds/pred_*.parquet (copias de $VH/out/train_hisp) y $PRIV/a_correccion/ids.csv (lo escribe
-         scripts/correction/00_datos.py). Ninguna de las dos se distribuye.
-Salidas: results/control/{control_ponderado,control_pares,control_humano,control_semillas,loco_semillas}.csv y
-         results/control/resultados_control.md. control_semillas.csv (valores de cada semilla) se añadió el 20 nov. 2026
-         con la fila LOCO de B; son los mismos valores cuya media y desviación típica ya estaban en las tablas.
-"""
 import os
 import sys
 
@@ -28,7 +7,7 @@ from sklearn.metrics import f1_score
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(AQUI), "correction"))
-from comun import NBOOT, PRIV, REPO, SEED, cargar_ids  # noqa: E402
+from comun import NBOOT, PRIV, REPO, SEED, cargar_ids
 
 PRED = os.path.join(PRIV, "a_lustre", "preds")
 OUT = os.path.join(REPO, "results", "control")
@@ -71,7 +50,6 @@ def archivo_loco(pais, s):
 
 
 def pred_loco(ids, paises, s):
-    """Predicción de cada tuit con el modelo de la semilla s que no vio su país (ids y paises alineados)."""
     out = pd.Series(index=ids, dtype=object)
     for pais in pd.unique(paises):
         lo = pd.read_parquet(archivo_loco(pais, s)).drop_duplicates("id").set_index("id")
@@ -91,7 +69,7 @@ def main():
     if faltan:
         L += [f"**Faltan predicciones de: {', '.join(faltan)}.**", ""]
 
-    # ---------------------------------------------------------------- A. ponderado frente al consenso
+
     base = leer("", 42)
     g = base[(base.split == "test_geo") & (base.pais != "Colombia")][["label"]].join(t[["pais", "estrato", "pi"]])
     y = (g.label == "SF").to_numpy()
@@ -138,7 +116,7 @@ def main():
         v = [[f"{x[k]:.3f}" for x in sem if x["config"] == c] for k in ("P", "R", "F1")]
         L.append(f"| {c} | " + " | ".join(", ".join(x) for x in v) + " |")
 
-    # ---------------------------------------------------------------- B. frente a las etiquetas humanas
+
     a = t[t.grupo.notna() & t.en_gold.astype(bool) & t.split.isin(["test", "test_geo"])]
     yh = (a.human == "SF").to_numpy()
     grupos = a.grupo.to_numpy()
@@ -164,7 +142,7 @@ def main():
         filas.append(r)
         sem += [{"referencia": "humana", "config": c, "seed": s_, "P": pt[0][i], "R": pt[1][i], "F1": pt[2][i]}
                 for i, s_ in enumerate(SEEDS)]
-    # LOCO frente a las etiquetas humanas, tres semillas (fila añadida después de los primeros resultados)
+
     loco_ok = [s for s in SEEDS if all(os.path.exists(archivo_loco(p, s)) for p in PAISES)]
     loco_h = len(loco_ok) == len(SEEDS) and "full" in confs
     pares_h = list(PARES)
@@ -211,7 +189,7 @@ def main():
     L += ["", "Diferencias pareadas frente a las etiquetas humanas:", "",
           pares[pares.referencia == "humana"].drop(columns="referencia").round(3).to_markdown(index=False), ""]
 
-    # ---------------------------------------------------------------- C. LOCO con tres semillas
+
     L += [f"## C. LOCO con las semillas {', '.join(map(str, loco_ok))}", ""]
     if loco_ok:
         filas, conj = [], {}
@@ -234,7 +212,7 @@ def main():
         r = d.groupby("pais").agg(n=("n", "first"), n_SF=("n_SF", "first"), F1_full=("F1_full", "mean"),
                                   F1_loco=("F1_loco", "mean"), dif=("dif", "mean"), dif_min=("dif", "min"),
                                   dif_max=("dif", "max")).sort_values("dif")
-        # conjunto de los 20 países sin Colombia: diferencia de F1 con bootstrap estratificado por país
+
         full0 = conj[loco_ok[0]][0]
         m = (full0.pais != "Colombia").to_numpy()
         yy = (full0.label == "SF").to_numpy()[m]

@@ -1,30 +1,3 @@
-"""Opción a, paso 0. Tabla por id (sin texto) de las 17.268 filas de la muestra fuera de Colombia.
-
-Entradas (copias de $VH en la carpeta privada $PRIV, que no se distribuye; solo se leen):
-  $PRIV/clave.csv                             muestra (pais, estrato, pi, uso)
-  $PRIV/ciega.csv                             texto, SOLO para marcar filas fusionadas, retuits con cita y plantillas
-  $PRIV/a_lustre/splits_hisp.parquet          oro final (label, fuente = hisp_{unanime,mayoria,revisores_5}, split)
-  $PRIV/a_lustre/hisp_{gemma,mistral}_nothink_t*.csv       votos de Gemma y Mistral
-  data/human_audit_labels.csv (este repositorio)          auditoría humana (200)
-
-Faltan los votos de Claude ciego (annotation/anotaciones/*_anot.csv), mayoria.csv, seleccion_revisores.csv y
-final.csv: no están ni en Lustre ni en local. El voto SF de Claude se deduce así:
-  - en filas finales SF, tipo_sf no vacío <=> Claude dijo SF (05_gold.py toma tipo_sf de Claude; se comprueba en
-    la auditoría, 58 de 58);
-  - en filas unanime/mayoria sin voto SF de Gemma ni de Mistral, Claude no dijo SF (si no, sería "SF solo de
-    Claude" y habría ido a revisores, regla de main.tex:122).
-
-Celdas de la segunda fase (las de la auditoría). Se fijan aquí y no se tocan después:
-  U_core / U_secondary / U_floor  SF unánime (3 votos SF), estratos E0-S3, por nivel del país (main.tex:216)
-  D                               SF discutido revisado (2 votos SF, o SF solo de Claude), estratos E0-S3
-  N                               E0 con consenso no SF y ningún voto SF (incluye revisadas sin voto SF visible)
-  fuera                           el resto: conserva su etiqueta 0/1
-Los marcos se infieren de la composición de la auditoría (E0-S3 en U y D, solo E0 en N, ningún tuit con un
-único voto SF de Gemma o Mistral); el script comprueba que cada tuit auditado cae en la celda de su grupo.
-
-Salida: $PRIV/a_correccion/ids.csv (solo ids y etiquetas, sin texto; queda en $PRIV porque se deriva de copias
-privadas, como clave.csv y los votos de toda la muestra).
-"""
 import glob
 import os
 import sys
@@ -33,11 +6,11 @@ import numpy as np
 import pandas as pd
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(AQUI))                     # raíz del repositorio
+REPO = os.path.dirname(os.path.dirname(AQUI))
 PRIV = os.environ.get("PRIV", "/path/to/private")
 LUS = os.path.join(PRIV, "a_lustre")
 sys.path.insert(0, os.path.join(REPO, "scripts"))
-from textos import group_key, normalize_text  # noqa: E402
+from textos import group_key, normalize_text
 
 NIVEL = {"venezuela": "core", "panama": "core", "republica_dominicana": "secondary", "ecuador": "secondary",
          "usa": "secondary"}
@@ -63,10 +36,10 @@ def main():
     t["claude_sf"] = np.where(t.label == "SF", (h.tipo_sf.fillna("") != "").reindex(t.index), np.nan)
     t["gemma"] = votos("hisp_gemma_nothink_t*.csv")
     t["mistral"] = votos("hisp_mistral_nothink_t*.csv")
-    mab = t.mistral.where(t.mistral != "SIN_SER")                    # SIN_SER de Mistral = abstención (04b)
+    mab = t.mistral.where(t.mistral != "SIN_SER")
     t["g_sf"], t["m_sf"] = t.gemma == "SF", mab == "SF"
 
-    # exclusiones que se pueden ver en el texto (el texto no sale de esta función)
+
     c = pd.read_csv(os.path.join(PRIV, "ciega.csv"))
     c = c.drop_duplicates("id").set_index("id").tweet.reindex(t.index).astype(str)
     t["fusion"] = c.str.contains(FUSION)
@@ -79,16 +52,16 @@ def main():
     del c, norm
     ex = ~t.en_gold
     t["excl_explicada"] = ex & (t.fusion | t.retweeted | t.plantilla_col | t.dup_texto)
-    t["excl_resto"] = ex & ~t.excl_explicada          # SIN_SER, OTRA_LENGUA, DUDOSO y erratas, sin poder separarlos
-    t["dudoso_cand"] = t.excl_resto & t.g_sf & t.m_sf  # candidatas a DUDOSO: los dos modelos abiertos dicen SF
+    t["excl_resto"] = ex & ~t.excl_explicada
+    t["dudoso_cand"] = t.excl_resto & t.g_sf & t.m_sf
 
-    # celdas
+
     t["nivel"] = t.pais.map(NIVEL).fillna("floor")
     g = t.en_gold
     ud = t.estrato.isin(ESTR_UD)
     U = g & (t.decision == "unanime") & (t.label == "SF") & ud
     rev = g & (t.decision == "revisores_5")
-    claude_solo_seguro = ~t.g_sf & ~t.m_sf & mab.notna() & (t.gemma == mab)   # revisada solo puede ser por Claude SF
+    claude_solo_seguro = ~t.g_sf & ~t.m_sf & mab.notna() & (t.gemma == mab)
     D = rev & ud & ((t.g_sf & t.m_sf) | (t.claude_sf == 1) | claude_solo_seguro)
     sin_voto = ~t.g_sf & ~t.m_sf
     N = g & (t.estrato == "E0") & (t.label != "SF") & sin_voto & ~D & (
@@ -98,9 +71,9 @@ def main():
     t.loc[D, "celda"] = "D"
     t.loc[U, "celda"] = "U_" + t.loc[U, "nivel"]
     t.loc[ex, "celda"] = "excluida"
-    t["revisada_ambigua"] = rev & ~D & ~N            # revisadas cuyo motivo no se puede saber sin los votos de Claude
+    t["revisada_ambigua"] = rev & ~D & ~N
 
-    # auditoría
+
     a = pd.read_csv(os.path.join(REPO, "data", "human_audit_labels.csv")).set_index("id")
     t = t.join(a[["id_aud", "grupo", "claude", "consensus", "human"]].rename(columns={"claude": "claude_aud"}))
     esperada = {"sf_consenso": "U", "disputado": "D", "no_sf_consenso_E0": "N"}

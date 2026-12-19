@@ -1,11 +1,3 @@
-"""VarDial, opción b: sorteo prerregistrado de la auditoría (200) en 100 de ajuste y 100 sellados.
-
-Estratificado por grupo de auditoría × (humano = SF), semilla 20261120. Rehace las listas de id y su SHA-256 a partir
-de data/human_audit_labels.csv y las compara con data/preregistration/hashes.txt (no sobrescribe los archivos
-sellados). Si existe $PRIV/ciega.csv (id, tweet; no se distribuye), escribe además los textos de cada parte en
-$PRIV/auditoria_{ajuste,sellado}.csv. Los agentes anotadores solo vieron ajuste hasta que la guía v3 quedó congelada.
-Uso: [PRIV=/path/to/private] python scripts/v3/01_split.py
-"""
 import hashlib
 import os
 
@@ -24,7 +16,7 @@ for _, d in a.groupby("capa", sort=True):
     k = len(idx) // 2 + (rng.integers(2) if len(idx) % 2 else 0)
     ajuste += list(idx[:k])
 a["parte"] = np.where(a.index.isin(ajuste), "ajuste", "sellado")
-# ajustar a 100/100 exactos si las capas impares descuadran
+
 while (a.parte == "ajuste").sum() > 100:
     a.loc[a[a.parte == "ajuste"].sample(1, random_state=1).index, "parte"] = "sellado"
 while (a.parte == "ajuste").sum() < 100:

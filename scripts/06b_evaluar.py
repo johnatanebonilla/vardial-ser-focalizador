@@ -1,13 +1,3 @@
-"""E6. Evalúa los entrenamientos (local, sobre results/eval/train_hisp/) y elige hisp-model.
-
-Selección como en v2: el encoder con mejor macro-F1 media de val sobre las 3 semillas y,
-dentro de él, la semilla con mejor val. Después compara el ganador con el modelo v2
-colombiano en los mismos splits: test (Colombia + 20 países) y test_geo, global y por país,
-con IC del 95 % por bootstrap (1.000 remuestreos).
-
-Uso:  python scripts/06b_evaluar.py
-Salidas: results/eval/evaluacion_hisp.md, results/eval/seleccion_hisp.json
-"""
 import glob
 import json
 import os

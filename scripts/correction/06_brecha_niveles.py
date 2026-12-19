@@ -1,21 +1,3 @@
-"""Opción a, tarea 6. Brecha entre niveles: definición del estadístico publicado y alternativas sin mínimo.
-
-El estadístico de 01_tasas_corregidas.py (out/separacion_niveles.csv) es, con los países de cada nivel fijados de
-antemano (núcleo VE, PA; secundario RD, EC, EE. UU.; piso sin Cuba ni Bolivia), la tasa más baja del nivel de
-arriba menos la tasa más alta del nivel de abajo. Se calcula en la estimación puntual y en cada una de las 2.000
-réplicas del bootstrap en dos fases, y el intervalo es el percentil 2.5-97.5 de las réplicas. Los países que dan
-el mínimo y el máximo se eligen de nuevo en cada réplica, pero el nivel de cada país no cambia.
-
-Alternativas que no dependen de un mínimo, con las mismas réplicas (misma semilla y orden de sorteos que 01):
-  medias     media no ponderada de las tasas de los países de arriba − media de las de abajo;
-  medianas   mediana de arriba − mediana de abajo;
-  razon_medias  cociente de las dos medias (para la frase "more than three times above").
-Todo para la tasa sin corregir, la corregida y la sensibilidad de un único PPV (24/50), y con el piso de 13 países
-(sin Cuba ni Bolivia, principal) y con los 15. Se añade el contraste del núcleo frente a los 18 países restantes
-(core − resto), que es el que usa la frase "above the highest rate outside it" del paper.
-
-Uso: python 06_brecha_niveles.py      Salidas: out/brecha_niveles.csv, out/brecha_niveles.md
-"""
 import os
 
 import numpy as np
@@ -37,15 +19,15 @@ def main():
         for tasa in TASAS:
             for f in brechas(pt[tasa], bs[tasa], piso):
                 if piso == "floor_todos" and f["contraste"] == CONTRASTES[0][0]:
-                    continue                                   # núcleo − secundario no depende del piso
+                    continue
                 filas.append(dict(piso=etiqueta, tasa=tasa, **f))
-    for tasa in TASAS:                                         # núcleo frente a los 18 países restantes
+    for tasa in TASAS:
         filas += [dict(piso="resto (los 18 países fuera del núcleo)", tasa=tasa, **f)
                   for f in brechas(pt[tasa], bs[tasa], contrastes=CONTRASTE_RESTO)]
     res = pd.DataFrame(filas)
     res.to_csv(os.path.join(OUT, "brecha_niveles.csv"), index=False)
 
-    # comprobación: min_max con el piso de 13 países es exactamente out/separacion_niveles.csv
+
     sep = pd.read_csv(os.path.join(OUT, "separacion_niveles.csv"))
     mm = res[(res.estadistico == "min_max") & res.piso.str.startswith("sin")].reset_index(drop=True)
     orden = [(c, t) for c, _, _ in CONTRASTES for t in TASAS]
@@ -53,7 +35,7 @@ def main():
     igual = np.allclose(mm[["dif", "lo", "hi"]].to_numpy(), sep[["dif", "lo", "hi"]].to_numpy(), atol=1e-9)
     assert igual, "min_max no reproduce separacion_niveles.csv"
 
-    # qué países dan el mínimo y el máximo, y en cuántas réplicas son los mismos que en la estimación puntual
+
     quien = []
     for nombre, arriba, abajo in CONTRASTES:
         A, Z = PAISES_NIVEL[arriba], PAISES_NIVEL[abajo]
